@@ -20,8 +20,15 @@ reconciled zero position — a missing file is never defaulted.
 Env: FT_API_URL/FT_API_USER/FT_API_PASS (as the poller), AUDACEFI_PAIR
 (freqtrade pair, e.g. ETH/USDT), AUDACEFI_SYMBOL (approved spot symbol),
 AUDACEFI_TARGET_BPS, AUDACEFI_EXPIRY_S (<=60), AUDACEFI_STATE (file path),
-AUDACEFI_EMIT (stdout|http), AUDACEFI_RECEIVER_PORT, AUDACEFI_RECEIVER_TOKEN
-(http sink only; the token never appears in argv or logs).
+AUDACEFI_EMIT (stdout|http|direct), AUDACEFI_RECEIVER_PORT,
+AUDACEFI_RECEIVER_TOKEN, AUDACEFI_RUN_SCOPE (http and direct sinks; the token
+never appears in argv or logs).
+
+Sinks: `http` is the kit's own receiver, where only a `ranked` receipt
+confirms. `direct` is the direct gateway kept outside this repo, which drives
+the kit's lower-level flow on a deployment that cannot prove a ranking: it
+confirms on `finalized`, and its `closed-unsent` (nothing reached the venue)
+drops the pending signal so the next cycle re-derives it from freqtrade.
 """
 
 from __future__ import annotations
@@ -45,6 +52,23 @@ ID_RE = re.compile(r"[A-Za-z0-9_-]{8,64}\Z")
 HOLD = {"finality-pending", "ranking-pending", "busy"}
 # Replies that stop the forwarder until an operator looks (pending kept).
 HALT = {"review-required", "rejected", "unknown", "scope-mismatch", "closed-unranked"}
+
+
+@dataclass(frozen=True)
+class Replies:
+    """What one sink's replies mean. Anything in none of the sets halts."""
+    confirm: frozenset   # the pending side is now the confirmed side
+    hold: frozenset      # keep the pending signal; resend the same bytes next cycle
+    drop: frozenset = frozenset()   # nothing was sent: forget the signal, side unchanged
+
+
+# The kit's receiver (and the stdout preview): only a ranked receipt confirms.
+RANKED = Replies(confirm=frozenset({"ranked"}), hold=frozenset(HOLD))
+# The direct gateway finalizes on chain but can never prove a ranking, so it never
+# says "ranked" — and a "ranked" reply on this sink is unrecognized, i.e. a halt.
+DIRECT = Replies(confirm=frozenset({"finalized"}),
+                 hold=frozenset({"finality-pending", "pending", "busy"}),
+                 drop=frozenset({"closed-unsent"}))
 
 
 class Halt(Exception):
@@ -170,16 +194,23 @@ class Config:
             raise ValueError("expiry must be within (0, 60] seconds")
 
 
-def _settle(state: State, reply_status: str) -> dict:
+def _settle(state: State, reply_status: str, replies: Replies = RANKED) -> dict:
     """Apply one transport reply to the pending signal. Fail-closed mapping."""
     pending = state.pending
     assert pending is not None
-    if reply_status == "ranked":
+    if reply_status in replies.confirm:
         state.confirmed = pending["side"]
         state.pending = None
         state.save()
         return {"event": "confirmed", "side": state.confirmed}
-    if reply_status in HOLD:
+    if reply_status in replies.drop:
+        # The sink asserts the signal never reached the venue, so the position
+        # there is what it was. The sequence stays consumed; the next cycle
+        # re-derives the transition from freqtrade under a new id.
+        state.pending = None
+        state.save()
+        return {"event": "dropped", "reply": reply_status, "side": state.confirmed}
+    if reply_status in replies.hold:
         return {"event": "pending", "reply": reply_status}
     # HALT statuses and anything unrecognized: keep the saved signal, stop.
     raise Halt(f"receiver replied {reply_status!r}; operator must inspect "
@@ -189,15 +220,17 @@ def _settle(state: State, reply_status: str) -> dict:
 def cycle(state: State, cfg: Config,
           read_snapshot: Callable[[], dict],
           send: Callable[[bytes], str],
-          now_ms: Callable[[], int] = lambda: time.time_ns() // 1_000_000) -> dict:
+          now_ms: Callable[[], int] = lambda: time.time_ns() // 1_000_000,
+          replies: Replies = RANKED) -> dict:
     """One forwarding cycle. Returns a report dict; emits at most one signal.
 
     Order: settle any pending signal first (same saved bytes — the kit treats
     a resend as reconciliation); only with nothing pending read freqtrade and
     forward a confirmed transition. Every refusal raises Halt upward.
+    `replies` is the sink's reply table (RANKED unless the sink is direct).
     """
     if state.pending is not None:
-        return _settle(state, send(state.pending["payload"].encode()))
+        return _settle(state, send(state.pending["payload"].encode()), replies)
 
     current = position_from_snapshot(read_snapshot(), cfg.pair)
     if current == state.confirmed:
@@ -212,7 +245,7 @@ def cycle(state: State, cfg: Config,
     state.sequence += 1
     state.pending = {"side": current, "payload": payload.decode("ascii")}
     state.save()
-    return _settle(state, send(payload))
+    return _settle(state, send(payload), replies)
 
 
 # -------------------------------------------------------------------- sinks --
@@ -225,10 +258,18 @@ def send_stdout(payload: bytes) -> str:
     return "ranked"
 
 
-def send_http(payload: bytes, *, port: int, token: str, run_scope: str) -> str:
-    """POST one saved signal to the kit's local receiver; returns its status.
+KIT_STATUSES = frozenset({"ranked", "finality-pending", "ranking-pending",
+                          "review-required", "closed-unranked"})
+DIRECT_STATUSES = frozenset({"finalized", "finality-pending", "pending",
+                             "closed-unsent", "closed-failed", "review-required"})
 
-    Anything that is not a well-formed JSON reply maps to 'unknown' (halt).
+
+def _post_signal(payload: bytes, *, port: int, token: str, run_scope: str,
+                 statuses: frozenset) -> str:
+    """POST one saved signal to a loopback receiver; returns its status.
+
+    Only a 200 reply carrying one of `statuses` is passed through. Anything
+    that is not a well-formed JSON reply maps to 'unknown' (halt).
     """
     import http.client
     if b"\n" in payload or b"\r" in payload or len(payload) > 512:
@@ -245,11 +286,10 @@ def send_http(payload: bytes, *, port: int, token: str, run_scope: str) -> str:
             resp = conn.getresponse()
             body = resp.read(4096)
             reply = json.loads(body) if body else {}
+            if not isinstance(reply, dict):
+                return "unknown"
             status = reply.get("status")
-            if resp.status == 200 and status in {"ranked", "finality-pending",
-                                                 "ranking-pending",
-                                                 "review-required",
-                                                 "closed-unranked"}:
+            if resp.status == 200 and status in statuses:
                 return status
             if resp.status == 429 and reply.get("code") == "SIGNAL_IN_PROGRESS":
                 return "busy"
@@ -262,6 +302,22 @@ def send_http(payload: bytes, *, port: int, token: str, run_scope: str) -> str:
             conn.close()
     except (OSError, ValueError):
         return "unknown"
+
+
+def send_http(payload: bytes, *, port: int, token: str, run_scope: str) -> str:
+    """POST one saved signal to the kit's local receiver (settle with RANKED)."""
+    return _post_signal(payload, port=port, token=token, run_scope=run_scope,
+                        statuses=KIT_STATUSES)
+
+
+def send_direct(payload: bytes, *, port: int, token: str, run_scope: str) -> str:
+    """POST one saved signal to the direct gateway (settle with DIRECT).
+
+    Same wire shape as the kit's receiver, different vocabulary: the gateway
+    reports 'finalized', never 'ranked'.
+    """
+    return _post_signal(payload, port=port, token=token, run_scope=run_scope,
+                        statuses=DIRECT_STATUSES)
 
 
 # --------------------------------------------------------------------- cli --
@@ -288,19 +344,25 @@ def main() -> None:
         return poller.snapshot(base, os.environ.get("FT_API_USER", "freqtrader"),
                                os.environ.get("FT_API_PASS", ""))
 
-    if os.environ.get("AUDACEFI_EMIT", "stdout") == "http":
+    emit = os.environ.get("AUDACEFI_EMIT", "stdout")
+    if emit not in ("stdout", "http", "direct"):
+        raise SystemExit(f"AUDACEFI_EMIT must be stdout, http or direct, got {emit!r}")
+    replies = RANKED
+    if emit == "stdout":
+        send = send_stdout
+    else:
         port = int(os.environ["AUDACEFI_RECEIVER_PORT"])
         token = os.environ["AUDACEFI_RECEIVER_TOKEN"]
         scope = os.environ["AUDACEFI_RUN_SCOPE"]
-        send = lambda p: send_http(p, port=port, token=token, run_scope=scope)  # noqa: E731
-    else:
-        send = send_stdout
+        post = send_direct if emit == "direct" else send_http
+        replies = DIRECT if emit == "direct" else RANKED
+        send = lambda p: post(p, port=port, token=token, run_scope=scope)  # noqa: E731
 
     interval = int(os.environ.get("OBS_INTERVAL_SECS", "300"))
     while True:
         state = State.load(state_path)
         try:
-            report = cycle(state, cfg, read_snapshot, send)
+            report = cycle(state, cfg, read_snapshot, send, replies=replies)
         except Halt as halt:
             report = {"event": "halt", "reason": str(halt)}
         print(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **report}),

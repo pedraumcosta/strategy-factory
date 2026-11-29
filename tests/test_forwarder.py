@@ -197,3 +197,138 @@ def test_sequence_monotonic_across_restarts(tmp_path):
     run_cycle(state, [trade("ETH/USDT")], send)
     assert [e["sequence"] for e in ids] == [1, 2, 3]
     assert len({e["id"] for e in ids}) == 3
+
+
+# ------------------------------------------------------------ direct sink --
+# The direct gateway (outside this repo) finalizes on chain and never ranks.
+
+def direct_cycle(state, rows, send):
+    return forwarder.cycle(state, CFG, lambda: snap(rows), send,
+                           now_ms=lambda: 1_700_000_000_000,
+                           replies=forwarder.DIRECT)
+
+
+def test_direct_finalized_confirms_and_round_trips(tmp_path):
+    state = new_state(tmp_path)
+    assert direct_cycle(state, [trade("ETH/USDT")], lambda p: "finalized") == \
+        {"event": "confirmed", "side": "long"}
+    assert direct_cycle(state, [], lambda p: "finalized") == \
+        {"event": "confirmed", "side": "flat"}
+    reloaded = State.load(state.path)
+    assert reloaded.confirmed == "flat" and reloaded.sequence == 2
+    assert reloaded.pending is None
+
+
+@pytest.mark.parametrize("reply", ["finality-pending", "pending", "busy"])
+def test_direct_hold_replies_resend_the_same_bytes(tmp_path, reply):
+    state = new_state(tmp_path)
+    first = []
+    assert direct_cycle(state, [trade("ETH/USDT")],
+                        lambda p: first.append(p) or reply) == \
+        {"event": "pending", "reply": reply}
+    again = []
+    state2 = State.load(state.path)
+    assert direct_cycle(state2, [], lambda p: again.append(p) or "finalized") == \
+        {"event": "confirmed", "side": "long"}
+    assert again == first                       # byte-identical resend
+
+
+def test_direct_closed_unsent_drops_and_rederives(tmp_path):
+    state = new_state(tmp_path)
+    report = direct_cycle(state, [trade("ETH/USDT")], lambda p: "closed-unsent")
+    assert report == {"event": "dropped", "reply": "closed-unsent", "side": "flat"}
+    reloaded = State.load(state.path)
+    # nothing reached the venue: side unchanged, signal forgotten, sequence spent
+    assert reloaded.confirmed == "flat" and reloaded.pending is None
+    assert reloaded.sequence == 1
+    # the position still differs, so the next cycle issues a NEW signal
+    sent = []
+    report = direct_cycle(reloaded, [trade("ETH/USDT")],
+                          lambda p: sent.append(json.loads(p)) or "finalized")
+    assert report == {"event": "confirmed", "side": "long"}
+    assert sent[0]["sequence"] == 2
+    # ...and if freqtrade went back to flat meanwhile, nothing is sent at all
+    (tmp_path / "b").mkdir()
+    state3 = new_state(tmp_path / "b")
+    direct_cycle(state3, [trade("ETH/USDT")], lambda p: "closed-unsent")
+    assert direct_cycle(State.load(state3.path), [], lambda p: 1 / 0) == \
+        {"event": "unchanged", "side": "flat"}
+
+
+@pytest.mark.parametrize("reply", ["closed-failed", "review-required", "rejected",
+                                   "scope-mismatch", "unknown", "ranked",
+                                   "ranking-pending", "closed-unranked"])
+def test_direct_everything_else_halts_and_keeps_pending(tmp_path, reply):
+    state = new_state(tmp_path)
+    with pytest.raises(Halt):
+        direct_cycle(state, [trade("ETH/USDT")], lambda p: reply)
+    reloaded = State.load(state.path)
+    assert reloaded.pending is not None and reloaded.confirmed == "flat"
+
+
+def test_kit_sink_never_accepts_direct_vocabulary(tmp_path):
+    # 'finalized' and 'closed-unsent' mean nothing to the ranked reply table.
+    for i, reply in enumerate(["finalized", "closed-unsent", "pending"]):
+        (tmp_path / str(i)).mkdir()
+        state = new_state(tmp_path / str(i))
+        with pytest.raises(Halt):
+            run_cycle(state, [trade("ETH/USDT")], lambda p, r=reply: r)
+        assert State.load(state.path).pending is not None
+
+
+class FakeConn:
+    """Stands in for http.client.HTTPConnection — no socket is opened."""
+    reply = (200, b"{}")
+    seen = None
+
+    def __init__(self, host, port, timeout):
+        assert host == "127.0.0.1" and timeout == 65
+
+    def request(self, method, path, body, headers):
+        FakeConn.seen = (method, path, body, headers)
+
+    def getresponse(self):
+        status, body = FakeConn.reply
+
+        class Resp:
+            pass
+        resp = Resp()
+        resp.status = status
+        resp.read = lambda n: body
+        return resp
+
+    def close(self):
+        pass
+
+
+@pytest.mark.parametrize("http_status,body,kit,direct", [
+    (200, b'{"status":"ranked"}', "ranked", "unknown"),
+    (200, b'{"status":"finalized"}', "unknown", "finalized"),
+    (200, b'{"status":"closed-unsent"}', "unknown", "closed-unsent"),
+    (200, b'{"status":"pending"}', "unknown", "pending"),
+    (200, b'{"status":"closed-failed"}', "unknown", "closed-failed"),
+    (200, b'{"status":"ranking-pending"}', "ranking-pending", "unknown"),
+    (200, b'{"status":"closed-unranked"}', "closed-unranked", "unknown"),
+    (200, b'{"status":"finality-pending"}', "finality-pending", "finality-pending"),
+    (200, b'{"status":"review-required"}', "review-required", "review-required"),
+    (200, b'{"status":"rejected","code":"X"}', "rejected", "rejected"),
+    (429, b'{"code":"SIGNAL_IN_PROGRESS"}', "busy", "busy"),
+    (409, b'{"code":"SIGNAL_RUN_SCOPE_MISMATCH"}', "scope-mismatch", "scope-mismatch"),
+    (500, b'{"status":"finalized"}', "unknown", "unknown"),
+    (200, b'not json', "unknown", "unknown"),
+    (200, b'["finalized"]', "unknown", "unknown"),
+    (200, b'', "unknown", "unknown"),
+])
+def test_receiver_replies_map_per_sink(monkeypatch, http_status, body, kit, direct):
+    import http.client
+    monkeypatch.setattr(http.client, "HTTPConnection", FakeConn)
+    FakeConn.reply = (http_status, body)
+    payload = b'{"id":"fwd-000000000000000000000001"}'
+    kw = dict(port=8787, token="t" * 40, run_scope="s" * 64)
+    assert forwarder.send_http(payload, **kw) == kit
+    assert forwarder.send_direct(payload, **kw) == direct
+    method, path, sent, headers = FakeConn.seen
+    assert (method, path, sent) == ("POST", "/signal", payload)
+    assert headers["Authorization"] == "Bearer " + "t" * 40
+    assert headers["X-AudaceFi-Run-Scope"] == "s" * 64
+    assert headers["Content-Length"] == str(len(payload))
