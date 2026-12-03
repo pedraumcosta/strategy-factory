@@ -1,0 +1,38 @@
+{
+ "generated_at": "2026-12-03T17:12:01.969550-03:00",
+ "source_dir": "runs/dryrun-review-20261203",
+ "observation": {
+  "snapshots": 31,
+  "ok": 29,
+  "failed": 2,
+  "uptime_ratio": 0.9354838709677419,
+  "first": "2026-11-05T17:22:47+0000",
+  "last": "2026-12-03T20:10:20+0000",
+  "observed_days": 0.0,
+  "window_start": "2026-12-03T20:10:20+0000",
+  "covered_days": 0.0,
+  "coverage_ratio": null,
+  "outages": [
+   {
+    "from": "2026-11-05T19:47:58+0000",
+    "to": "2026-12-03T20:10:20+0000",
+    "hours": 672.4
+   }
+  ],
+  "clock_restarts": 1,
+  "states": {
+   "running": 29
+  },
+  "open_trades_max": 2
+ },
+ "trading": {
+  "trades": 2,
+  "open": 2,
+  "closed": 0,
+  "wins": 0,
+  "mean_profit_ratio": null
+ },
+ "parity_report": "# Parity report \u2014 DonchianBreakout17 (as of 2026-12-03)\n\n- dry-run trades: 2  |  backtest trades: 0  |  matched: 0\n- **dry-run only (backtest missed):** ETH/USDT@2026-11-05, UNI/USDT@2026-11-05\n",
+ "review_complete": false,
+ "days_remaining": 30
+}
