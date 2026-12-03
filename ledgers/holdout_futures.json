@@ -1,0 +1,13 @@
+{
+ "windows": [
+  {
+   "range": "20200101-20240328",
+   "status": "spent",
+   "universe": "futures-pst-shipped",
+   "note": "the shipped futures data after futures.HARD_STOP; never read (Plan \u00a717 topics 19-22)",
+   "spent_at": "2026-12-03T14:47:14-0300",
+   "spent_by_run": "20261203-140534-futures-holdout-read-topic",
+   "approval": "2026-12-03T14:46:48-0300"
+  }
+ ]
+}

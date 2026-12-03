@@ -87,8 +87,15 @@ def _window(returns, ann_factor: int) -> dict | None:
 def feasibility(close, folds=None, ann_factor: int = 365) -> dict:
     """The universe's feasibility card: pooled over the whole of `close`
     (the caller slices to the registered span), plus one row per fold."""
-    returns = close.pct_change()
-    out = {"n_names": close.shape[1],
+    return feasibility_from_returns(close.pct_change(), folds, ann_factor)
+
+
+def feasibility_from_returns(returns, folds=None, ann_factor: int = 365) -> dict:
+    """The same card from a wide daily-RETURNS panel — the entry point for
+    universes whose price levels are not level-safe (back-adjusted futures:
+    the caller owns how a return is formed, pct_change of the level is
+    wrong there)."""
+    out = {"n_names": returns.shape[1],
            "pooled": _window(returns, ann_factor), "folds": []}
     for fid, s, e in folds or []:
         w = _window(returns.loc[s:e], ann_factor)
