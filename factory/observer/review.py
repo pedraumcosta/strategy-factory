@@ -18,19 +18,33 @@ from pathlib import Path
 from factory.observer.parity import dryrun_trades
 
 REVIEW_TARGET_DAYS = 30
+POLL_INTERVAL_SECS = 300      # the observer's default cadence
+GAP_FACTOR = 3                # a silence longer than 3 polls is an outage
+CLOCK_RESET_HOURS = 24        # an outage this long restarts the 30-day clock
+_FMT = "%Y-%m-%dT%H:%M:%S%z"
 
 
-def snapshot_stats(snapshots: Path) -> dict:
+def snapshot_stats(snapshots: Path,
+                   interval_secs: int = POLL_INTERVAL_SECS) -> dict:
+    """Poll counts plus what the polls cannot say by themselves: the
+    observer lives on the box it watches, so a dead box writes nothing and
+    a count of ok polls over polls taken stays high through any outage
+    (found 2026-12-03: 28 days down would have reviewed as a complete
+    window). Time is therefore judged against the wall clock: a silence
+    longer than GAP_FACTOR polls is an outage, and one longer than
+    CLOCK_RESET_HOURS restarts the window."""
     n = ok = alerts = 0
     first = last = None
     open_trades_max = 0
     states: dict[str, int] = {}
+    stamps = []
     with open(snapshots) as f:
         for line in f:
             s = json.loads(line)
             n += 1
             first = first or s["at"]
             last = s["at"]
+            stamps.append(datetime.strptime(s["at"], _FMT))
             if s.get("ok"):
                 ok += 1
                 st = s.get("state") or "?"
@@ -38,14 +52,30 @@ def snapshot_stats(snapshots: Path) -> dict:
                 open_trades_max = max(open_trades_max, s.get("open_trades") or 0)
             else:
                 alerts += 1
-    days = 0.0
-    if first and last and n > 1:
-        fmt = "%Y-%m-%dT%H:%M:%S%z"
-        days = (datetime.strptime(last, fmt) - datetime.strptime(first, fmt)
-                ).total_seconds() / 86400
+
+    gap_secs = interval_secs * GAP_FACTOR
+    outages, window_start, covered = [], (stamps[0] if stamps else None), 0.0
+    for prev, cur in zip(stamps, stamps[1:]):
+        secs = (cur - prev).total_seconds()
+        if secs <= gap_secs:
+            covered += secs
+            continue
+        outages.append({"from": prev.strftime(_FMT), "to": cur.strftime(_FMT),
+                        "hours": round(secs / 3600, 1)})
+        if secs > CLOCK_RESET_HOURS * 3600:
+            window_start, covered = cur, 0.0
+    window_days = ((stamps[-1] - window_start).total_seconds() / 86400
+                   if stamps else 0.0)
+    resets = sum(o["hours"] > CLOCK_RESET_HOURS for o in outages)
     return {"snapshots": n, "ok": ok, "failed": alerts,
             "uptime_ratio": ok / n if n else None,
-            "first": first, "last": last, "observed_days": round(days, 2),
+            "first": first, "last": last,
+            "observed_days": round(window_days, 2),
+            "window_start": window_start.strftime(_FMT) if stamps else None,
+            "covered_days": round(covered / 86400, 2),
+            "coverage_ratio": (covered / 86400 / window_days
+                               if window_days > 0 else None),
+            "outages": outages, "clock_restarts": resets,
             "states": states, "open_trades_max": open_trades_max}
 
 
@@ -95,11 +125,25 @@ def render(r: dict) -> str:
     if "error" in o:
         lines.append(f"- {o['error']}")
     else:
+        cov = o.get("coverage_ratio")
         lines += [
-            f"- {o['snapshots']} snapshots from {o['first']} to {o['last']} "
-            f"({o['observed_days']} days)",
-            f"- uptime: **{o['uptime_ratio']:.1%}** ok "
-            f"({o['failed']} failed polls, each one an alert)",
+            f"- {o['snapshots']} snapshots from {o['first']} to {o['last']}",
+            f"- **window: {o['observed_days']} days**, from "
+            f"{o.get('window_start')} (the clock restarts after any outage "
+            f"longer than {CLOCK_RESET_HOURS}h; restarts so far: "
+            f"{o.get('clock_restarts', 0)})",
+            f"- wall-clock coverage of the window: "
+            + (f"**{cov:.1%}**" if cov is not None else "n/a")
+            + f" ({o.get('covered_days', 0)} days with a poll at least every "
+            f"{POLL_INTERVAL_SECS * GAP_FACTOR // 60} min)",
+            f"- polls answered: {o['uptime_ratio']:.1%} "
+            f"({o['failed']} failed polls, each one an alert) — a dead box "
+            "takes no polls, so this figure alone cannot show an outage",
+        ]
+        for g in o.get("outages", []):
+            lines.append(f"- OUTAGE {g['hours']}h: no snapshot from "
+                         f"{g['from']} to {g['to']}")
+        lines += [
             f"- bot states seen: {o['states']}; max concurrent open trades: "
             f"{o['open_trades_max']}",
         ]

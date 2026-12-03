@@ -248,6 +248,18 @@ The rebuild, same day, owner's decision ("start over, same experiment"): a fresh
 
 Two lessons worth the price: (1) **a dry-run window is real-time evidence — it cannot be re-run**; data that lives only on the box dies with the box, so fetch on a schedule, not only at review time (the fetch is one command; the loss was a month of it). (2) Infrastructure tied to an account that can vanish for reasons outside the project is a single point of failure; the rebuild's project is owned personally.
 
+### §15.3 The window that never ran — and a review that would have passed it (2026-12-03)
+
+**What happened.** Preparing the 2026-12-05 review, the first fetch since day 0 failed: `factory-dryrun` was `TERMINATED`. The audit log shows an explicit `instances.stop` from the owner's account at 2026-11-05 19:47 UTC, two and a half hours after the São Paulo rebuild, and the last snapshot on the box is from that same minute. Nobody looked for 28 days. §15.2's own rule — "fetch weekly, not only at review time" — was written that afternoon and never followed. Restarted 2026-12-03 20:10 UTC by the owner's order; all three services came back by their `restart: unless-stopped` policy.
+
+**The defect this exposed is worse than the outage.** The observer runs on the box it watches, so a dead box takes no polls, and the review measured uptime as ok polls over polls taken and the window as last snapshot minus first. Two days after the restart that arithmetic would have read: 30 days observed, ~97 % uptime, *"the 30-day window is complete — this review is HG3 evidence."* A four-week outage would have reviewed as a pass. Fixed the same day in `factory/observer/review.py`: time is judged against the wall clock. A silence longer than three polls (15 min) is an outage and is listed; one longer than 24 h restarts the 30-day clock; the report leads with the window's length and its wall-clock coverage, and the poll ratio is labelled for what it cannot show. Three tests, one of them this exact specimen.
+
+**The interim review, run through the fixed tool** (`runs/dryrun-review-20261203/`): window 0.0 days from 2026-12-03 20:10 UTC, one clock restart, one outage of 672 h. **Carried into the new window and to be read with it:** the bot woke holding the two dry-run positions it opened on 2026-11-05 (ETH, UNI) and began closing them at December prices — one logged at −35.6 %. Those exits are artefacts of the outage, not of the strategy or the execution path; the parity report will flag them as dry-run-only trades. The dry-run database was not reset.
+
+**Fifth ops lesson.** A monitor that shares a failure domain with what it monitors reports nothing exactly when it matters, and a review built on its output inherits the blind spot. The fix in the review is detection after the fact; detection at the time still needs a check from outside the box — a weekly fetch on a schedule, or an uptime alert on the VM. Not built here.
+
+**Also found, unrelated and unresolved:** on this machine the local docker daemon held no images when the suite was re-run (the `freqtrade-lab:2026.8` image the golden test needs was present an hour earlier). 264 of 265 tests pass; the golden test fails for the missing image only.
+
 ## §16 M8 executed — the roadmap closes; what remains is calendar time (2026-09-30)
 
 The last milestone built the review half of the observe loop and mechanized §18.2's calendar rule:
@@ -266,7 +278,7 @@ The last milestone built the review half of the observe loop and mechanized §18
 
 | When | What |
 |---|---|
-| ~~**~2026-10-30**~~ **~2026-12-05** | **The 30-day dry-run review** — the first HG3-grade judgment conducted through the factory: `PROJECT=$PROJECT ZONE=southamerica-east1-c bash tools/fetch_dryrun.sh`, then `factory dryrun-review runs/dryrun-review-<date>`. *(The original ~2026-10-30 review was mooted: the VM and its window died with their GCP account — §15.2. The clock restarted 2026-11-05 on the São Paulo rebuild; this time, fetch weekly, not only at review time.)* |
+| ~~**~2026-10-30**~~ ~~**~2026-12-05**~~ **~2027-01-02** | **The 30-day dry-run review** — the first HG3-grade judgment conducted through the factory: `PROJECT=$PROJECT ZONE=southamerica-east1-c bash tools/fetch_dryrun.sh`, then `factory dryrun-review runs/dryrun-review-<date>`. *(The original ~2026-10-30 review was mooted: the VM and its window died with their GCP account — §15.2. The clock restarted 2026-11-05 on the São Paulo rebuild; this time, fetch weekly, not only at review time.)* **Superseded 2026-12-03: that window never ran — the VM was stopped two and a half hours in and found four weeks later (§15.3). Restarted 2026-12-03 20:10 UTC; the third clock's review is due ~2027-01-02, with an interim review on 2026-12-05 and weekly after.** |
 | **~2027-03-28** | The calendar-accrued holdout matures (180 days from 2026-09-29). It becomes *clean*, not *free*: spending it still takes a pre-registration and a signed HG2b |
 | Continuous | The next real hypothesis. The factory did not change where ideas come from (§10.1): reading, then `factory new` |
 
@@ -551,5 +563,5 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **What stays on the record.** Futures: nine trials and one holdout read (topics 19, 20, 22) — the construction verified gross and net in sample, INCONCLUSIVE out of sample at net Sharpe 0.57; the shipped data set is fully spent. **What stays in the tree, proven and idle:** `factory/screens/book.py` (the book simulator, checked against pysystemtrade), `factory/futures.py` (loader, vetting, rules, cost discipline), the net judge in `ts_screen.py`, the returns entry point in `feasibility.py`, and `ledgers/holdout_futures.json`. **What was not built and is no longer planned:** the freqtrade execution adapter for a resized book (`custom_stake_amount` + `adjust_trade_position`); it had no survivor to carry.
 
-    **Next on this plan, in date order:** the 30-day dry-run review (~2026-12-05, the Calendar table above); AudaceFi Season 5, parked under topic 17 with its six resume steps, dates unannounced as of 2026-11-29; then the standing item — the next real hypothesis, from reading.
+    **Next on this plan, in date order:** the 30-day dry-run review (now ~2027-01-02: the VM was found stopped on 2026-12-03 and restarted the same day, §15.3; an interim review on 2026-12-05); AudaceFi Season 5, parked under topic 17 with its six resume steps — **announced: 2026-12-07 10:00 UTC → 2026-12-12 10:00 UTC** (public timeline read 2026-12-03; registration closes at the start and is the user's action); then the standing item — the next real hypothesis, from reading.
 
