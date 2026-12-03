@@ -1,0 +1,52 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "window": [
+  "2020-01-01",
+  "2024-03-28"
+ ],
+ "pooled": {
+  "trend_carry": {
+   "n_days": 1107,
+   "mean_bp": 2.73,
+   "t": 1.19,
+   "sr_ann": 0.571
+  },
+  "ORACLE": {
+   "n_days": 1107,
+   "mean_bp": 439.47,
+   "t": 88.32,
+   "sr_ann": 42.474
+  },
+  "NOISE": {
+   "n_days": 1107,
+   "mean_bp": -0.52,
+   "t": -0.5,
+   "sr_ann": -0.24
+  }
+ },
+ "calibration_valid": true,
+ "book": {
+  "sr_net": 0.571,
+  "sr_gross": 0.798,
+  "vol_ann": 0.1226,
+  "turnover_ann": 74.5,
+  "cost_ann": 0.0279,
+  "exposure_mean": 6.56
+ },
+ "n_live": 92,
+ "net_return_by_year": {
+  "2020": 0.0378,
+  "2021": 0.1227,
+  "2022": 0.067,
+  "2023": -0.0174,
+  "2024": 0.0926
+ },
+ "max_drawdown": -0.249,
+ "gross": {
+  "n_days": 1107,
+  "mean_bp": 3.82,
+  "t": 1.66,
+  "sr_ann": 0.798
+ },
+ "in_sample_sr_net": 1.112
+}

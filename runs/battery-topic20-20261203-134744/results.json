@@ -1,0 +1,1651 @@
+{
+ "universe": {
+  "kept": [
+   "AUD",
+   "BBCOMM",
+   "BOBL",
+   "BRE",
+   "BRENT_W",
+   "BUND",
+   "CAC",
+   "CAD",
+   "CAD10",
+   "CAD5",
+   "CANOLA",
+   "CHF",
+   "COCOA",
+   "COFFEE",
+   "COPPER-micro",
+   "COPPER-mini",
+   "CORN",
+   "CORN_mini",
+   "COTTON",
+   "COTTON2",
+   "CRUDE_ICE",
+   "CRUDE_W",
+   "CRUDE_W_micro",
+   "DAX",
+   "DOW",
+   "DX",
+   "ETHANOL",
+   "EU-BANKS",
+   "EUR",
+   "EURCHF",
+   "EURIBOR-ICE",
+   "EURO600",
+   "FED",
+   "FEEDCOW",
+   "FTSE100",
+   "FTSE250",
+   "GAS-LAST",
+   "GAS-PEN",
+   "GASOIL",
+   "GASOILINE",
+   "GAS_US_mini",
+   "GBP",
+   "GBPEUR",
+   "GICS",
+   "GILT",
+   "GOLD_micro",
+   "HANG",
+   "HEATOIL",
+   "HEATOIL-ICE",
+   "HIGHYIELD",
+   "JGB",
+   "JGB-SGX-mini",
+   "JPY_mini",
+   "LEANHOG",
+   "LIVECOW",
+   "MILK",
+   "MILLWHEAT",
+   "MSCIEAFA",
+   "MSCISING",
+   "MXP",
+   "NASDAQ",
+   "NOK",
+   "NZD",
+   "OATIES",
+   "PALLAD",
+   "PLAT",
+   "PLN",
+   "REDWHEAT",
+   "RICE",
+   "ROBUSTA",
+   "RUR",
+   "SEK",
+   "SHATZ",
+   "SILVER",
+   "SOFR",
+   "SOYBEAN",
+   "SOYBEAN_mini",
+   "SOYMEAL",
+   "SOYOIL",
+   "SP400",
+   "SP500",
+   "SUGAR11",
+   "SUGAR_WHITE",
+   "US10",
+   "US2",
+   "US20",
+   "US5",
+   "VIX_mini",
+   "WHEAT",
+   "WHEAT_mini",
+   "YENEUR",
+   "ZAR"
+  ],
+  "dropped_by_cost": {
+   "EURIBOR": 0.01296,
+   "GASOILINE_micro": 0.01887,
+   "IBEX": null,
+   "COCOA_LDN": 0.0105,
+   "WHEAT_ICE": 0.04135,
+   "OJ": 0.02152,
+   "SGX": 0.01169,
+   "CH10": 0.04774,
+   "MILKWET": 0.17113,
+   "OMX": 0.16417,
+   "CZK": 0.02075,
+   "BUTTER": 0.04143,
+   "SMI-MID": 0.03415,
+   "IRS": 0.03914,
+   "COAL": 0.05811,
+   "WHEY": 0.05042,
+   "STEEL": 0.04927,
+   "COAL-GEORDIE": 0.21752,
+   "AEX_mini": 0.04135
+  },
+  "sr_cost_per_trade": {
+   "BRENT_W": 0.00066,
+   "GASOIL": 0.00105,
+   "EURIBOR-ICE": 0.00399,
+   "GASOILINE": 0.00066,
+   "SILVER": 0.00156,
+   "CAD": 0.00088,
+   "CHF": 0.00087,
+   "SP500": 0.00085,
+   "GBPEUR": 0.00137,
+   "NASDAQ": 0.00096,
+   "DX": 0.00072,
+   "HEATOIL": 0.00083,
+   "GBP": 0.00078,
+   "JPY_mini": 0.00168,
+   "MILK": 0.00995,
+   "FED": 0.00944,
+   "COPPER-micro": 0.00246,
+   "AUD": 0.00075,
+   "PLAT": 0.00139,
+   "GILT": 0.00076,
+   "YENEUR": 0.00105,
+   "SUGAR_WHITE": 0.00285,
+   "ZAR": 0.00114,
+   "GAS_US_mini": 0.00204,
+   "FTSE100": 0.00074,
+   "PALLAD": 0.00362,
+   "GOLD_micro": 0.00119,
+   "RICE": 0.0063,
+   "EURCHF": 0.00237,
+   "CRUDE_W": 0.00095,
+   "SOYOIL": 0.0032,
+   "REDWHEAT": 0.00179,
+   "SOYMEAL": 0.0014,
+   "WHEAT": 0.00192,
+   "CORN_mini": 0.00421,
+   "WHEAT_mini": 0.00386,
+   "FEEDCOW": 0.00285,
+   "COPPER-mini": 0.00391,
+   "US20": 0.00157,
+   "US5": 0.00143,
+   "SOYBEAN": 0.00152,
+   "SOYBEAN_mini": 0.00331,
+   "DAX": 0.00096,
+   "BRE": 0.0011,
+   "MXP": 0.00147,
+   "US10": 0.00156,
+   "CRUDE_W_micro": 0.00155,
+   "OATIES": 0.00743,
+   "FTSE250": 0.00579,
+   "CORN": 0.00287,
+   "LEANHOG": 0.00197,
+   "COTTON2": 0.00362,
+   "SUGAR11": 0.00234,
+   "LIVECOW": 0.00284,
+   "SOFR": 0.004,
+   "COCOA": 0.0077,
+   "EUR": 0.00046,
+   "CAD10": 0.00124,
+   "CANOLA": 0.00362,
+   "US2": 0.00227,
+   "JGB-SGX-mini": 0.003,
+   "GICS": 0.00685,
+   "HANG": 0.00055,
+   "HIGHYIELD": 0.00423,
+   "MSCISING": 0.00169,
+   "SP400": 0.00231,
+   "MILLWHEAT": 0.00621,
+   "DOW": 0.00142,
+   "JGB": 0.00163,
+   "NOK": 0.00232,
+   "SEK": 0.00235,
+   "RUR": 0.00044,
+   "NZD": 0.00067,
+   "EU-BANKS": 0.00167,
+   "ETHANOL": 0.00139,
+   "VIX_mini": 0.00377,
+   "CRUDE_ICE": 0.0005,
+   "EURO600": 0.00211,
+   "PLN": 0.00253,
+   "HEATOIL-ICE": 0.00128,
+   "GAS-PEN": 0.00109,
+   "BUND": 0.00101,
+   "GAS-LAST": 0.00137,
+   "COFFEE": 0.00268,
+   "BBCOMM": 0.00555,
+   "COTTON": 0.00119,
+   "SHATZ": 0.00653,
+   "BOBL": 0.00226,
+   "ROBUSTA": 0.00574,
+   "CAC": 0.0009,
+   "CAD5": 0.00268,
+   "MSCIEAFA": 0.00085
+  },
+  "allowed": {
+   "BRENT_W": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GASOIL": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "EURIBOR-ICE": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GASOILINE": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SILVER": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CAD": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CHF": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SP500": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GBPEUR": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "NASDAQ": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "DX": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "HEATOIL": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GBP": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "JPY_mini": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "MILK": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "FED": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COPPER-micro": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "AUD": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "PLAT": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GILT": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "YENEUR": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SUGAR_WHITE": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "ZAR": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GAS_US_mini": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "FTSE100": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "PALLAD": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GOLD_micro": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "RICE": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "EURCHF": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CRUDE_W": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SOYOIL": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "REDWHEAT": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SOYMEAL": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "WHEAT": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CORN_mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "WHEAT_mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "FEEDCOW": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COPPER-mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "US20": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "US5": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SOYBEAN": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SOYBEAN_mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "DAX": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "BRE": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "MXP": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "US10": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CRUDE_W_micro": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "OATIES": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "FTSE250": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CORN": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "LEANHOG": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COTTON2": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SUGAR11": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "LIVECOW": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SOFR": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COCOA": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "EUR": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CAD10": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CANOLA": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "US2": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "JGB-SGX-mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GICS": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "HANG": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "HIGHYIELD": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "MSCISING": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SP400": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "MILLWHEAT": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "DOW": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "JGB": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "NOK": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SEK": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "RUR": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "NZD": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "EU-BANKS": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "ETHANOL": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "VIX_mini": [
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CRUDE_ICE": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "EURO600": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "PLN": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "HEATOIL-ICE": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GAS-PEN": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "BUND": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "GAS-LAST": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COFFEE": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "BBCOMM": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "COTTON": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "SHATZ": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "BOBL": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "ROBUSTA": [
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CAC": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "CAD5": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ],
+   "MSCIEAFA": [
+    "ewmac_2_8",
+    "ewmac_4_16",
+    "ewmac_8_32",
+    "ewmac_16_64",
+    "ewmac_32_128",
+    "ewmac_64_256",
+    "carry"
+   ]
+  }
+ },
+ "forecast_turnover": {
+  "ewmac_2_8": 45.97868874176718,
+  "ewmac_4_16": 23.635658831336613,
+  "ewmac_8_32": 12.380811631034351,
+  "ewmac_16_64": 6.8959190090256675,
+  "ewmac_32_128": 4.337171229183878,
+  "ewmac_64_256": 3.270931359311975,
+  "carry": 1.798758264682853
+ },
+ "feasibility": {
+  "n_names": 92,
+  "pooled": {
+   "n_days": 5209,
+   "years": 20.35,
+   "n_corr_names": 92,
+   "rho_bar": 0.0994,
+   "n_eff": 9.16,
+   "sr_min": 0.146,
+   "participation_ratio": 16.76,
+   "pr_names": 73,
+   "sr_min_pr": 0.108
+  },
+  "folds": [
+   {
+    "fold": "1",
+    "start": "2000-01-01",
+    "end": "2004-12-31",
+    "n_days": 1299,
+    "years": 5.07,
+    "n_corr_names": 73,
+    "rho_bar": 0.0649,
+    "n_eff": 12.87,
+    "sr_min": 0.247,
+    "participation_ratio": 18.13,
+    "pr_names": 64,
+    "sr_min_pr": 0.208
+   },
+   {
+    "fold": "2",
+    "start": "2005-01-01",
+    "end": "2009-12-31",
+    "n_days": 1302,
+    "years": 5.09,
+    "n_corr_names": 89,
+    "rho_bar": 0.1416,
+    "n_eff": 6.61,
+    "sr_min": 0.345,
+    "participation_ratio": 10.63,
+    "pr_names": 76,
+    "sr_min_pr": 0.272
+   },
+   {
+    "fold": "3",
+    "start": "2010-01-01",
+    "end": "2014-12-31",
+    "n_days": 1304,
+    "years": 5.09,
+    "n_corr_names": 92,
+    "rho_bar": 0.1044,
+    "n_eff": 8.76,
+    "sr_min": 0.299,
+    "participation_ratio": 12.91,
+    "pr_names": 92,
+    "sr_min_pr": 0.247
+   },
+   {
+    "fold": "4",
+    "start": "2015-01-01",
+    "end": "2019-12-31",
+    "n_days": 1304,
+    "years": 5.09,
+    "n_corr_names": 92,
+    "rho_bar": 0.0635,
+    "n_eff": 13.58,
+    "sr_min": 0.24,
+    "participation_ratio": 22.22,
+    "pr_names": 91,
+    "sr_min_pr": 0.188
+   }
+  ]
+ },
+ "claims": {
+  "D1_all_pass_net": true,
+  "D2_combination_adds": true,
+  "D3_variations_add": true,
+  "D4_band_raises_net": true
+ },
+ "ewmac_16_64": {
+  "design": "time_series_book_net",
+  "calibration_valid": true,
+  "passed": true,
+  "pooled": {
+   "ewmac_16_64": {
+    "n_days": 5217,
+    "mean_bp": 5.09,
+    "t": 3.38,
+    "sr_ann": 0.749
+   },
+   "ORACLE": {
+    "n_days": 5217,
+    "mean_bp": 432.38,
+    "t": 205.95,
+    "sr_ann": 45.622
+   },
+   "NOISE": {
+    "n_days": 5217,
+    "mean_bp": -0.31,
+    "t": -0.5,
+    "sr_ann": -0.11
+   }
+  },
+  "rows": [
+   {
+    "n_days": 1305,
+    "mean_bp": 8.97,
+    "t": 3.18,
+    "sr_ann": 1.406,
+    "factor": "ewmac_16_64",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 7.84,
+    "t": 2.17,
+    "sr_ann": 0.962,
+    "factor": "ewmac_16_64",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 4.34,
+    "t": 1.49,
+    "sr_ann": 0.661,
+    "factor": "ewmac_16_64",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.82,
+    "t": -0.32,
+    "sr_ann": -0.141,
+    "factor": "ewmac_16_64",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 426.19,
+    "t": 110.5,
+    "sr_ann": 48.942,
+    "factor": "ORACLE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 444.98,
+    "t": 102.15,
+    "sr_ann": 45.262,
+    "factor": "ORACLE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 433.6,
+    "t": 102.47,
+    "sr_ann": 45.401,
+    "factor": "ORACLE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 424.75,
+    "t": 98.45,
+    "sr_ann": 43.622,
+    "factor": "ORACLE",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 0.08,
+    "t": 0.08,
+    "sr_ann": 0.035,
+    "factor": "NOISE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.58,
+    "t": -0.62,
+    "sr_ann": -0.274,
+    "factor": "NOISE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.7,
+    "t": 0.77,
+    "sr_ann": 0.341,
+    "factor": "NOISE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -1.45,
+    "t": -0.77,
+    "sr_ann": -0.339,
+    "factor": "NOISE",
+    "fold": "4"
+   }
+  ],
+  "book": {
+   "sr_net": 0.749,
+   "sr_gross": 0.935,
+   "vol_ann": 0.1737,
+   "turnover_ann": 94.51,
+   "cost_ann": 0.0323,
+   "exposure_mean": 7.2
+  },
+  "n_instruments": 92,
+  "no_band": {
+   "sr_net": 0.721,
+   "sr_gross": 0.953,
+   "vol_ann": 0.1763,
+   "turnover_ann": 139.38,
+   "cost_ann": 0.0409,
+   "exposure_mean": 7.32
+  }
+ },
+ "ewmac_set": {
+  "design": "time_series_book_net",
+  "calibration_valid": true,
+  "passed": true,
+  "pooled": {
+   "ewmac_set": {
+    "n_days": 5217,
+    "mean_bp": 4.52,
+    "t": 3.41,
+    "sr_ann": 0.755
+   },
+   "ORACLE": {
+    "n_days": 5217,
+    "mean_bp": 432.38,
+    "t": 205.95,
+    "sr_ann": 45.622
+   },
+   "NOISE": {
+    "n_days": 5217,
+    "mean_bp": -0.31,
+    "t": -0.5,
+    "sr_ann": -0.11
+   }
+  },
+  "rows": [
+   {
+    "n_days": 1305,
+    "mean_bp": 8.55,
+    "t": 3.3,
+    "sr_ann": 1.46,
+    "factor": "ewmac_set",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 6.31,
+    "t": 2.05,
+    "sr_ann": 0.909,
+    "factor": "ewmac_set",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 3.41,
+    "t": 1.39,
+    "sr_ann": 0.615,
+    "factor": "ewmac_set",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.21,
+    "t": -0.09,
+    "sr_ann": -0.038,
+    "factor": "ewmac_set",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 426.19,
+    "t": 110.5,
+    "sr_ann": 48.942,
+    "factor": "ORACLE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 444.98,
+    "t": 102.15,
+    "sr_ann": 45.262,
+    "factor": "ORACLE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 433.6,
+    "t": 102.47,
+    "sr_ann": 45.401,
+    "factor": "ORACLE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 424.75,
+    "t": 98.45,
+    "sr_ann": 43.622,
+    "factor": "ORACLE",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 0.08,
+    "t": 0.08,
+    "sr_ann": 0.035,
+    "factor": "NOISE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.58,
+    "t": -0.62,
+    "sr_ann": -0.274,
+    "factor": "NOISE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.7,
+    "t": 0.77,
+    "sr_ann": 0.341,
+    "factor": "NOISE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -1.45,
+    "t": -0.77,
+    "sr_ann": -0.339,
+    "factor": "NOISE",
+    "fold": "4"
+   }
+  ],
+  "book": {
+   "sr_net": 0.755,
+   "sr_gross": 0.99,
+   "vol_ann": 0.1531,
+   "turnover_ann": 127.45,
+   "cost_ann": 0.0359,
+   "exposure_mean": 6.84
+  },
+  "n_instruments": 92,
+  "no_band": {
+   "sr_net": 0.692,
+   "sr_gross": 1.001,
+   "vol_ann": 0.1565,
+   "turnover_ann": 199.37,
+   "cost_ann": 0.0483,
+   "exposure_mean": 6.99
+  }
+ },
+ "carry": {
+  "design": "time_series_book_net",
+  "calibration_valid": true,
+  "passed": true,
+  "pooled": {
+   "carry": {
+    "n_days": 5217,
+    "mean_bp": 5.24,
+    "t": 4.67,
+    "sr_ann": 1.034
+   },
+   "ORACLE": {
+    "n_days": 5217,
+    "mean_bp": 432.38,
+    "t": 205.95,
+    "sr_ann": 45.622
+   },
+   "NOISE": {
+    "n_days": 5217,
+    "mean_bp": -0.31,
+    "t": -0.5,
+    "sr_ann": -0.11
+   }
+  },
+  "rows": [
+   {
+    "n_days": 1305,
+    "mean_bp": 12.55,
+    "t": 4.32,
+    "sr_ann": 1.914,
+    "factor": "carry",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.9,
+    "t": 0.42,
+    "sr_ann": 0.186,
+    "factor": "carry",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 6.95,
+    "t": 3.61,
+    "sr_ann": 1.6,
+    "factor": "carry",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.56,
+    "t": 0.31,
+    "sr_ann": 0.136,
+    "factor": "carry",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 426.19,
+    "t": 110.5,
+    "sr_ann": 48.942,
+    "factor": "ORACLE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 444.98,
+    "t": 102.15,
+    "sr_ann": 45.262,
+    "factor": "ORACLE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 433.6,
+    "t": 102.47,
+    "sr_ann": 45.401,
+    "factor": "ORACLE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 424.75,
+    "t": 98.45,
+    "sr_ann": 43.622,
+    "factor": "ORACLE",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 0.08,
+    "t": 0.08,
+    "sr_ann": 0.035,
+    "factor": "NOISE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.58,
+    "t": -0.62,
+    "sr_ann": -0.274,
+    "factor": "NOISE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.7,
+    "t": 0.77,
+    "sr_ann": 0.341,
+    "factor": "NOISE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -1.45,
+    "t": -0.77,
+    "sr_ann": -0.339,
+    "factor": "NOISE",
+    "fold": "4"
+   }
+  ],
+  "book": {
+   "sr_net": 1.034,
+   "sr_gross": 1.257,
+   "vol_ann": 0.1298,
+   "turnover_ann": 39.86,
+   "cost_ann": 0.029,
+   "exposure_mean": 10.21
+  },
+  "n_instruments": 92,
+  "no_band": {
+   "sr_net": 1.019,
+   "sr_gross": 1.299,
+   "vol_ann": 0.1315,
+   "turnover_ann": 76.91,
+   "cost_ann": 0.0369,
+   "exposure_mean": 10.4
+  }
+ },
+ "trend_carry": {
+  "design": "time_series_book_net",
+  "calibration_valid": true,
+  "passed": true,
+  "pooled": {
+   "trend_carry": {
+    "n_days": 5217,
+    "mean_bp": 6.21,
+    "t": 5.02,
+    "sr_ann": 1.112
+   },
+   "ORACLE": {
+    "n_days": 5217,
+    "mean_bp": 432.38,
+    "t": 205.95,
+    "sr_ann": 45.622
+   },
+   "NOISE": {
+    "n_days": 5217,
+    "mean_bp": -0.31,
+    "t": -0.5,
+    "sr_ann": -0.11
+   }
+  },
+  "rows": [
+   {
+    "n_days": 1305,
+    "mean_bp": 13.31,
+    "t": 4.44,
+    "sr_ann": 1.967,
+    "factor": "trend_carry",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 4.71,
+    "t": 1.86,
+    "sr_ann": 0.823,
+    "factor": "trend_carry",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 6.43,
+    "t": 2.95,
+    "sr_ann": 1.308,
+    "factor": "trend_carry",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.39,
+    "t": 0.19,
+    "sr_ann": 0.083,
+    "factor": "trend_carry",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 426.19,
+    "t": 110.5,
+    "sr_ann": 48.942,
+    "factor": "ORACLE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 444.98,
+    "t": 102.15,
+    "sr_ann": 45.262,
+    "factor": "ORACLE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 433.6,
+    "t": 102.47,
+    "sr_ann": 45.401,
+    "factor": "ORACLE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 424.75,
+    "t": 98.45,
+    "sr_ann": 43.622,
+    "factor": "ORACLE",
+    "fold": "4"
+   },
+   {
+    "n_days": 1305,
+    "mean_bp": 0.08,
+    "t": 0.08,
+    "sr_ann": 0.035,
+    "factor": "NOISE",
+    "fold": "1"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -0.58,
+    "t": -0.62,
+    "sr_ann": -0.274,
+    "factor": "NOISE",
+    "fold": "2"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": 0.7,
+    "t": 0.77,
+    "sr_ann": 0.341,
+    "factor": "NOISE",
+    "fold": "3"
+   },
+   {
+    "n_days": 1304,
+    "mean_bp": -1.45,
+    "t": -0.77,
+    "sr_ann": -0.339,
+    "factor": "NOISE",
+    "fold": "4"
+   }
+  ],
+  "book": {
+   "sr_net": 1.112,
+   "sr_gross": 1.336,
+   "vol_ann": 0.143,
+   "turnover_ann": 75.9,
+   "cost_ann": 0.032,
+   "exposure_mean": 8.78
+  },
+  "n_instruments": 92,
+  "no_band": {
+   "sr_net": 1.065,
+   "sr_gross": 1.358,
+   "vol_ann": 0.1454,
+   "turnover_ann": 135.11,
+   "cost_ann": 0.0427,
+   "exposure_mean": 8.93
+  }
+ }
+}
