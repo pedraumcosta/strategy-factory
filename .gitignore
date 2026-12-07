@@ -8,6 +8,9 @@
 runs/*/artifacts/
 runs/*/data/
 *.sqlite
+# the write-ahead log holds the same rows; fetch_dryrun.sh copies it so reviews see recent trades
+*.sqlite-wal
+*.sqlite-shm
 *.feather
 *.parquet
 *.fthypt
