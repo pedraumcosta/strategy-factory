@@ -1,0 +1,21 @@
+# AudaceFi league run — the gateway VM's scripts
+
+Plan §17 topic 17. These run on the second VM (`audacefi-gateway`) under `~/audacefi/`,
+and the VM's copies must stay byte-identical with this folder. They hold no secret and
+none of the kit's code. The direct gateway itself (`run.mjs`, `gateway.mjs`,
+`preflight.mjs`, …) stays outside this repo, beside the kit checkout, as registered.
+
+| Script | What it does |
+|---|---|
+| `start.sh` | Preflight, config, then gateway and forwarder in `tmux -L audacefi`. Refuses while a gateway runs. |
+| `stop.sh` | Kills the tmux session. Refuses unless the forwarder state is a confirmed flat with nothing pending (`--force`; `--bot` also stops the bot). |
+| `read-state.sh` | Read-only record of the server's view (wallet, placement, discipline, account) into `state/s5/reads/<UTC time>/`. Safe during a run. |
+| `check.sh` | Preflight, config, dry start. Not during a run: the dry start opens the live journal. |
+| `make-config.py` | Operator config from the preflight files. `--require-eligible` refuses until the asset is listed. |
+| `forwarder-loop.sh` | Waits for the season start, creates the forwarder state once, restarts the forwarder only after the two halts where nothing was sent. |
+| `bot15m.sh` | Recreates the exerciser bot's container (`DonchianBreakoutEth15m`, dry-run, ETH/USDT). |
+
+**The API key.** `start.sh`, `read-state.sh` and `check.sh` read `AUDACEFI_API_KEY` from
+`~/audacefi/secrets/audacefi.env` (owner-only) when that file exists, and otherwise ask
+for it at a hidden prompt. The key is never passed on a command line, logged, or
+committed; `.env` files are ignored by this repo.
