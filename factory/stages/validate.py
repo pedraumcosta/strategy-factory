@@ -234,6 +234,7 @@ def _render_md(d: dict) -> str:
             f"- Sharpe (load-bearing): strategy **{gp['sharpe_strategy']:.2f}** "
             f"vs universe **{gp['sharpe_universe']:.2f}** → "
             f"{'PASS' if gp['pass_sharpe'] else '**FAIL**'}",
+            _weekly_sharpe_line(gp),
             f"- months beaten: {gp['months_beaten']} overall — "
             f"{gp['up_months_beaten']} in universe-up months, "
             f"{gp['down_months_beaten']} in universe-down months",
@@ -262,3 +263,19 @@ def _execute_notebook(run_dir: Path) -> None:
         parameters={"dossier_dir": str(run_dir / "artifacts")},
         progress_bar=False,
     )
+
+
+
+def _weekly_sharpe_line(gp: dict) -> str:
+    """Plan §17 topic 24: the weekly-block Sharpe pair beside the daily one.
+    Reported for HG2, never a verdict."""
+    if gp.get("sharpe_strategy_weekly") is None:
+        return ("- Sharpe on 7-day blocks (reported, not judged): "
+                + gp.get("sharpe_weekly_note", "not available"))
+    line = (f"- Sharpe on 7-day blocks (reported, not judged): strategy "
+            f"{gp['sharpe_strategy_weekly']:.2f} vs universe "
+            f"{gp['sharpe_universe_weekly']:.2f}")
+    if gp.get("sharpe_horizons_disagree"):
+        line += (" — **the daily and weekly horizons disagree on which side "
+                 "leads; read both before judging**")
+    return line
