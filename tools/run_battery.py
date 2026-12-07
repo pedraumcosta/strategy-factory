@@ -36,7 +36,8 @@ def ic_screen(name: str, factor_wide, panels, folds) -> dict:
     """The run_screen shape with an externally built candidate panel —
     NOISE/ORACLE arms identical to build_arms, judged by the same judge."""
     from factory.gates import factor as factor_judge
-    from factory.screens.screen import ORACLE_HORIZON, PERIODS, screen_window
+    from factory.screens.screen import (ORACLE_HORIZON, PERIODS,
+                                        placebo_columns, screen_window)
 
     close = panels["close"]
     rng = np.random.default_rng(SEED)
@@ -48,13 +49,17 @@ def ic_screen(name: str, factor_wide, panels, folds) -> dict:
     }
     fwd_by_p = {p: close.shift(-p) / close - 1.0 for p in PERIODS}
     rows = []
-    for arm, fw in arms.items():
+    for k, (arm, fw) in enumerate(arms.items()):
         for fid, s, e in folds:
             r = screen_window(fw, fwd_by_p, s, e)
             if r:
                 rows.append({**r, "factor": arm, "fold": fid})
         r = screen_window(fw, fwd_by_p, folds[0][1], folds[-1][2])
         if r:
+            # Plan §17 topic 27: the judged columns, from the arm's own
+            # name-permuted placebos on the single span
+            r.update(placebo_columns(fw, close, folds[0][1], folds[-1][2],
+                                     SEED + k))
             rows.append({**r, "factor": arm, "fold": "pooled"})
     str_rows = [{k: str(v) for k, v in r.items()} for r in rows]
     verdicts = {arm: factor_judge.judge(str_rows, arm) for arm in arms}
@@ -62,6 +67,10 @@ def ic_screen(name: str, factor_wide, panels, folds) -> dict:
     cand = verdicts[name]
     return {"design": "cross_sectional_ic", "calibration_valid": valid,
             "passed": bool(valid and cand.passed), "reason": cand.reason,
+            "family_p": cand.family_p,
+            "placebo_coverage": next(
+                (r.get("perm_coverage") for r in rows
+                 if r["factor"] == name and r["fold"] == "pooled"), None),
             "ic_by_horizon": {str(h): {k: round(x, 4) for k, x in v.items()}
                               for h, v in cand.ic_by_horizon.items()}}
 

@@ -126,3 +126,36 @@ def test_lowvol_ranktilt_dies_at_zero_fee_sanity():
     v = core.cost_coverage(f["gross_edge_per_trade"], f["roundtrip_cost"])
     assert not v.passed
     assert abs(v.numbers["coverage"] - f["cost_coverage_recorded"]) < 0.01
+
+
+# --- Plan §17 topic 27: the placebo judge, and the legacy path beside it -----
+
+def _rows(family_p, ic21=0.05):
+    base = {"factor": "F", "ic_mean_1": "0.01", "ic_std_1": "0.2", "ic_nmonths_1": "18",
+            "ic_mean_5": "0.02", "ic_std_5": "0.2", "ic_nmonths_5": "18",
+            "ic_mean_21": "0.30", "ic_std_21": "0.2", "ic_nmonths_21": "18"}
+    pooled = {**base, "fold": "pooled", "perm_family_p": str(family_p),
+              "perm_t_1": "0.5", "perm_p_1": "0.40", "perm_ic_1": "0.01",
+              "perm_t_5": "1.0", "perm_p_5": "0.20", "perm_ic_5": "0.02",
+              "perm_t_21": "3.0", "perm_p_21": "0.005", "perm_ic_21": str(ic21)}
+    return [{**base, "fold": "1"}, pooled]
+
+
+def test_placebo_judge_reads_the_family_p_not_the_fold_rows():
+    # the fold rows alone would pass the legacy formula (IC 0.30, t huge);
+    # the placebo family p decides
+    assert factor.judge(_rows(0.20), "F").passed is False
+    v = factor.judge(_rows(0.03), "F")
+    assert v.passed and v.family_p == 0.03 and "placebo family p" in v.reason
+    assert v.ic_by_horizon[21]["p"] == 0.005
+    # a small family p with a negative IC at the best horizon is not a pass
+    assert factor.judge(_rows(0.03, ic21=-0.05), "F").passed is False
+
+
+def test_legacy_csv_is_judged_by_the_formula_it_was_recorded_under():
+    rows = [r for r in _rows(0.9) if r["fold"] != "pooled"]
+    v = factor.judge(rows, "F")
+    assert v.passed and v.family_p is None and "legacy month-count t" in v.reason
+    f = GRAVEYARD["h1h3_factor"]
+    dead = factor.judge_csv(ROOT / f["screen_csv"], f["factor"])
+    assert not dead.passed and "legacy month-count t" in dead.reason
