@@ -332,3 +332,56 @@ def test_receiver_replies_map_per_sink(monkeypatch, http_status, body, kit, dire
     assert headers["Authorization"] == "Bearer " + "t" * 40
     assert headers["X-AudaceFi-Run-Scope"] == "s" * 64
     assert headers["Content-Length"] == str(len(payload))
+
+
+# ------------------------------------------------------------------ cutoff --
+
+CUT = Config(pair="ETH/USDT", symbol="TEST", target_bps=2000, expiry_s=55,
+             flat_after_ms=1_000_000)
+
+
+def unreachable():
+    raise AssertionError("freqtrade must not be read past the cutoff")
+
+
+def test_before_the_cutoff_the_bot_position_is_mirrored(tmp_path):
+    state, sent = new_state(tmp_path), []
+    report = forwarder.cycle(state, CUT, lambda: snap([trade("ETH/USDT")]),
+                             lambda p: sent.append(p) or "ranked", now_ms=lambda: 999_999)
+    assert report == {"event": "confirmed", "side": "long"} and len(sent) == 1
+
+
+def test_past_the_cutoff_a_long_is_closed_without_reading_the_bot(tmp_path):
+    state, sent = new_state(tmp_path), []
+    forwarder.cycle(state, CUT, lambda: snap([trade("ETH/USDT")]),
+                    lambda p: sent.append(p) or "ranked", now_ms=lambda: 999_999)
+    report = forwarder.cycle(state, CUT, unreachable,
+                             lambda p: sent.append(p) or "ranked", now_ms=lambda: 1_000_000)
+    assert report == {"event": "confirmed", "side": "flat"}
+    flat = json.loads(sent[-1])
+    assert flat["side"] == "flat" and flat["targetBps"] == 0 and flat["sequence"] == 2
+
+
+def test_past_the_cutoff_a_flat_book_stays_flat_whatever_the_bot_holds(tmp_path):
+    state, sent = new_state(tmp_path), []
+    report = forwarder.cycle(state, CUT, unreachable, sent.append, now_ms=lambda: 2_000_000)
+    assert report == {"event": "unchanged", "side": "flat", "cutoff": True} and sent == []
+
+
+def test_a_pending_entry_is_settled_first_then_closed(tmp_path):
+    state, sent = new_state(tmp_path), []
+    forwarder.cycle(state, CUT, lambda: snap([trade("ETH/USDT")]),
+                    lambda p: sent.append(p) or "finality-pending", now_ms=lambda: 999_999)
+    assert state.pending["side"] == "long"
+    forwarder.cycle(state, CUT, unreachable, lambda p: "ranked", now_ms=lambda: 1_500_000)
+    assert state.confirmed == "long" and state.pending is None
+    report = forwarder.cycle(state, CUT, unreachable, lambda p: "ranked", now_ms=lambda: 1_500_000)
+    assert report == {"event": "confirmed", "side": "flat"}
+
+
+def test_the_cutoff_time_needs_an_offset():
+    assert forwarder.parse_flat_after("2026-12-12T04:00:00+00:00") == 1_797_048_000_000
+    assert forwarder.parse_flat_after("2026-12-12T01:00:00-03:00") == 1_797_048_000_000
+    assert forwarder.parse_flat_after("2026-12-12T04:00:00Z") == 1_797_048_000_000
+    with pytest.raises(ValueError):
+        forwarder.parse_flat_after("2026-12-12T04:00:00")
