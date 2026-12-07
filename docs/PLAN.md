@@ -675,3 +675,35 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Out of scope.** The conditional studies; topic 8's battery and the pipeline runs' own S2 screens (re-judged on need); `ts_screen.py`; the horizons; anything out of sample. **Proof obligations.** `pytest` green; graveyard re-killed with identical reasons; a seeded factor with real information passes and seeded persistent noise fails in the suite; legacy and new CSVs are each judged by their own formula.
 
     **Part A result (run `calibration-topic27-20261207-194444`; synthetic only, zero trials): VALID.** 300 draws per null, each judged by the full rule against its own 199 placebos, family level 5 %, bound 8.5 %: false-pass rate **4.3 %** on noise redrawn daily, **2.7 %** on the AR(1) at 0.98, **5.7 %** on the AR(1) at 0.998. The family-p quartiles sit at 0.27–0.30 / 0.50–0.54 / 0.73–0.77 under all three, which is what a uniform p looks like. The rule holds its level from no persistence to near-permanent, where topic 26's four estimators and the standing judge did not. Parts B and C proceed.
+
+    **Part B shipped (2026-12-07; zero trials).** `factory/screens/placebo.py`; `screen.placebo_columns` writes the judged columns on the pooled row; `factor.judge` reads the family p, and falls back to the old formula — its reason now prefixed "legacy month-count t" — on a CSV without those columns. **286 tests green** (280 before, 6 new): the graveyard's H1/H3 factor is re-killed by the legacy path with the same numbers; the placebo judge ignores fold rows that would pass the old formula; a seeded factor with real information passes and seeded persistent noise fails. A screen now costs about 15 seconds more per arm.
+
+    **Part C results (run `battery-topic27-20261207-195100`, seventeen `factor_screen` rows, zero LLM spend): every run calibration-valid; sixteen of seventeen verdicts stand; one differs.**
+
+    | topic | screen | recorded (best t) | new t h1 / h5 / h21 | family p | new |
+    |---|---|---|---|---|---|
+    | 11 | `FundingCarryTilt` | PASS (4.71) | 5.94 / 4.51 / 2.83 | 0.010 | PASS |
+    | 11 | `ListingAgeEffect` | KILL (−2.43) | −7.14 / −4.72 / −2.59 | 0.985 | KILL |
+    | 12 | `EthBtcSectorCascade` | KILL (1.68) | 3.36 / 1.56 / −0.59 | 0.015 | PASS — **differs** |
+    | 12 | `OiPriceDivergence` | KILL (0.45) | −0.53 / 0.44 / −0.92 | 0.610 | KILL |
+    | 13 | `short_term_reversal` | PASS (2.09) | 6.20 / 2.35 / −2.83 | 0.015 | PASS |
+    | 13 | `low_volatility` | PASS (4.36) | 8.03 / 4.32 / 2.56 | 0.015 | PASS |
+    | 13 | `volume_shock` | KILL (−0.58) | −5.36 / −2.19 / −1.33 | 0.995 | KILL |
+    | 13 | `distance_from_highs` | PASS (3.05) | 1.13 / 2.31 / 2.42 | 0.040 | PASS |
+    | 13 | `FundingCarryTilt` | PASS (3.38) | 5.34 / 4.24 / 2.42 | 0.010 | PASS |
+    | 14 | `cmp_funding_carry` | PASS (3.44) | 5.25 / 4.24 / 2.42 | 0.010 | PASS |
+    | 14 | `cmp_distance_from_highs` | PASS (3.05) | 1.13 / 2.31 / 2.42 | 0.040 | PASS |
+    | 14 | `cmp_low_volatility` | PASS (4.36) | 8.03 / 4.32 / 2.56 | 0.015 | PASS |
+    | 14 | `CarryBreakoutComposite` | PASS (3.52) | 2.39 / 2.95 / 3.24 | 0.015 | PASS |
+    | 14 | `CarryBreakoutQuietComposite` | KILL (4.58) | 6.01 / 4.39 / 3.48 | 0.010 | KILL |
+    | 15 | `ewmac_16_64` | KILL (0.79) | −0.39 / 0.81 / −0.14 | 0.320 | KILL |
+    | 15 | `ewmac_32_128` | KILL (1.27) | 0.40 / 1.02 / 0.41 | 0.275 | KILL |
+    | 15 | `carry_vol` | KILL (0.31) | −2.62 / 0.05 / 0.74 | 0.415 | KILL |
+
+    **The valid re-read topic 25 could not give: all five topic 14 rows hold.** `cmp_funding_carry` at family p 0.010 and `cmp_distance_from_highs` at 0.040, so "real IC, unmonetizable alone" stands as written — and for the first time on a calibrated test. The second is the thin one: it passes on its 21-day horizon alone (p 0.015; 0.070 at five days, 0.295 at one). `CarryBreakoutQuietComposite` clears the judge and stays KILL on its second bar, h21 IC 0.0897 against its best component's 0.0922, as recorded. `CarryBreakoutComposite` keeps both bars (0.0640 against 0.0574).
+
+    **The one that differs: `EthBtcSectorCascade`, recorded KILL, reads PASS (family p 0.015).** All of it is at the one-day horizon — IC +0.0386, t 3.36, p 0.005 — fading to +0.0195 at five days and nothing at twenty-one. The old judge read that one-day IC at t 1.68 because it divided a daily variance by a month count; this is the understatement topic 25 found, on a live case. By the pre-committed rule it is recorded as **differs under the corrected judge** and nothing more: no S0 entry, the family not reopened. Two things travel with it for whoever rules: a one-day horizon is where §17.10's turnover arithmetic prices fast signals out at Binance taker, and its registration claimed kinship to `BtcLeadLag`, which is dead. Fourteen names, gated days only.
+
+    **Read across the table.** The short horizons are where the numbers moved: `low_volatility` 2.74 → 8.03 at one day, funding carry 1.54 → 5.25, and on the negative side `ListingAgeEffect` and `volume_shock` are far more decisively wrong-signed than recorded. The h21 statistics fell, as topic 25 read (3.44 → 2.42, 4.36 → 2.56), and no pass depended on the difference. **Placebo coverage is 0.85–0.87 on the expanded panels** and 1.0 on the legacy 17: reassigning histories across names with different listing dates loses about a seventh of the cells, the one place the placebo is not a perfect twin; no verdict here sits close enough to its bar for that to decide it, `distance_from_highs` at 0.040 being the nearest.
+
+    **What changed and what did not.** The judge is the placebo judge from this commit on, for the S2 stage and every battery. The committed results of topics 11 to 15 stay as recorded under the old formula. Not re-judged, by registration: topic 8's battery, the pipeline runs' own S2 screens, the conditional studies, the time-series judge. No stage verdict changes: every pass here died later on S2's estimate gates.
