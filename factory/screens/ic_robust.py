@@ -28,17 +28,18 @@ def plain_t(xs: list[float]) -> float:
 def newey_west_t(series, lag: int) -> float:
     """mean / sqrt(LRV / n), LRV = g0 + 2 * sum_{k=1..lag} (1 - k/(lag+1)) g_k
     on the demeaned series (autocovariances with divisor n)."""
-    xs = _clean(series)
+    import numpy as np
+
+    xs = np.asarray(_clean(series), dtype=float)
     n = len(xs)
     if n < 2:
         return float("nan")
     lag = min(lag, n - 1)
-    mean = statistics.fmean(xs)
-    d = [x - mean for x in xs]
-    lrv = sum(v * v for v in d) / n
+    mean = float(xs.mean())
+    d = xs - mean
+    lrv = float(d @ d) / n
     for k in range(1, lag + 1):
-        g = sum(d[i] * d[i - k] for i in range(k, n)) / n
-        lrv += 2 * (1 - k / (lag + 1)) * g
+        lrv += 2 * (1 - k / (lag + 1)) * float(d[k:] @ d[:-k]) / n
     return mean / math.sqrt(lrv / n) if lrv > 0 else float("nan")
 
 
