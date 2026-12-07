@@ -1,0 +1,104 @@
+{
+ "draws": 400,
+ "ar_coef": 0.98,
+ "bound": 0.075,
+ "names": 52,
+ "span": [
+  "2021-01-01",
+  "2025-07-01"
+ ],
+ "nulls": {
+  "iid": {
+   "nw_2h": {
+    "two_sided_rejection": {
+     "1": 0.0475,
+     "5": 0.045,
+     "21": 0.0575
+    },
+    "rule_false_pass": 0.085
+   },
+   "nw_4h": {
+    "two_sided_rejection": {
+     "1": 0.05,
+     "5": 0.045,
+     "21": 0.0625
+    },
+    "rule_false_pass": 0.0925
+   },
+   "nw_6h": {
+    "two_sided_rejection": {
+     "1": 0.0525,
+     "5": 0.05,
+     "21": 0.0675
+    },
+    "rule_false_pass": 0.0975
+   },
+   "every_h": {
+    "two_sided_rejection": {
+     "1": 0.0525,
+     "5": 0.03,
+     "21": 0.055
+    },
+    "rule_false_pass": 0.0675
+   },
+   "legacy_judge": {
+    "two_sided_rejection": {
+     "1": 0.0,
+     "5": 0.0,
+     "21": 0.0
+    },
+    "rule_false_pass": 0.0
+   }
+  },
+  "persistent": {
+   "nw_2h": {
+    "two_sided_rejection": {
+     "1": 0.09,
+     "5": 0.07,
+     "21": 0.075
+    },
+    "rule_false_pass": 0.0725
+   },
+   "nw_4h": {
+    "two_sided_rejection": {
+     "1": 0.09,
+     "5": 0.065,
+     "21": 0.08
+    },
+    "rule_false_pass": 0.0775
+   },
+   "nw_6h": {
+    "two_sided_rejection": {
+     "1": 0.0975,
+     "5": 0.0675,
+     "21": 0.0975
+    },
+    "rule_false_pass": 0.09
+   },
+   "every_h": {
+    "two_sided_rejection": {
+     "1": 0.0775,
+     "5": 0.055,
+     "21": 0.0425
+    },
+    "rule_false_pass": 0.065
+   },
+   "legacy_judge": {
+    "two_sided_rejection": {
+     "1": 0.0,
+     "5": 0.01,
+     "21": 0.1475
+    },
+    "rule_false_pass": 0.0875
+   }
+  }
+ },
+ "calibrated": {
+  "nw_2h": false,
+  "nw_4h": false,
+  "nw_6h": false,
+  "every_h": false,
+  "legacy_judge": false
+ },
+ "chosen": null
+}

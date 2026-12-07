@@ -643,3 +643,17 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Out of scope.** The conditional studies (Welch t on basket returns); topic 8's battery and the pipeline runs' own S2 screens, re-judged only on need; the time-series judge in `ts_screen.py`; the t ≥ 2 bar and the horizons; anything out of sample.
 
     **Proof obligations.** `pytest` green; the graveyard fixtures re-killed with identical reasons; the new judge passes a seeded factor with real information and fails seeded persistent noise in the test suite; a legacy CSV and a new CSV of the same data are both judged, each by its own formula.
+
+    **Part A result (run `calibration-topic26-20261207-192746`; synthetic only, zero trials): no estimator on the menu is calibrated, so parts B and C do not run and the judge stays as it is.** 52 names, 2021-01-01 → 2025-07-01, 400 draws per null, two-sided rejection rate at |t| ≥ 2 (nominal 4.6 %, bound 7.5 %):
+
+    | estimator | iid noise h1 / h5 / h21 | persistent noise h1 / h5 / h21 | rule false-pass, iid / persistent |
+    |---|---|---|---|
+    | Newey–West, L = 2h | 4.8 / 4.5 / 5.8 % | **9.0** / 7.0 / 7.5 % | 8.5 / 7.2 % |
+    | Newey–West, L = 4h | 5.0 / 4.5 / 6.2 % | **9.0** / 6.5 / **8.0** % | 9.2 / 7.8 % |
+    | Newey–West, L = 6h | 5.2 / 5.0 / 6.8 % | **9.8** / 6.8 / **9.8** % | 9.8 / 9.0 % |
+    | every h-th observation | 5.2 / 3.0 / 5.5 % | **7.8** / 5.5 / 4.2 % | 6.8 / 6.5 % |
+    | the standing judge (reported, not on the menu) | 0.0 / 0.0 / 0.0 % | 0.0 / 1.0 / **14.8** % | 0.0 / 8.8 % |
+
+    **What it shows.** Every candidate fails in the same place: a persistent score with no information, read at the one-day horizon, where even the plain t on every observation rejects 7.8 % of the time. Horizon overlap cannot be the cause at h = 1, so the dependence in a persistent factor's IC series is longer than any lag tied to the horizon reaches; a lag of 2h is two days there. The nearest miss is the every-h-th-observation t, inside the bound everywhere but that one cell. **The standing judge is measured for the first time, and it is miscalibrated in both directions:** it never rejects iid noise at any horizon, and it rejects persistent noise at h21 three times as often as its bar implies (14.8 %). That is the case topic 25 could only suggest. Its overall false-pass rate under persistent noise, 8.8 %, is in the same range as the alternatives' — the standing judge is not more lenient overall, it is lenient at h21 and blind at h1 and h5.
+
+    **What stands, and what is open.** The judge, every recorded verdict and topic 14's wording are unchanged; no candidate was read and nothing went on the ledger. Topic 25's numbers remain measurements without a valid calibration behind them. A corrected judge needs a statistic that is honest for persistent factors at short horizons — a lag that does not shrink with the horizon, or critical values taken from the persistent-noise distribution itself rather than from the normal table. Either is a new registration, written with this table in hand, which is legitimate because the table holds noise only.
