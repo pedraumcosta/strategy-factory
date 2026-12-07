@@ -22,7 +22,13 @@ Env: FT_API_URL/FT_API_USER/FT_API_PASS (as the poller), AUDACEFI_PAIR
 AUDACEFI_TARGET_BPS, AUDACEFI_EXPIRY_S (<=60), AUDACEFI_STATE (file path),
 AUDACEFI_EMIT (stdout|http|direct), AUDACEFI_RECEIVER_PORT,
 AUDACEFI_RECEIVER_TOKEN, AUDACEFI_RUN_SCOPE (http and direct sinks; the token
-never appears in argv or logs).
+never appears in argv or logs), AUDACEFI_FLAT_AFTER (optional ISO-8601 time
+with an offset).
+
+The one thing it says that the bot did not: from AUDACEFI_FLAT_AFTER on, the
+target is flat whatever freqtrade holds, and freqtrade is no longer read. The
+league forfeits a wallet that is not back in USDC at the season's end
+snapshot, so the exit cannot depend on the bot or on the link to it.
 
 Sinks: `http` is the kit's own receiver, where only a `ranked` receipt
 confirms. `direct` is the direct gateway kept outside this repo, which drives
@@ -188,10 +194,24 @@ class Config:
     symbol: str
     target_bps: int
     expiry_s: int
+    flat_after_ms: int | None = None   # from this time on the target is flat
 
     def __post_init__(self) -> None:
         if not 0 < self.expiry_s <= 60:
             raise ValueError("expiry must be within (0, 60] seconds")
+        if self.flat_after_ms is not None and (
+                type(self.flat_after_ms) is not int or self.flat_after_ms <= 0):
+            raise ValueError("flat_after_ms must be a positive integer")
+
+
+def parse_flat_after(text: str) -> int:
+    """AUDACEFI_FLAT_AFTER -> epoch ms. A time without an offset is refused:
+    a deadline read in the wrong zone is hours off."""
+    from datetime import datetime
+    when = datetime.fromisoformat(text.strip().replace("Z", "+00:00"))
+    if when.tzinfo is None:
+        raise ValueError("AUDACEFI_FLAT_AFTER needs a UTC offset, e.g. 2026-12-12T04:00:00+00:00")
+    return int(when.timestamp() * 1000)
 
 
 def _settle(state: State, reply_status: str, replies: Replies = RANKED) -> dict:
@@ -232,9 +252,11 @@ def cycle(state: State, cfg: Config,
     if state.pending is not None:
         return _settle(state, send(state.pending["payload"].encode()), replies)
 
-    current = position_from_snapshot(read_snapshot(), cfg.pair)
+    past_cutoff = cfg.flat_after_ms is not None and now_ms() >= cfg.flat_after_ms
+    # Past the cutoff freqtrade is not read at all: the exit must not wait on it.
+    current = "flat" if past_cutoff else position_from_snapshot(read_snapshot(), cfg.pair)
     if current == state.confirmed:
-        return {"event": "unchanged", "side": current}
+        return {"event": "unchanged", "side": current, **({"cutoff": True} if past_cutoff else {})}
 
     payload = build_signal(
         signal_id=f"fwd-{uuid.uuid4().hex[:24]}",
@@ -337,7 +359,9 @@ def main() -> None:
     cfg = Config(pair=os.environ["AUDACEFI_PAIR"],
                  symbol=os.environ["AUDACEFI_SYMBOL"],
                  target_bps=int(os.environ.get("AUDACEFI_TARGET_BPS", "2000")),
-                 expiry_s=int(os.environ.get("AUDACEFI_EXPIRY_S", "55")))
+                 expiry_s=int(os.environ.get("AUDACEFI_EXPIRY_S", "55")),
+                 flat_after_ms=(parse_flat_after(os.environ["AUDACEFI_FLAT_AFTER"])
+                                if os.environ.get("AUDACEFI_FLAT_AFTER") else None))
 
     def read_snapshot() -> dict:
         base = os.environ.get("FT_API_URL", "http://127.0.0.1:8080")
