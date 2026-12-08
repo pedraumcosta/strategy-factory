@@ -330,3 +330,104 @@ def test_s2_kills_an_impossible_turnover(tmp_path):
     res, _, _ = _run_s2(tmp_path, _est_card({**TILT_EST, "turnover_per_trade": 1.4}), None)
     assert res.status == "killed"
     assert "turnover_per_trade" in res.report
+
+
+# --- Plan §17 topic 28: asset() references and the where_pos gate -------------
+
+CASCADE = ("where_pos(-ts_ret(close, 3), (ts_ret(asset(close, ETH), 3) + "
+           "ts_ret(asset(close, SOL), 3)) / 2 - ts_ret(asset(close, BTC), 3))")
+
+
+def test_validate_accepts_the_topic28_gate_and_names_its_references():
+    dsl.validate(CASCADE)
+    assert dsl.referenced_assets(CASCADE) == {"ETH", "SOL", "BTC"}
+    assert dsl.referenced_assets(XSM) == set()
+
+
+@pytest.mark.parametrize("bad", [
+    "asset(close)",                      # arity
+    "asset(ts_ret(close, 1), BTC)",      # panel must be bare
+    "asset(close, btc)",                 # symbol must be upper-case
+    "asset(close, 'BTC')",               # and a bare name, not a string
+    "asset(close, volume)",              # a panel is not a symbol
+    "where_pos(close)",                  # arity
+    "BTC",                               # a symbol alone is not a panel
+    "where_pos(close, __import__)",      # still a closed grammar
+])
+def test_validate_rejects_malformed_references(bad):
+    with pytest.raises(dsl.FactorExprError):
+        dsl.validate(bad)
+
+
+def _gate_panels():
+    import pandas as pd
+    full = _panel(assets=6)["close"]
+    full.columns = ["BTC", "ETH", "SOL", "X0", "X1", "X2"]
+    uni = {"close": full[["X0", "X1", "X2"]]}
+    refs = {"close": full[["BTC", "ETH", "SOL"]]}
+    r3 = full.pct_change(3)
+    s = r3[["ETH", "SOL"]].mean(axis=1) - r3["BTC"]
+    want = (-r3[["X0", "X1", "X2"]]).where(s > 0)
+    return full, uni, refs, want, pd
+
+
+def test_gate_matches_the_battery_construction_with_references():
+    full, uni, refs, want, pd = _gate_panels()
+    out = dsl.evaluate(CASCADE, uni, refs)
+    pd.testing.assert_frame_equal(out, want)
+    assert list(out.columns) == ["X0", "X1", "X2"]   # references never ranked
+    assert out.isna().any().any() and out.notna().any().any()
+
+
+def test_an_asset_inside_the_universe_needs_no_reference():
+    full, _, _, _, pd = _gate_panels()
+    out = dsl.evaluate("asset(close, BTC)", {"close": full})
+    for c in full.columns:
+        pd.testing.assert_series_equal(out[c], full["BTC"], check_names=False)
+
+
+def test_an_unloaded_reference_is_refused():
+    _, uni, _, _, _ = _gate_panels()
+    with pytest.raises(dsl.FactorExprError, match="reference series"):
+        dsl.evaluate(CASCADE, uni)
+
+
+def test_gate_is_causal_by_construction():
+    _, uni, refs, _, pd = _gate_panels()
+    full = dsl.evaluate(CASCADE, uni, refs)
+    cut = 80
+    trunc = dsl.evaluate(CASCADE, {k: v.iloc[:cut] for k, v in uni.items()},
+                         {k: v.iloc[:cut] for k, v in refs.items()})
+    pd.testing.assert_frame_equal(full.iloc[:cut], trunc)
+
+
+def test_run_screen_loads_references_outside_the_universe(tmp_path):
+    panels = _panel(days=900, assets=9)
+    names = ["BTC", "ETH", "SOL"] + [f"A{i}" for i in range(6)]
+    for k in panels:
+        panels[k].columns = names
+    _write_feathers(tmp_path / "data", panels)
+    res = run_screen(
+        FactorSpec(name="Gate", expr=CASCADE,
+                   universe=[f"A{i}/USDT" for i in range(6)]),
+        tmp_path / "data", tmp_path / "out",
+        folds=[("1", "2021-01-01", "2022-06-30"), ("2", "2021-07-01", "2022-12-31")])
+    import csv
+    rows = list(csv.DictReader(open(res["csv"])))
+    assert {r["factor"] for r in rows} == {"Gate", "ORACLE", "NOISE"}
+    assert res["valid"]
+
+
+def test_card_rejects_a_reference_outside_the_registered_universes():
+    from factory import card as card_mod
+    card = {"name": "G", "premise": "p", "edge_source": "other",
+            "cross_sectional": True, "universe": ["ADA/USDT"],
+            "timeframe": "1d", "holding_period_days": 1,
+            "estimates": {"gross_edge_per_trade": 0.001, "per_trade_sd": 0.04,
+                          "trades_available": 1000},
+            "estimates_basis": "b", "parameters": {"n": 3}, "provenance": "t",
+            "factor": {"expr": "where_pos(-ts_ret(close, 3), "
+                               "ts_ret(asset(close, NOTACOIN), 3))"}}
+    assert any("NOTACOIN" in p for p in card_mod.validate(card))
+    card["factor"]["expr"] = CASCADE
+    assert card_mod.validate(card) == []

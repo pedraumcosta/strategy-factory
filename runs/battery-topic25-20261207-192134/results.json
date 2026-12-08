@@ -1,0 +1,370 @@
+{
+ "span": [
+  "2021-01-01",
+  "2025-07-01"
+ ],
+ "names": 52,
+ "calibration_arms": {
+  "NOISE": {
+   "1": {
+    "ic_mean": -0.0097,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": -2.46,
+    "t_month_count": -0.45,
+    "t_newey_west": -2.48,
+    "t_nonoverlap_median": -2.46,
+    "t_nonoverlap_min": -2.46,
+    "t_nonoverlap_max": -2.46,
+    "n_per_offset": 1643
+   },
+   "5": {
+    "ic_mean": -0.0041,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": -1.08,
+    "t_month_count": -0.2,
+    "t_newey_west": -1.17,
+    "t_nonoverlap_median": -0.93,
+    "t_nonoverlap_min": -1.54,
+    "t_nonoverlap_max": 0.72,
+    "n_per_offset": 328
+   },
+   "21": {
+    "ic_mean": -0.0003,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": -0.07,
+    "t_month_count": -0.01,
+    "t_newey_west": -0.08,
+    "t_nonoverlap_median": -0.29,
+    "t_nonoverlap_min": -1.39,
+    "t_nonoverlap_max": 2.15,
+    "n_per_offset": 78
+   }
+  },
+  "ORACLE": {
+   "1": {
+    "ic_mean": 0.2101,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": 40.54,
+    "t_month_count": 7.42,
+    "t_newey_west": 40.48,
+    "t_nonoverlap_median": 40.54,
+    "t_nonoverlap_min": 40.54,
+    "t_nonoverlap_max": 40.54,
+    "n_per_offset": 1643
+   },
+   "5": {
+    "ic_mean": 0.4654,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": 103.16,
+    "t_month_count": 18.87,
+    "t_newey_west": 56.96,
+    "t_nonoverlap_median": 45.94,
+    "t_nonoverlap_min": 44.55,
+    "t_nonoverlap_max": 48.81,
+    "n_per_offset": 328
+   },
+   "21": {
+    "ic_mean": 1.0,
+    "n_days": 1643,
+    "n_months": 55,
+    "t_daily_naive": NaN,
+    "t_month_count": NaN,
+    "t_newey_west": NaN,
+    "t_nonoverlap_median": NaN,
+    "t_nonoverlap_min": NaN,
+    "t_nonoverlap_max": NaN,
+    "n_per_offset": 0
+   }
+  }
+ },
+ "r2_calibration_valid": false,
+ "factors": {
+  "cmp_funding_carry": {
+   "r1_regression_identical": true,
+   "judge_recorded": {
+    "1": {
+     "mean": 0.0208,
+     "t": 1.5439
+    },
+    "5": {
+     "mean": 0.0411,
+     "t": 2.9761
+    },
+    "21": {
+     "mean": 0.0462,
+     "t": 3.4362
+    }
+   },
+   "robust": {
+    "1": {
+     "ic_mean": 0.0239,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 5.25,
+     "t_month_count": 0.96,
+     "t_newey_west": 5.35,
+     "t_nonoverlap_median": 5.25,
+     "t_nonoverlap_min": 5.25,
+     "t_nonoverlap_max": 5.25,
+     "n_per_offset": 1643
+    },
+    "5": {
+     "ic_mean": 0.0469,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 10.1,
+     "t_month_count": 1.85,
+     "t_newey_west": 5.03,
+     "t_nonoverlap_median": 4.55,
+     "t_nonoverlap_min": 3.6,
+     "t_nonoverlap_max": 5.3,
+     "n_per_offset": 328
+    },
+    "21": {
+     "ic_mean": 0.0506,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 11.19,
+     "t_month_count": 2.05,
+     "t_newey_west": 3.35,
+     "t_nonoverlap_median": 2.42,
+     "t_nonoverlap_min": 1.43,
+     "t_nonoverlap_max": 3.28,
+     "n_per_offset": 78
+    }
+   },
+   "r3_holds_at_standing_bar": true
+  },
+  "cmp_distance_from_highs": {
+   "r1_regression_identical": true,
+   "judge_recorded": {
+    "1": {
+     "mean": 0.0083,
+     "t": 0.4223
+    },
+    "5": {
+     "mean": 0.0326,
+     "t": 1.6652
+    },
+    "21": {
+     "mean": 0.0596,
+     "t": 3.0519
+    }
+   },
+   "robust": {
+    "1": {
+     "ic_mean": 0.0075,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 1.13,
+     "t_month_count": 0.21,
+     "t_newey_west": 1.16,
+     "t_nonoverlap_median": 1.13,
+     "t_nonoverlap_min": 1.13,
+     "t_nonoverlap_max": 1.13,
+     "n_per_offset": 1643
+    },
+    "5": {
+     "ic_mean": 0.0341,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 5.14,
+     "t_month_count": 0.94,
+     "t_newey_west": 2.64,
+     "t_nonoverlap_median": 2.31,
+     "t_nonoverlap_min": 1.8,
+     "t_nonoverlap_max": 2.76,
+     "n_per_offset": 328
+    },
+    "21": {
+     "ic_mean": 0.0574,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 8.69,
+     "t_month_count": 1.59,
+     "t_newey_west": 2.28,
+     "t_nonoverlap_median": 1.83,
+     "t_nonoverlap_min": 1.3,
+     "t_nonoverlap_max": 2.5,
+     "n_per_offset": 78
+    }
+   },
+   "r3_holds_at_standing_bar": true
+  },
+  "cmp_low_volatility": {
+   "r1_regression_identical": true,
+   "judge_recorded": {
+    "1": {
+     "mean": 0.063,
+     "t": 2.7439
+    },
+    "5": {
+     "mean": 0.0704,
+     "t": 3.1509
+    },
+    "21": {
+     "mean": 0.0988,
+     "t": 4.3614
+    }
+   },
+   "robust": {
+    "1": {
+     "ic_mean": 0.0611,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 8.03,
+     "t_month_count": 1.47,
+     "t_newey_west": 8.65,
+     "t_nonoverlap_median": 8.03,
+     "t_nonoverlap_min": 8.03,
+     "t_nonoverlap_max": 8.03,
+     "n_per_offset": 1643
+    },
+    "5": {
+     "ic_mean": 0.0682,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 9.16,
+     "t_month_count": 1.68,
+     "t_newey_west": 4.75,
+     "t_nonoverlap_median": 4.16,
+     "t_nonoverlap_min": 3.61,
+     "t_nonoverlap_max": 4.63,
+     "n_per_offset": 328
+    },
+    "21": {
+     "ic_mean": 0.0922,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 12.29,
+     "t_month_count": 2.25,
+     "t_newey_west": 2.88,
+     "t_nonoverlap_median": 2.73,
+     "t_nonoverlap_min": 2.15,
+     "t_nonoverlap_max": 3.12,
+     "n_per_offset": 78
+    }
+   },
+   "r3_holds_at_standing_bar": true
+  },
+  "CarryBreakoutComposite": {
+   "r1_regression_identical": true,
+   "judge_recorded": {
+    "1": {
+     "mean": 0.0125,
+     "t": 0.722
+    },
+    "5": {
+     "mean": 0.0375,
+     "t": 2.1649
+    },
+    "21": {
+     "mean": 0.062,
+     "t": 3.5232
+    }
+   },
+   "robust": {
+    "1": {
+     "ic_mean": 0.014,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 2.39,
+     "t_month_count": 0.44,
+     "t_newey_west": 2.45,
+     "t_nonoverlap_median": 2.39,
+     "t_nonoverlap_min": 2.39,
+     "t_nonoverlap_max": 2.39,
+     "n_per_offset": 1643
+    },
+    "5": {
+     "ic_mean": 0.0421,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 7.17,
+     "t_month_count": 1.31,
+     "t_newey_west": 3.59,
+     "t_nonoverlap_median": 3.24,
+     "t_nonoverlap_min": 2.41,
+     "t_nonoverlap_max": 4.02,
+     "n_per_offset": 328
+    },
+    "21": {
+     "ic_mean": 0.064,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 10.77,
+     "t_month_count": 1.97,
+     "t_newey_west": 2.86,
+     "t_nonoverlap_median": 2.23,
+     "t_nonoverlap_min": 1.83,
+     "t_nonoverlap_max": 3.24,
+     "n_per_offset": 78
+    }
+   },
+   "r3_holds_at_standing_bar": true
+  },
+  "CarryBreakoutQuietComposite": {
+   "r1_regression_identical": true,
+   "judge_recorded": {
+    "1": {
+     "mean": 0.0398,
+     "t": 1.9717
+    },
+    "5": {
+     "mean": 0.0629,
+     "t": 3.1286
+    },
+    "21": {
+     "mean": 0.0898,
+     "t": 4.5771
+    }
+   },
+   "robust": {
+    "1": {
+     "ic_mean": 0.0406,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 6.01,
+     "t_month_count": 1.1,
+     "t_newey_west": 6.27,
+     "t_nonoverlap_median": 6.01,
+     "t_nonoverlap_min": 6.01,
+     "t_nonoverlap_max": 6.01,
+     "n_per_offset": 1643
+    },
+    "5": {
+     "ic_mean": 0.0664,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 9.83,
+     "t_month_count": 1.8,
+     "t_newey_west": 5.1,
+     "t_nonoverlap_median": 4.43,
+     "t_nonoverlap_min": 3.63,
+     "t_nonoverlap_max": 5.08,
+     "n_per_offset": 328
+    },
+    "21": {
+     "ic_mean": 0.0897,
+     "n_days": 1643,
+     "n_months": 55,
+     "t_daily_naive": 13.65,
+     "t_month_count": 2.5,
+     "t_newey_west": 3.5,
+     "t_nonoverlap_median": 2.92,
+     "t_nonoverlap_min": 2.42,
+     "t_nonoverlap_max": 3.56,
+     "n_per_offset": 78
+    }
+   },
+   "r3_holds_at_standing_bar": true
+  }
+ },
+ "r1_regression_identical": true,
+ "run_valid": false
+}

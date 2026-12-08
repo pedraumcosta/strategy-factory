@@ -1,0 +1,33 @@
+{
+ "draws": 300,
+ "n_placebos": 199,
+ "family_alpha": 0.05,
+ "bound": 0.085,
+ "nulls": {
+  "iid": {
+   "false_pass_rate": 0.043333333333333335,
+   "family_p_quartiles": [
+    0.28,
+    0.52,
+    0.735
+   ]
+  },
+  "ar_0.98": {
+   "false_pass_rate": 0.02666666666666667,
+   "family_p_quartiles": [
+    0.3,
+    0.54,
+    0.745
+   ]
+  },
+  "ar_0.998": {
+   "false_pass_rate": 0.056666666666666664,
+   "family_p_quartiles": [
+    0.27,
+    0.5,
+    0.77
+   ]
+  }
+ },
+ "valid": true
+}

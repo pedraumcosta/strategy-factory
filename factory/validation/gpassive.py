@@ -97,6 +97,34 @@ def monthly(x):
     return (1 + x).resample("ME").prod() - 1
 
 
+# Plan §17 topic 24: a second Sharpe on non-overlapping 7-day blocks,
+# reported beside the daily one and never judged. Daily returns are serially
+# correlated in most recorded equity curves, the universe benchmark more
+# than the strategies (1.42 daily vs 1.15 weekly on the five-year window),
+# so the daily-basis gap is partly a horizon effect.
+BLOCK_DAYS = 7
+MIN_BLOCKS = 26
+
+
+def block_sharpe(rets, periods_per_year: int = 365,
+                 block_days: int = BLOCK_DAYS) -> float | None:
+    """Annualized Sharpe of summed log returns over consecutive
+    non-overlapping blocks anchored at the first row; a trailing partial
+    block is dropped. None under MIN_BLOCKS blocks or at zero variance."""
+    import math
+
+    logs = [math.log1p(float(r)) for r in rets]
+    n = len(logs) // block_days
+    if n < MIN_BLOCKS:
+        return None
+    sums = [sum(logs[i * block_days:(i + 1) * block_days]) for i in range(n)]
+    mean = sum(sums) / n
+    var = sum((x - mean) ** 2 for x in sums) / (n - 1)
+    if var <= 1e-24:  # constant returns: block sums differ only by float noise
+        return None
+    return mean / math.sqrt(var) * math.sqrt(periods_per_year / block_days)
+
+
 def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
     """-> (tear_sheet, g_passive) dossier sections."""
     rets = c.rets
@@ -131,6 +159,9 @@ def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
     # realized exposure, the rest in cash
     scaled = float((1 + bench * exp).prod() - 1)
     sr_b = dsr_mod.sharpe(bench.tolist(), periods_per_year)
+    sr_w = block_sharpe(rets.tolist(), periods_per_year)
+    sr_bw = block_sharpe(bench.tolist(), periods_per_year)
+    weekly_ok = sr_w is not None and sr_bw is not None
 
     mb = monthly(bench)
     beaten = m > mb
@@ -147,6 +178,15 @@ def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
         "excess_pp_raw": round((tot - btot) * 100, 2),
         "sharpe_strategy": round(sr, 3),
         "sharpe_universe": round(sr_b, 3),
+        # topic 24: reported, never judged — pass_sharpe stays the daily one
+        "sharpe_strategy_weekly": round(sr_w, 3) if weekly_ok else None,
+        "sharpe_universe_weekly": round(sr_bw, 3) if weekly_ok else None,
+        "sharpe_horizons_disagree": (bool((sr > sr_b) != (sr_w > sr_bw))
+                                     if weekly_ok else None),
+        "sharpe_weekly_note": (
+            None if weekly_ok else
+            f"weekly-block Sharpe not reported: fewer than {MIN_BLOCKS} "
+            f"complete {BLOCK_DAYS}-day blocks, or zero variance"),
         "months_beaten": f"{int(beaten.sum())}/{len(m)}",
         "up_months_beaten": f"{int((beaten & up).sum())}/{int(up.sum())}",
         "down_months_beaten": f"{int((beaten & ~up).sum())}/{int((~up).sum())}",

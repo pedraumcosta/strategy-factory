@@ -100,4 +100,10 @@ def validate(card: dict) -> list[str]:
                 dsl.validate(expr)
             except dsl.FactorExprError as e:
                 problems.append(f"factor.expr rejected by the causal DSL: {e}")
+            else:
+                stray = sorted(dsl.referenced_assets(expr) - universe.known())
+                if stray:
+                    problems.append(
+                        f"factor.expr names assets outside the registered "
+                        f"universes: {stray}")
     return problems

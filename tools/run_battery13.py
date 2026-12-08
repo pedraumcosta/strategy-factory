@@ -10,6 +10,11 @@ CALIBRATION measurements of component IC at wider breadth — a PASS
 reopens no closed family and sends nothing to S0 (docs/PLAN.md §17.13).
 
   uv run python tools/run_battery13.py
+
+Plan §17 topic 27 (2026-12-07): the judge now reads a placebo family p on a
+single span, so the bit-for-bit regression arm below no longer reproduces
+the committed results recorded under the old month-count t. That is the
+gate change, not a data or seam fault.
 """
 
 from __future__ import annotations

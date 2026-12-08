@@ -6,6 +6,11 @@ expectation: EXACT equality against the committed results.json). Advisory
 kin correlations reported, never gated. Zero LLM spend.
 
   uv run python tools/run_battery15.py
+
+Plan §17 topic 27 (2026-12-07): the judge now reads a placebo family p on a
+single span, so the bit-for-bit regression arm below no longer reproduces
+the committed results recorded under the old month-count t. That is the
+gate change, not a data or seam fault.
 """
 
 from __future__ import annotations

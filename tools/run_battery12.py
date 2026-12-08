@@ -7,6 +7,11 @@ of data/seam integrity rather than of a rewrite. Zero LLM spend.
 
   uv run python tools/run_battery12.py
 
+Plan §17 topic 27 (2026-12-07): the judge now reads a placebo family p on a
+single span, so the bit-for-bit regression arm below no longer reproduces
+the committed results recorded under the old month-count t. That is the
+gate change, not a data or seam fault.
+
 OiPriceDivergence runs only when ~/freqtrade-data/oi/ holds all 17
 feathers (tools/fetch_oi.py); otherwise it is reported as pending and a
 later invocation records it in its own run directory.

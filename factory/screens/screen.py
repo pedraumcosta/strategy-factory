@@ -219,7 +219,35 @@ def screen_window(factor_wide, fwd_by_p: dict, start: str, end: str) -> dict | N
     return out
 
 
-def build_arms(spec: FactorSpec, panels: dict) -> dict:
+def placebo_columns(factor_wide, close, start: str, end: str, seed: int) -> dict:
+    """The pooled row's judged columns — Plan §17 topic 27. One span, every
+    date once; the bar comes from the factor's own name-permuted placebos."""
+    from factory.screens import placebo
+
+    r = placebo.placebo_test(factor_wide, close, start, end, seed, periods=PERIODS)
+    out = {"perm_family_p": r["family_p"], "perm_coverage": r["placebo_coverage"]}
+    for p in PERIODS:
+        out[f"perm_t_{p}"] = r["t"][p]
+        out[f"perm_p_{p}"] = r["p"][p]
+        out[f"perm_ic_{p}"] = r["ic_mean"][p]
+    return out
+
+
+def load_refs(spec: FactorSpec, data_dir: Path, panels: dict) -> dict | None:
+    """Panels for assets the expression names through asset() that are not
+    in the universe (Plan §17 topic 28), on close's index and under the same
+    hard stop. Reference series only: they feed the expression and never
+    join the ranked cross-section, the arms or the placebos."""
+    from factory.screens import dsl
+
+    syms = sorted(dsl.referenced_assets(spec.expr) - set(panels["close"].columns))
+    if not syms:
+        return None
+    ref = load_panels(data_dir, syms, spec.timeframe)
+    return {k: v.reindex(panels["close"].index) for k, v in ref.items()}
+
+
+def build_arms(spec: FactorSpec, panels: dict, refs: dict | None = None) -> dict:
     """candidate + the two calibration arms. ORACLE is built HERE, by the
     harness — the DSL cannot express look-ahead, which is the point."""
     import numpy as np
@@ -232,7 +260,7 @@ def build_arms(spec: FactorSpec, panels: dict) -> dict:
     noise = pd.DataFrame(rng.standard_normal(close.shape),
                          index=close.index, columns=close.columns)
     oracle = close.shift(-ORACLE_HORIZON) / close - 1.0
-    return {spec.name: dsl.evaluate(spec.expr, panels),
+    return {spec.name: dsl.evaluate(spec.expr, panels, refs),
             "NOISE": noise, "ORACLE": oracle}
 
 
@@ -243,25 +271,27 @@ def run_screen(spec: FactorSpec, data_dir: Path, out_dir: Path,
     {valid, verdicts: {arm: FactorVerdict}, csv, report}."""
     folds = folds or registered_folds()
     panels = load_panels(data_dir, spec.universe, spec.timeframe)
-    arms = build_arms(spec, panels)
+    arms = build_arms(spec, panels, load_refs(spec, data_dir, panels))
     fwd_by_p = {p: panels["close"].shift(-p) / panels["close"] - 1.0
                 for p in PERIODS}
 
     rows = []
-    for name, fw in arms.items():
+    for k, (name, fw) in enumerate(arms.items()):
         for fid, s, e in folds:
             r = screen_window(fw, fwd_by_p, s, e)
             if r:
                 rows.append({**r, "factor": name, "fold": fid})
         r = screen_window(fw, fwd_by_p, folds[0][1], folds[-1][2])
         if r:
+            r.update(placebo_columns(fw, panels["close"], folds[0][1],
+                                     folds[-1][2], spec.seed + k))
             rows.append({**r, "factor": name, "fold": "pooled"})
 
     out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / "factor_screen.csv"
-    cols = list(rows[0].keys()) if rows else ["factor", "fold"]
+    cols = list(dict.fromkeys(k for r in rows for k in r)) or ["factor", "fold"]
     with open(csv_path, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
+        w = csv.DictWriter(fh, fieldnames=cols, restval="")
         w.writeheader()
         w.writerows(rows)
 
