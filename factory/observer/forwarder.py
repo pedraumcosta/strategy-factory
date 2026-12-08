@@ -9,7 +9,8 @@ it differs from the last AudaceFi-confirmed state, emit one signal event
 sink: stdout JSON Lines (the kit's offline preview) or the kit's local HTTP
 receiver. Everything ambiguous fails closed: an unreachable API, a bot not
 running, a short or malformed position, a corrupt state file, or an
-unresolved earlier signal each emit nothing.
+unresolved earlier signal each emit nothing. An entry order that is placed
+but wholly unfilled is not ambiguous, only early: that cycle waits.
 
 State is one JSON file (`AUDACEFI_STATE`), written atomically BEFORE any send
 (the kit's save-before-send rule), holding the last confirmed side, the
@@ -81,13 +82,21 @@ class Halt(Exception):
     """A condition the forwarder refuses to act past without an operator."""
 
 
+class Unsettled(Exception):
+    """The bot is mid-transition and its position is not yet a fact: wait a
+    cycle, send nothing, change nothing. Never a halt — it resolves by itself
+    within the bot's own order timeout."""
+
+
 # ---------------------------------------------------------------- position --
 
 def position_from_snapshot(snap: dict, pair: str) -> str:
     """Confirmed spot position for one pair, from a poller snapshot.
 
-    Returns "long" or "flat"; raises Halt on anything ambiguous. Other
-    pairs' trades are ignored — the bot may trade many, we mirror one.
+    Returns "long" or "flat"; raises Halt on anything ambiguous, and
+    Unsettled while an entry order sits wholly unfilled (a partial fill is
+    already a long). Other pairs' trades are ignored — the bot may trade
+    many, we mirror one.
     """
     if not snap.get("ok"):
         raise Halt(f"freqtrade unreachable: {snap.get('error')}")
@@ -96,7 +105,7 @@ def position_from_snapshot(snap: dict, pair: str) -> str:
     rows = snap.get("status")
     if not isinstance(rows, list):
         raise Halt("status payload is not a list")
-    mine = []
+    mine, unfilled = [], []
     for row in rows:
         if not isinstance(row, dict) or "pair" not in row:
             raise Halt("malformed status row")
@@ -107,11 +116,25 @@ def position_from_snapshot(snap: dict, pair: str) -> str:
         if not row.get("is_open", True):
             continue
         amount = row.get("amount")
-        if not isinstance(amount, (int, float)) or amount <= 0:
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)) \
+                or amount < 0:
             raise Halt(f"open trade with non-positive amount: {amount!r}")
+        if amount == 0:
+            # freqtrade opens the trade row when it PLACES the entry order, so
+            # until the first fill the row is open with amount 0 and an open
+            # order (2026-12-08: a poll landed in that window and halted the
+            # run for a day). Zero with no open order is still unexplained.
+            if row.get("has_open_orders") is not True:
+                raise Halt("open trade with non-positive amount: "
+                           f"{amount!r} and no open order")
+            unfilled.append(row)
+            continue
         mine.append(row)
-    if len(mine) > 1:
-        raise Halt(f"{len(mine)} open trades on {pair}; expected at most one")
+    if len(mine) + len(unfilled) > 1:
+        raise Halt(f"{len(mine) + len(unfilled)} open trades on {pair}; "
+                   "expected at most one")
+    if unfilled:
+        raise Unsettled("entry order placed, nothing filled yet")
     return "long" if mine else "flat"
 
 
@@ -254,7 +277,14 @@ def cycle(state: State, cfg: Config,
 
     past_cutoff = cfg.flat_after_ms is not None and now_ms() >= cfg.flat_after_ms
     # Past the cutoff freqtrade is not read at all: the exit must not wait on it.
-    current = "flat" if past_cutoff else position_from_snapshot(read_snapshot(), cfg.pair)
+    try:
+        current = ("flat" if past_cutoff
+                   else position_from_snapshot(read_snapshot(), cfg.pair))
+    except Unsettled as wait:
+        # Not a transition yet: the confirmed side stands and nothing is sent.
+        # If the order fills, the next cycle sees a long; if it times out, the
+        # bot drops the row and the next cycle sees flat.
+        return {"event": "unsettled", "side": state.confirmed, "reason": str(wait)}
     if current == state.confirmed:
         return {"event": "unchanged", "side": current, **({"cutoff": True} if past_cutoff else {})}
 

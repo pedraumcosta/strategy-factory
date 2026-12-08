@@ -6,7 +6,7 @@ import json
 import pytest
 
 from factory.observer import forwarder
-from factory.observer.forwarder import Config, Halt, State
+from factory.observer.forwarder import Config, Halt, State, Unsettled
 
 
 def snap(rows, ok=True, state="running", error=None):
@@ -16,8 +16,14 @@ def snap(rows, ok=True, state="running", error=None):
     return out
 
 
-def trade(pair, amount=1.5, is_open=True, is_short=False):
-    return {"pair": pair, "amount": amount, "is_open": is_open, "is_short": is_short}
+def trade(pair, amount=1.5, is_open=True, is_short=False, has_open_orders=False):
+    return {"pair": pair, "amount": amount, "is_open": is_open,
+            "is_short": is_short, "has_open_orders": has_open_orders}
+
+
+def unfilled(pair):
+    """What freqtrade reports between placing an entry order and its first fill."""
+    return trade(pair, amount=0.0, has_open_orders=True)
 
 
 CFG = Config(pair="ETH/USDT", symbol="TEST", target_bps=2000, expiry_s=55)
@@ -49,12 +55,73 @@ def test_position_closed_trade_rows_do_not_count():
     snap(None),
     snap([{"amount": 1}]),                                  # row without pair
     snap([trade("ETH/USDT", is_short=True)]),               # short needs review
-    snap([trade("ETH/USDT", amount=0)]),                    # non-positive amount
+    snap([trade("ETH/USDT", amount=0)]),                    # zero, no open order
+    snap([trade("ETH/USDT", amount=-1, has_open_orders=True)]),   # negative
+    snap([trade("ETH/USDT", amount=None, has_open_orders=True)]),
+    snap([{"pair": "ETH/USDT", "amount": 0.0}]),            # zero, field absent
+    snap([trade("ETH/USDT"), unfilled("ETH/USDT")]),        # filled + unfilled
     snap([trade("ETH/USDT"), trade("ETH/USDT")]),           # duplicate opens
 ])
 def test_position_fails_closed_on_ambiguity(bad):
     with pytest.raises(Halt):
         forwarder.position_from_snapshot(bad, "ETH/USDT")
+
+
+def test_position_unfilled_entry_is_unsettled_not_a_halt():
+    """2026-12-08 05:15:13 UTC: the poll landed 12 s after the bot placed its
+    first entry order, read amount 0.0, and halted the Season 5 run."""
+    with pytest.raises(Unsettled):
+        forwarder.position_from_snapshot(snap([unfilled("ETH/USDT")]), "ETH/USDT")
+    # another pair's unfilled order is not ours
+    assert forwarder.position_from_snapshot(
+        snap([unfilled("BTC/USDT")]), "ETH/USDT") == "flat"
+    # a partial fill is already a position, open order or not
+    assert forwarder.position_from_snapshot(
+        snap([trade("ETH/USDT", amount=0.01, has_open_orders=True)]),
+        "ETH/USDT") == "long"
+
+
+@pytest.mark.parametrize("confirmed", ["flat", "long"])
+def test_cycle_waits_through_an_unfilled_entry_and_sends_nothing(tmp_path, confirmed):
+    state = new_state(tmp_path)
+    state.confirmed = confirmed
+    state.save()
+    sent = []
+
+    def send(payload):
+        sent.append(payload)
+        return "ranked"
+
+    report = forwarder.cycle(state, CFG, lambda: snap([unfilled("ETH/USDT")]), send)
+    assert report["event"] == "unsettled" and report["side"] == confirmed
+    assert sent == []
+    saved = State.load(state.path)
+    assert (saved.confirmed, saved.sequence, saved.pending) == (confirmed, 0, None)
+
+
+def test_cycle_forwards_the_long_once_the_entry_fills(tmp_path):
+    state = new_state(tmp_path)
+    snaps = iter([snap([unfilled("ETH/USDT")]), snap([trade("ETH/USDT")])])
+    sent = []
+
+    def send(payload):
+        sent.append(json.loads(payload))
+        return "ranked"
+
+    assert forwarder.cycle(state, CFG, lambda: next(snaps), send)["event"] == "unsettled"
+    report = forwarder.cycle(state, CFG, lambda: next(snaps), send)
+    assert report == {"event": "confirmed", "side": "long"}
+    assert [e["side"] for e in sent] == ["long"] and sent[0]["sequence"] == 1
+
+
+def test_cycle_stays_flat_when_the_unfilled_entry_times_out(tmp_path):
+    state = new_state(tmp_path)
+    snaps = iter([snap([unfilled("ETH/USDT")]), snap([])])
+    sent = []
+    forwarder.cycle(state, CFG, lambda: next(snaps), lambda p: sent.append(p) or "ranked")
+    report = forwarder.cycle(state, CFG, lambda: next(snaps),
+                             lambda p: sent.append(p) or "ranked")
+    assert report == {"event": "unchanged", "side": "flat"} and sent == []
 
 
 # ------------------------------------------------------------------ signal --
