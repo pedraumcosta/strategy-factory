@@ -45,6 +45,12 @@ Write exactly two files into the current directory:
      `ts_ewma(x, n)` (EWMA, pandas span semantics) with n a
      positive int literal; cross-sectional `cs_rank(x)`, `cs_zscore(x)`;
      `log(x)`, `abs(x)`, `sign(x)`; and + - * / with numeric literals.
+     For a market-level gate: `asset(panel, SYM)` is one named asset's
+     series broadcast to every name (e.g. `asset(close, BTC)`; SYM is a bare
+     upper-case symbol from the registered universes and need NOT be in the
+     card's universe — it is then a reference series, never ranked or
+     traded), and `where_pos(x, s)` is `x` where `s > 0` and no value
+     elsewhere.
      Example (classic risk-adjusted momentum):
      `ts_ret(close, 40) / ts_std(ts_ret(close, 1), 40)`.
      The expression IS the factor the S2 screen measures; look-ahead is

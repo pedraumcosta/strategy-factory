@@ -24,6 +24,7 @@ proven in tests/test_cemd.py, minimum window MIN_EMD_WINDOW.
 from __future__ import annotations
 
 import ast
+import re
 
 # funding at date t = the day's 8h funding events, all settled before the
 # daily close at t — so referencing it is causal under the same rule as close
@@ -32,6 +33,15 @@ PANELS = ("close", "volume", "funding")
 WINDOW_FUNCS = ("ts_ret", "ts_mean", "ts_std", "ts_min", "ts_max",
                 "ts_sum", "ts_lag", "ts_ewma", "ts_emd_trend", "ts_emd_noise")
 UNARY_FUNCS = ("cs_rank", "cs_zscore", "log", "abs", "sign")
+# Plan §17 topic 28: a market-level gate needs to name an asset and to
+# switch a factor off. asset(panel, SYM) is one named asset's series
+# broadcast across the universe's columns (a REFERENCE: it may sit outside
+# the card's universe and never joins the ranked cross-section);
+# where_pos(x, s) is x where s > 0, no value elsewhere. Both map the value
+# at t to rows at t, so the causality contract is untouched.
+ASSET_FUNC = "asset"
+GATE_FUNC = "where_pos"
+_SYMBOL = re.compile(r"[A-Z][A-Z0-9]*\Z")
 MAX_WINDOW = 365
 # causal-EMD features (Plan §17.4): per-bar sifting needs room to find
 # oscillatory modes — a smaller window is numerology, so it does not parse
@@ -98,10 +108,28 @@ def validate(expr: str) -> ast.Expression:
                 if len(node.args) != 1:
                     raise FactorExprError(f"{fn} takes one argument")
                 check(node.args[0])
+            elif fn == ASSET_FUNC:
+                if len(node.args) != 2:
+                    raise FactorExprError("asset takes (panel, SYMBOL)")
+                p, sym = node.args
+                if not (isinstance(p, ast.Name) and p.id in PANELS):
+                    raise FactorExprError(
+                        f"asset: first argument must be a bare panel {PANELS}")
+                if not (isinstance(sym, ast.Name) and sym.id not in PANELS
+                        and _SYMBOL.match(sym.id)):
+                    raise FactorExprError(
+                        "asset: second argument must be a bare upper-case "
+                        "symbol, e.g. asset(close, BTC)")
+                uses_panel = True
+            elif fn == GATE_FUNC:
+                if len(node.args) != 2:
+                    raise FactorExprError("where_pos takes (x, signal)")
+                check(node.args[0])
+                check(node.args[1])
             else:
                 raise FactorExprError(
                     f"unknown function {fn!r}; allowed: "
-                    f"{WINDOW_FUNCS + UNARY_FUNCS}")
+                    f"{WINDOW_FUNCS + UNARY_FUNCS + (ASSET_FUNC, GATE_FUNC)}")
         else:
             raise FactorExprError(
                 f"{type(node).__name__} is not part of the factor grammar")
@@ -112,19 +140,57 @@ def validate(expr: str) -> ast.Expression:
     return tree
 
 
+def _asset_calls(tree: ast.AST):
+    return [n for n in ast.walk(tree)
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == ASSET_FUNC]
+
+
+def referenced_assets(expr: str) -> set[str]:
+    """Symbols the expression names through asset(panel, SYM)."""
+    return {n.args[1].id for n in _asset_calls(validate(expr))}
+
+
+class _AssetArgs(ast.NodeTransformer):
+    """asset(close, BTC) -> asset('close', 'BTC'): the symbol is a name in
+    the grammar and a lookup key at evaluation."""
+
+    def visit_Call(self, node: ast.Call) -> ast.AST:
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id == ASSET_FUNC:
+            node.args = [ast.Constant(a.id) for a in node.args]
+        return node
+
+
 def _cemd():
     from factory.screens import cemd  # heavy import kept local
     return cemd
 
 
-def evaluate(expr: str, panels: dict):
-    """Validated evaluation -> wide DataFrame (date x asset), inf -> NaN."""
+def evaluate(expr: str, panels: dict, refs: dict | None = None):
+    """Validated evaluation -> wide DataFrame (date x asset), inf -> NaN.
+    `refs` carries the same panels for assets the expression names through
+    asset() that are not columns of `panels` — reference series only."""
     import numpy as np
     import pandas as pd  # noqa: F401  (heavy import kept local)
 
     tree = validate(expr)
     used = {n.id for n in ast.walk(tree)
             if isinstance(n, ast.Name) and n.id in PANELS}
+
+    def asset(panel: str, sym: str):
+        base = panels[panel]
+        if sym in base.columns:
+            col = base[sym]
+        elif refs and refs.get(panel) is not None and sym in refs[panel].columns:
+            col = refs[panel][sym].reindex(base.index)
+        else:
+            raise FactorExprError(
+                f"asset({panel}, {sym}): {sym} is neither in this universe "
+                "nor loaded as a reference series")
+        return pd.DataFrame({c: col for c in base.columns}, index=base.index)
+
+    tree = _AssetArgs().visit(tree)
     absent = sorted(p for p in used if panels.get(p) is None)
     if absent:
         raise FactorExprError(
@@ -153,6 +219,8 @@ def evaluate(expr: str, panels: dict):
         "log": np.log,
         "abs": np.abs,
         "sign": np.sign,
+        ASSET_FUNC: asset,
+        GATE_FUNC: lambda x, s: x.where(s > 0),
     }
     out = eval(compile(ast.fix_missing_locations(tree), "<factor>", "eval"),
                {"__builtins__": {}}, ns)
