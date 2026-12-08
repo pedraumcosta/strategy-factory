@@ -1,0 +1,46 @@
+{
+ "run_id": "20261208-094611-ethbtcsectorcascade-leader-gated-cross",
+ "prompt": "EthBtcSectorCascade \u2014 leader-gated cross-sectional catch-up on 14 Binance USDT names, daily. Universe (ranked and traded): ADA, ALGO, AVAX, BNB, DOGE, HBAR, LINK, LTC, NEAR, TRX, UNI, XLM, XRP, ZEC \u2014 the legacy 17 minus BTC, ETH, SOL, which are REFERENCE assets only (never ranked, never traded). Construction, registered in Plan \u00a717 topic 12 and reopened unchanged by topic 28 \u2014 no variant is permitted, write exactly this: leader signal s_t = mean(3-day return of ETH, 3-day return of SOL) \u2212 3-day return of BTC; on days with s_t > 0 the factor is the NEGATIVE of each name's own trailing 3-day return (laggards rank top); on other days there is no factor value and no position. The registered factor expression is: where_pos(-ts_ret(close, 3), (ts_ret(asset(close, ETH), 3) + ts_ret(asset(close, SOL), 3)) / 2 - ts_ret(asset(close, BTC), 3)). Mechanism claimed: sector rotation \u2014 when the large-cap leaders outperform BTC, capital rotates down the cap ladder and lagging alts catch up over the next day. Provenance: user research note, Plan \u00a717 topic 12 (third battery); recorded KILL under the old month-count judge (1d IC +0.0401, t 1.68), re-read PASS under the corrected placebo judge in topic 27 (pooled 1d rank IC +0.0386, t 3.36, placebo p 0.005; 5d IC +0.0195, p 0.095; 21d nothing; family p 0.015; calibration valid; the gate is on for 788 of 1,643 in-sample days). Entered by the user's order (topic 28). Registered caveats the card and S1 MUST address: (1) the signal lives at the ONE-DAY horizon only, so the natural holding period is one day and the rank is rebuilt daily from a 3-day return \u2014 turnover_per_trade must be DERIVED honestly from that (\u00a717.10), never picked to clear the 3x cost rule at 0.156% round trip; (2) this is a leader-gated SHORT-TERM REVERSAL and the short_term_reversal family is closed \u2014 ungated reversal on the 52-name universe reads 1d IC +0.0376, almost the same number, so S1 must say what the gate adds over plain reversal, if anything; (3) it also claimed kinship to BtcLeadLag, which is dead; (4) screen IC is not monetizable edge (\u00a717.8 LowVolatility, FundingCarryTilt killed at S2 at 0.91x coverage); (5) selection: this candidate is here because it is the one of seventeen re-judged screens whose verdict moved, and family p 0.015 does not survive a correction for seventeen; (6) positions exist only on gated days (about 48% of days), so trades_available must count gated pair-days, not all pair-days.",
+ "created_at": "2026-12-08T09:46:11-0300",
+ "stages": {
+  "S0": {
+   "status": "passed",
+   "started_at": "2026-12-08T09:46:18-0300",
+   "report": "card for EthBtcSectorCascade \u2014 ADVISORY: kin to closed family 'short_term_reversal' (confidence 0.94, jev-1.14.0); HG1 judges, this gate does not kill",
+   "data": {
+    "name": "EthBtcSectorCascade",
+    "kinship": "short_term_reversal"
+   },
+   "finished_at": "2026-12-08T09:48:10-0300"
+  },
+  "S1": {
+   "status": "passed",
+   "started_at": "2026-12-08T09:48:10-0300",
+   "report": "research memo written",
+   "data": {},
+   "finished_at": "2026-12-08T09:50:13-0300"
+  },
+  "S2": {
+   "status": "killed",
+   "started_at": "2026-12-08T09:50:13-0300",
+   "report": "noise_floor: needs \u226560025 trades to resolve a 0.0400% edge at sd 5.00%; history supplies 11000; cost_coverage: coverage 0.49\u00d7 vs required 3.0\u00d7 (cost scaled by turnover 41%/trade)",
+   "data": {},
+   "finished_at": "2026-12-08T09:50:24-0300"
+  },
+  "S3": {
+   "status": "pending"
+  },
+  "S4": {
+   "status": "pending"
+  },
+  "S5": {
+   "status": "pending"
+  },
+  "S6": {
+   "status": "pending"
+  },
+  "S7": {
+   "status": "pending"
+  }
+ }
+}
