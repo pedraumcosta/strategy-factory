@@ -7,9 +7,10 @@ none of the kit's code. The direct gateway itself (`run.mjs`, `gateway.mjs`,
 
 | Script | What it does |
 |---|---|
-| `start.sh` | Preflight, config, then gateway and forwarder in `tmux -L audacefi`. Refuses while a gateway runs. |
+| `season.env` | The season's folder, start, forced-flat time and end-read time. The only file that changes between seasons. |
+| `start.sh` | Preflight, config, then gateway, forwarder and the end read in `tmux -L audacefi`. Refuses while a gateway runs. |
 | `stop.sh` | Kills the tmux session. Refuses unless the forwarder state is a confirmed flat with nothing pending (`--force`; `--bot` also stops the bot). |
-| `read-state.sh` | Read-only record of the server's view (wallet, placement, discipline, account) into `state/s5/reads/<UTC time>/`. Safe during a run. |
+| `read-state.sh` | Read-only record of the server's view (wallet, placement, discipline, account) into `state/<season>/reads/<UTC time>/`. Safe during a run. |
 | `check.sh` | Preflight, config, dry start. Not during a run: the dry start opens the live journal. |
 | `make-config.py` | Operator config from the preflight files. `--require-eligible` refuses until the asset is listed. |
 | `forwarder-loop.sh` | Waits for the season start, creates the forwarder state once, restarts the forwarder only after the two halts where nothing was sent. |

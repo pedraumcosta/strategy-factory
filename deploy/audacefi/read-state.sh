@@ -3,7 +3,7 @@
 # season state (wallet, placement, discipline), the allowlist and the bench, saved to a
 # timestamped folder. Touches neither the journal nor the live config. The API key is
 # typed at a hidden prompt and never written.
-set -u; H=$HOME/audacefi; OUT=$H/state/s5/reads/$(date -u +%Y%m%dT%H%M%SZ)
+set -u; H=$HOME/audacefi; . $H/season.env; OUT=$H/state/$SEASON/reads/$(date -u +%Y%m%dT%H%M%SZ)
 # The key comes from secrets/audacefi.env when that file exists (owner-only, placed there
 # by the owner's decision on 2026-12-07); otherwise it is typed at a hidden prompt.
 [ -f $H/secrets/audacefi.env ] && { set -a; . $H/secrets/audacefi.env; set +a; }

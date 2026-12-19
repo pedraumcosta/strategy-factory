@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write operator-config.json from profile.candidate.json (+ allowlist.raw.json when present).
 No secrets. The kit accepts at most 64 mappings, so only USDC and the traded asset are kept."""
-import json, sys, datetime as d
+import json, os, sys, datetime as d
 from pathlib import Path
-H = Path.home() / "audacefi"; S5 = H / "state" / "s5"
+H = Path.home() / "audacefi"; S5 = H / "state" / os.environ["SEASON"]      # SEASON: season.env, exported by the caller
 ASSET = "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs"      # ETH (Wormhole), 8 decimals
 c = json.loads((S5 / "profile.candidate.json").read_text()); p = c["profile"]
 symbol, note = "ETH", "symbol assumed: no allowlist saved yet"
