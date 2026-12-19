@@ -9,6 +9,7 @@ none of the kit's code. The direct gateway itself (`run.mjs`, `gateway.mjs`,
 |---|---|
 | `season.env` | The season's folder, start, forced-flat time and end-read time. The only file that changes between seasons. |
 | `start.sh` | Preflight, config, then gateway, forwarder and the end read in `tmux -L audacefi`. Refuses while a gateway runs. |
+| `autostart.sh` | Every 15 minutes: one read; when the registration reads `materialized` and ETH is eligible, runs `start.sh` once and stops. Runs in its own tmux server, `-L audacefi-auto`. |
 | `stop.sh` | Kills the tmux session. Refuses unless the forwarder state is a confirmed flat with nothing pending (`--force`; `--bot` also stops the bot). |
 | `read-state.sh` | Read-only record of the server's view (wallet, placement, discipline, account) into `state/<season>/reads/<UTC time>/`. Safe during a run. |
 | `check.sh` | Preflight, config, dry start. Not during a run: the dry start opens the live journal. |
