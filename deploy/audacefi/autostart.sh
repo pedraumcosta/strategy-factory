@@ -8,8 +8,7 @@ set -u; H=$HOME/audacefi; . $H/season.env; SD=$H/state/$SEASON; LOG=$SD/autostar
 ASSET=7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs
 mkdir -p $SD
 while :; do
-  bash $H/read-state.sh >/dev/null 2>&1
-  R=$SD/reads/$(ls -t $SD/reads | head -1)
+  R=$(bash $H/read-state.sh 2>&1 | sed -n 's/^preflight exit=.* -> //p' | head -1)      # this read's own folder (collect.sh writes reads too)
   v=$(python3 - "$R" "$ASSET" <<'PY'
 import json, sys
 try:
