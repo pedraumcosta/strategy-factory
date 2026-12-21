@@ -1,0 +1,128 @@
+{
+ "generated_at": "2026-12-21T10:20:07.286334-03:00",
+ "source_dir": "runs/dryrun-review-20261221",
+ "observation": {
+  "snapshots": 5129,
+  "ok": 5126,
+  "failed": 3,
+  "uptime_ratio": 0.9994150906609476,
+  "first": "2026-11-05T17:22:47+0000",
+  "last": "2026-12-21T13:16:51+0000",
+  "observed_days": 17.71,
+  "window_start": "2026-12-03T20:10:20+0000",
+  "covered_days": 17.71,
+  "coverage_ratio": 1.0,
+  "outages": [
+   {
+    "from": "2026-11-05T19:47:58+0000",
+    "to": "2026-12-03T20:10:20+0000",
+    "hours": 672.4
+   }
+  ],
+  "clock_restarts": 1,
+  "states": {
+   "running": 5126
+  },
+  "open_trades_max": 7
+ },
+ "trading": {
+  "trades": 11,
+  "open": 7,
+  "closed": 4,
+  "wins": 0,
+  "mean_profit_ratio": -0.10509676161567164
+ },
+ "excursions": [
+  {
+   "pair": "ALGO/USDT",
+   "open_date": "2026-12-04 12:46:39.013023",
+   "is_open": false,
+   "profit_ratio": -0.10161372823110346,
+   "best": 0.008148044192406445,
+   "worst": -0.10991503875052855
+  },
+  {
+   "pair": "NEAR/USDT",
+   "open_date": "2026-12-04 12:46:39.576915",
+   "is_open": false,
+   "profit_ratio": -0.11385864890396613,
+   "best": 0.017600224548865118,
+   "worst": -0.11385864890396602
+  },
+  {
+   "pair": "ZEC/USDT",
+   "open_date": "2026-12-04 12:46:40.150094",
+   "is_open": false,
+   "profit_ratio": -0.10357496768163663,
+   "best": 0.0536318193855827,
+   "worst": -0.1068775862217568
+  },
+  {
+   "pair": "ALGO/USDT",
+   "open_date": "2026-12-06 00:00:09.257864",
+   "is_open": false,
+   "profit_ratio": -0.10133970164598036,
+   "best": 0.005643667205688763,
+   "worst": -0.1028680354867183
+  },
+  {
+   "pair": "UNI/USDT",
+   "open_date": "2026-12-19 00:00:11.359989",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": 0.05757052864490886,
+   "worst": -0.007267525862566959
+  },
+  {
+   "pair": "LINK/USDT",
+   "open_date": "2026-12-19 00:10:12.370818",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": 0.02473871988854226,
+   "worst": -0.02531343719764234
+  },
+  {
+   "pair": "AVAX/USDT",
+   "open_date": "2026-12-20 00:00:07.857020",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": -0.0019980019980018193,
+   "worst": -0.06357097241030152
+  },
+  {
+   "pair": "ETH/USDT",
+   "open_date": "2026-12-20 00:00:11.385600",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": 0.009289563436410297,
+   "worst": -0.05252086412896584
+  },
+  {
+   "pair": "ADA/USDT",
+   "open_date": "2026-12-20 00:00:11.941562",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": 0.012942147672686533,
+   "worst": -0.054288525845411995
+  },
+  {
+   "pair": "LTC/USDT",
+   "open_date": "2026-12-20 00:00:12.509965",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": 0.010750198706402925,
+   "worst": -0.06004784449127509
+  },
+  {
+   "pair": "TRX/USDT",
+   "open_date": "2026-12-20 00:00:13.072070",
+   "is_open": true,
+   "profit_ratio": null,
+   "best": -0.000941169666901942,
+   "worst": -0.019964151626700066
+  }
+ ],
+ "parity_report": "# Parity report \u2014 DonchianBreakout17 (as of 2026-12-21)\n\n- dry-run trades: 11  |  backtest trades: 3  |  matched: 3\n- mean |profit delta| on matched closed trades: 0.0459%\n- **dry-run only (backtest missed):** ALGO/USDT@2026-12-04, NEAR/USDT@2026-12-04, ZEC/USDT@2026-12-04, AVAX/USDT@2026-12-20, ETH/USDT@2026-12-20, ADA/USDT@2026-12-20, LTC/USDT@2026-12-20, TRX/USDT@2026-12-20\n",
+ "review_complete": false,
+ "days_remaining": 12.3
+}
