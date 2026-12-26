@@ -12,6 +12,7 @@ stays human, like every gate worth having.
 from __future__ import annotations
 
 import json
+import sqlite3
 from datetime import datetime
 from pathlib import Path
 
@@ -90,6 +91,36 @@ def trade_stats(db: Path) -> dict:
                                   / len(closed) if closed else None)}
 
 
+def excursions(db: Path) -> list[dict]:
+    """Per trade: the realized result beside the best and worst net
+    liquidation value reached while open (Plan §15.3, 2026-12-21), from the
+    max_rate / min_rate the bot stores. HINDSIGHT BOUNDS: nothing here is a
+    result a rule could have banked. Empty when the database predates the
+    columns. Long positions only — a short is skipped, not mis-signed."""
+    need = ("open_rate", "min_rate", "max_rate", "fee_open", "fee_close")
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        cols = {r[1] for r in con.execute("PRAGMA table_info(trades)")}
+        if not set(need) <= cols:
+            return []
+        short = "is_short" if "is_short" in cols else "0"
+        rows = con.execute(
+            "SELECT pair, open_date, close_profit, is_open, open_rate, "
+            f"min_rate, max_rate, fee_open, fee_close, {short} "
+            "FROM trades ORDER BY open_date").fetchall()
+    finally:
+        con.close()
+    out = []
+    for pair, od, pr, io, o, lo, hi, fo, fc, sh in rows:
+        if sh or not o or lo is None or hi is None:
+            continue
+        cost = o * (1 + (fo or 0))
+        net = lambda rate: rate * (1 - (fc if fc is not None else fo or 0)) / cost - 1
+        out.append({"pair": pair, "open_date": od, "is_open": bool(io),
+                    "profit_ratio": pr, "best": net(hi), "worst": net(lo)})
+    return out
+
+
 def assemble(data_dir: Path) -> dict:
     """data_dir holds a fetched observer_data/ (snapshots.jsonl,
     parity_report.md) and dryrun.sqlite."""
@@ -101,6 +132,8 @@ def assemble(data_dir: Path) -> dict:
     db = data_dir / "dryrun.sqlite"
     out["trading"] = (trade_stats(db) if db.exists()
                       else {"error": "no dryrun.sqlite"})
+    if db.exists():
+        out["excursions"] = excursions(db)
     parity_md = data_dir / "parity_report.md"
     out["parity_report"] = (parity_md.read_text() if parity_md.exists()
                             else "(no parity report fetched)")
@@ -156,6 +189,18 @@ def render(r: dict) -> str:
         if t["mean_profit_ratio"] is not None:
             lines.append(f"- mean profit ratio on closed trades: "
                          f"{t['mean_profit_ratio']:+.4%}")
+    if r.get("excursions"):
+        pct = lambda x: "open" if x is None else f"{x:+.2%}"
+        lines += ["", "### Excursions while open (net of fees)", "",
+                  "| pair | opened | result | best | worst |",
+                  "|---|---|---|---|---|"]
+        lines += [f"| {e['pair']} | {str(e['open_date'])[:16]} | "
+                  f"{pct(e['profit_ratio'])} | {e['best']:+.2%} | "
+                  f"{e['worst']:+.2%} |" for e in r["excursions"]]
+        lines += ["", "Best and worst are hindsight bounds from the bot's "
+                  "stored price extremes — not results a rule could have "
+                  "banked. A pattern here justifies defining and replaying "
+                  "a causal exit, nothing more."]
     lines += ["", "## Latest parity report", "", r["parity_report"].rstrip(),
               "", "## What this review cannot tell you", "",
               "- Nothing here validates the *strategy* — dry-run measures "
