@@ -25,7 +25,7 @@ echo "run scope $SCOPE, symbol $SYMBOL"
 rm -f $SD/state/gateway.lock      # safe: no gateway process exists (checked above)
 set -a; . $H/secrets/ft15.env; set +a   # 2026-12-07: the ETH 15m exerciser bot (port 8081), not the 1d bot behind the tunnel
 export AUDACEFI_EMIT=direct AUDACEFI_RECEIVER_PORT=8787 AUDACEFI_RUN_SCOPE=$SCOPE AUDACEFI_PAIR=ETH/USDT AUDACEFI_SYMBOL=$SYMBOL \
-  AUDACEFI_TARGET_BPS=1000 AUDACEFI_STATE=$SD/forwarder.json AUDACEFI_FLAT_AFTER=$FLAT_AFTER OBS_INTERVAL_SECS=60 SEASON_START END_READ_AT H SD CFG
+  AUDACEFI_TARGET_BPS=5000 AUDACEFI_STATE=$SD/forwarder.json AUDACEFI_FLAT_AFTER=$FLAT_AFTER OBS_INTERVAL_SECS=60 SEASON_START END_READ_AT H SD CFG
 tmux -L audacefi kill-server 2>/dev/null
 tmux -L audacefi new-session -d -s audacefi -n gateway "node $H/tools/direct/run.mjs --config $CFG --execute 2>&1 | tee -a $SD/gateway.log; echo GATEWAY EXITED | tee -a $SD/gateway.log; sleep infinity"
 tmux -L audacefi new-window -t audacefi -n forwarder "bash $H/forwarder-loop.sh 2>&1 | tee -a $SD/forwarder.log; sleep infinity"

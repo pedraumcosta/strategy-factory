@@ -26,10 +26,11 @@ cfg = {"kit": str(H / "kit/dist/index.js"), "rpcEndpoint": "https://api.devnet.s
        "category": c["category"], "seasonId": c["season"]["id"], "playerPublicKey": c["wallet"]["address"],
        "keypairPath": str(H / "secrets/audacefi-devnet.json"),
        "journalDirectory": str(S5 / "journal"), "stateDirectory": str(S5 / "state"), "port": 8787,
-       # one entry = 10% of the wallet (~1,000 USDC); cap 1.5 ETH per entry = 1,000 USDC at half the 2026-12-05 price
-       "pair": {"symbol": symbol, "assetMint": ASSET, "maxEntryBps": 1000, "maxPositionRaw": "150000000", "exitAttempts": 2},
-       # 120 slots = 40 round trips; budgets: 40 x 1,000 USDC in, 40 x 2 x 1.5 ETH out
-       "journalPolicy": {"maxOperations": 120, "inputBudgets": {p["usdcMainnet"]: "40000000000", ASSET: "12000000000"}},
+       # one entry = 50% of the wallet (~5,000 USDC; Seasons 5 and 7 ran 10%); cap 7.5 ETH per entry = 5,000 USDC
+       # at half the 2026-12-05 price. Keep maxEntryBps equal to AUDACEFI_TARGET_BPS in start.sh.
+       "pair": {"symbol": symbol, "assetMint": ASSET, "maxEntryBps": 5000, "maxPositionRaw": "750000000", "exitAttempts": 2},
+       # 120 slots = 40 round trips; budgets: 40 x 5,000 USDC in, 40 x 2 x 7.5 ETH out
+       "journalPolicy": {"maxOperations": 120, "inputBudgets": {p["usdcMainnet"]: "200000000000", ASSET: "60000000000"}},
        "profile": p}
 (S5 / "operator-config.json").write_text(json.dumps(cfg, indent=1) + "\n")
 print("wrote operator-config.json;", note)
