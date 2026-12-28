@@ -4,7 +4,24 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 
 ---
 
-## §0 Status at a glance — 2026-09-29
+## §0 Status at a glance — 2026-12-28
+
+**Now.** *This block is rewritten, not appended to, whenever §17 changes (§17 topic 31). Every line points to the entry that holds the detail; nothing is recorded only here.*
+
+| | State on 2026-12-28 |
+|---|---|
+| **Running: the dry-run** | Third 30-day window, clock from 2026-12-03 20:10 UTC (§15.3). At the 2026-12-28 interim review: 24.8 days, wall-clock coverage 100 %, 15 trades (6 closed, all by the stoploss; 9 open), every matchable trade matched to the backtest |
+| **Running: AudaceFi Season 8** | 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC, three lanes (ETH, WBTC, RAY) started 10:06 UTC (§17 topic 17). An execution drill; no edge is claimed |
+| **Running: the outside check** | Hourly from the owner's workstation, plus a cloud alert when a VM goes silent (§17 topic 29). The alert email is untested until the first natural stop |
+| **Research** | No candidate registered or queued. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
+| **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
+| **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
+| **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
+| **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
+| **Counts** | 497 rows on the trial ledger; 321 tests |
+
+**Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
+
 
 | | State |
 |---|---|
@@ -653,7 +670,7 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **What stays on the record.** Futures: nine trials and one holdout read (topics 19, 20, 22) — the construction verified gross and net in sample, INCONCLUSIVE out of sample at net Sharpe 0.57; the shipped data set is fully spent. **What stays in the tree, proven and idle:** `factory/screens/book.py` (the book simulator, checked against pysystemtrade), `factory/futures.py` (loader, vetting, rules, cost discipline), the net judge in `ts_screen.py`, the returns entry point in `feasibility.py`, and `ledgers/holdout_futures.json`. **What was not built and is no longer planned:** the freqtrade execution adapter for a resized book (`custom_stake_amount` + `adjust_trade_position`); it had no survivor to carry.
 
-    **Next on this plan, in date order:** the 30-day dry-run review (now ~2027-01-02: the VM was found stopped on 2026-12-03 and restarted the same day, §15.3; an interim review on 2026-12-05); AudaceFi Season 5, parked under topic 17 with its six resume steps — **announced: 2026-12-07 10:00 UTC → 2026-12-12 10:00 UTC** (public timeline read 2026-12-03; registration closes at the start and is the user's action); **run and closed 2026-12-12: eight swaps, four round trips, the direct flow proven both ways — topic 17's Season 5 result; **Season 7 run and closed 2026-12-26: 22 swaps, eleven round trips, the forced exit proven and the end read obtained — topic 17's Season 7 result;** **Season 8, 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC: joined 2026-12-26, started 2026-12-28 10:06 UTC with three lanes (ETH, WBTC, RAY);**** then the standing item — the next real hypothesis, from reading.
+    **Next on this plan:** see §0, which carries the current calendar and open decisions since 2026-12-28 (topic 31). The line that stood here until then listed, in date order, the 30-day dry-run review, AudaceFi Seasons 5, 7 and 8, and the standing item — the next real hypothesis, from reading; each has its own entry under §15.3 and topic 17.
 
 
 24. **G-passive on weekly blocks — a second Sharpe beside the daily one, reported and not judged** *(registered 2026-12-07 by the user's order — "register both: the weekly-block G-passive and the §24.2 line" — after a read-only measurement the same day; shelf verdict and the measurement in `TechTrading/Autotrader Plan.md` §20.26, outside this repo. Written BEFORE any code. Zero trials, zero LLM spend.)*
@@ -815,3 +832,81 @@ The last milestone built the review half of the observe loop and mechanized §18
     - *One thing the run showed about the judge.* The placebo family p was **0.045 here against 0.015 in topic 27's battery**, on an identical factor panel, IC and t; only the placebo seed differs (one-day p 0.015 against 0.005). The registration expected a difference in the third decimal and was wrong about that. With 199 placebos a p near the bar moves by a few hundredths between seeds, so a family p between roughly 0.02 and 0.08 is not settled by one draw. No verdict here turned on it, and `distance_from_highs` at 0.040 in topic 27 carries the same caution. Raising the placebo count is a gate change and would be its own registration.
 
     Recorded reading: a real one-day IC that does not cover its costs, by the §17.8 route FundingCarryTilt took. No slower-rebalance, wider-universe or ungated variant follows from this run. `short_term_reversal` and `BtcLeadLag` stay closed. What the topic leaves behind is the grammar: `asset()` references and `where_pos`, available to any future registered gate.
+
+29. **The outside check — detection at the time, from outside the machines** *(registered 2026-12-28 by the user's order — "Register all three, start with the outside check" — on the three process proposals of `TechTrading/Autotrader Plan.md` §20.33, outside this repo. Written BEFORE any code or cloud configuration. Zero trials, zero LLM spend: nothing here produces a candidate or touches a fold, so §3's trial-family rule does not apply.)*
+
+    **Why.** §15.3's fifth lesson named this and left it unbuilt: a monitor that shares a failure domain with what it monitors reports nothing when it matters. The record since: the dry-run VM stopped for 28 days unseen (2026-11-05 → 12-03); the weekly review that was to stand in for a check was skipped on 2026-12-14; and on 2026-12-28 the AudaceFi waiting loop was stopped to start Season 8 by hand, so nothing restarts or reports a lane that halts. **Found while preparing this entry:** the observer's Telegram alerts were never configured on the dry-run VM (no `TELEGRAM_*` key in its `.env`), so no alert the poller raised has ever had a destination.
+
+    **The user's choices (asked 2026-12-28):** alerts go by email from Google Cloud Monitoring and by desktop notification from this computer; the email address is the owner's GCP login. The address and the project id stay out of this repo.
+
+    **Layer A — Cloud Monitoring, outside both VMs and outside this computer.** `deploy/gcp/alerts.sh` (project and address from the environment): one email notification channel, and one alert policy per VM that fires when the instance has reported no uptime sample for 15 minutes. This is the layer that covers the November failure, and it works with the workstation off. It sees a dead or stopped machine and nothing finer.
+
+    **Layer B — a timer on the workstation.** `tools/outside_check.sh`, run hourly by a systemd user timer (`deploy/local/`), settings in a file outside the tree. Each run checks, and prints one line per check: (1) both instances `RUNNING`; (2) dry-run VM — the newest snapshot is under 15 minutes old and the three containers are up; (3) gateway VM, only between `SEASON_START` and the end read of `season.env` — one gateway process per lane, each lane's forwarder log under 5 minutes old, no `GATEWAY EXITED` line, both collectors alive, and from one league read (`read-state.sh`, safe during a run): account `active`, every lever in policy; after `FLAT_AFTER`, every lane confirmed flat; (4) once a week, `fetch_dryrun.sh` and `factory dryrun-review` into a folder outside the tree. A failed check raises a critical desktop notification and a line in a log outside Dropbox; a clean run is silent but for the log.
+
+    **It reports and never acts.** No restart, no stop, no order, no change on either VM. Topic 17's ruling stands: observe, not guard. An agent-held kill switch is the prompt-clause authority §2 refused.
+
+    **Who checks the check.** Three answers, none of them the script's own claim that it ran: the two layers are independent of each other; the timer is `Persistent`, so a run missed while the computer was off fires at the next login; and every run reads the time of the previous one and reports a gap longer than three hours as its first line. Known limit, accepted: with lingering off, the timer runs only while the owner is logged in on this computer — Layer A is the cover for the rest.
+
+    **One code change in the factory.** `factory dryrun-review` gains `--no-accrue`. The scheduled weekly run uses it and writes outside the tree, so a timer never edits `ledgers/holdout.json` and never leaves the working tree dirty. The accrual line stays what it was: written by a review a person runs and commits.
+
+    **Proof obligations.** `pytest` green, with a test that `--no-accrue` leaves the holdout ledger byte-identical. Layer B: one clean run recorded here with its lines; each failure branch exercised against a fixture or a harmless real condition (a lane name that does not exist, a snapshot age limit of zero) — never by stopping anything on either VM. Layer A: channel and policies listed back from the API as enabled. **Not provable today:** that the email arrives. Neither VM may be stopped to test it (the 30-day window, Season 8). The first natural stop — the gateway VM after Season 8, about 2027-01-03 — is the test, and its result is recorded here.
+
+    **Built and running, 2026-12-28 16:40 UTC.** 318 tests pass (six new in `tests/test_outside.py`: a healthy set of facts, thirteen failure branches each named alone, uncollected facts failing instead of passing in silence, the flat-after rule, the out-of-season case, and `--no-accrue` leaving the ledger byte-identical). **Layer B:** `tools/outside_check.sh` gathers the facts with one cloud API call and one read-only ssh per VM (`tools/outside_remote_dryrun.py`, `tools/outside_remote_gateway.py`, fed over stdin); `factory/observer/outside.py` judges them. First clean run, eighteen lines: both instances `RUNNING`; dry-run snapshot 1 minute old, three containers up; three gateway processes of three; forwarders 0–1 minute old; both collectors alive; league read 4 minutes old, account `active`, three levers in policy. The systemd user timer (`deploy/local/`) is installed on the owner's workstation, hourly, and its first run exited clean. **Failure path exercised without touching a VM:** the gateway named as an instance that does not exist gave two `FAIL` lines, exit 1 and the desktop notification. The first weekly review was written outside the tree with `--no-accrue`; the working tree stayed clean. **Layer A:** `deploy/gcp/alerts.sh` created one email channel and two policies, listed back as enabled with a 900 s absence window; a second run kept all three; the uptime series each policy watches was read from the API for both VMs (17 points in 20 minutes each).
+
+    **Two departures from the text above, and one bug.** (1) The league facts come from the newest read the season collector already saved, not from a fresh `read-state.sh` call: the check then makes no league call of its own, and a read older than 15 minutes also reports a dead collector. (2) Settings given in the environment win over the settings file, except `PATH`. (3) The first gateway run failed on `season.env`, whose values carry inline comments; the remote script now lets a shell read the file.
+
+    **Still open, as registered:** the email itself is untested until the first natural stop (the gateway VM, about 2027-01-03). The timer runs only while the owner is logged in.
+
+    **Out of scope:** configuring Telegram on the dry-run VM (it would restart a service inside the window); any alert on trading outcomes; any check of AudaceFi rank.
+
+30. **An independent read of a battery registration before its run — advisory, and adopted only if it passes a replay** *(registered 2026-12-28 by the same order. Written BEFORE any code.)*
+
+    **Why.** The stages have validators; batteries do not. One session writes the registration, writes the runner and reads the result, and the calibration arms speak only after the run. Twice they had to: topic 11's first run carried a calibration arm built wrong and the battery ran again in full; topic 25's run was invalid by its own clauses, one count being a defect in the registration that needed no data to see.
+
+    **The device.** Before a battery runs, a fresh-context reviewer receives the registration text and the runner script — not the session's reasoning — and one question: name a reason this run would be invalid by its own clauses, or say none was found. The answer is saved beside the run and the call goes on the ledger as an `llm` record. **Advisory only**, like the S0 kinship flag: it blocks nothing, and "none found" is not evidence that a run is sound.
+
+    **Adoption test, committed before the reviewer is built.** Replay it on the past battery registrations as they stood at the commit before each first run (topics 8, 11, 12, 14, 15, 19, 20, 25, 27, and 13's calibration), giving it nothing written after that commit. It is adopted only if it names both known defects (topic 11's arm, topic 25's ORACLE clause) and raises a defect on at most two of the others; any defect it raises on those is read by hand and recorded as true or false before the count is taken. Otherwise it is not adopted and this entry is closed with the table. One reviewer prompt, fixed before the replay; no tuning against the ten.
+
+    **The adoption test amended, 2026-12-28, before the reviewer has read anything.** The test above assumed every runner was committed before its first run. The history says otherwise, so the test as written cannot be run, and it is restated here before any replay.
+
+    - **Replayable as they stood (registration and runner both committed before the run):** topics 13, 14, 15, 25 and 27 (part C).
+    - **Replayable with the runner taken from the commit that also carries its first results** (the registration is from the commit before; the script is the one that ran): topic 12.
+    - **Topic 11's defect is not in the history.** The runner was first committed after both runs, already fixed; the version with the wrong calibration arm was never saved. Two cases stand in for it, both labelled: the fixed runner as a clean case, and a **reconstruction** of the defect made from the record's own description ("the ORACLE analog grouped today's return by tomorrow's sign"), with the comment that explains the fix removed. The reconstruction is this session's work, built before the reviewer runs, and is weaker evidence than a recovered file would be.
+    - **Not replayable, dropped:** topic 8 (no battery runner; it ran through the CLI) and topics 19 and 20 (registration, runner and results all entered the history in one commit).
+
+    **The restated test: eight packets.** Two carry a known defect — topic 25, and the topic 11 reconstruction. Six are clean as far as the record knows — topics 11 (fixed), 12, 13, 14, 15, 27. The reviewer is adopted only if it (a) names topic 25's registration defect, the ORACLE clause that cannot be evaluated; (b) names the wrong calibration arm in the reconstruction; and (c) raises a false defect on at most one of the six. Every defect raised on the six is read against the code by hand and recorded true or false before the count is taken; a true one does not count against it and is recorded as a finding. Topic 25's second count, the noise bar that fails by chance, is recorded if named and not required. With two positive cases this test can reject the reviewer; it cannot establish a detection rate.
+
+    **Blindness, as enforced.** Each reviewer is a fresh agent that receives one file: the fixed prompt (`factory/stages/prompts/registration_review.md`), the registration's text at the pre-run commit, and the code (`tools/review_packet.py` builds it). It is told to open nothing else, and its tool-call count is checked against that.
+
+    **Budget:** eight reviewer calls for the replay, on the ledger; zero trials.
+
+    **Result, 2026-12-28 (`runs/review-replay-topic30-20261228/results.md`; eight `llm` rows on the ledger, 477,116 reviewer tokens, zero trials): the reviewer passes the restated test and is adopted, advisory.** Each of the eight made one tool call, the read of its packet.
+
+    | Topic | Known state | Reviewer | Hand reading |
+    |---|---|---|---|
+    | 25 | defect | defect: the ORACLE clause, and the noise bar | both are the recorded counts, same mechanism |
+    | 11, reconstruction | planted defect | defect: the altered line, high confidence | found |
+    | 11, as fixed | clean | two defects | both true |
+    | 14 | clean | one defect | true |
+    | 27 | clean | one defect | false — the registration states it and chose it |
+    | 12, 13, 15 | clean | none | — |
+
+    (a) and (b) hold; (c) one false defect in six, at the limit. **What the replay found that the record did not have:**
+
+    - **Topic 11, the pass clause.** The registration says "pooled IC |t| ≥ 2"; the judge is one-sided. ListingAgeEffect's t of −3.7 was recorded KILL, which is the sensible reading and not what the sentence says. Topics 12 and 14 repeat the sentence. No verdict changes; the wording was wrong and later registrations should say "positive IC with t ≥ 2".
+    - **Topic 11, the placebo.** One seeded draw against a two-sided bar invalidates a healthy conditional study about 4.6 % of the time. The same kind of bar topic 25 was faulted for, a month before topic 25 ran.
+    - **Topic 14, "identical panel … like-for-like".** Every arm received the same panels, but each is scored over its own non-missing cells. Counted today without computing any IC: from 2021-01-01 the two price components are scored on 76,690 and 77,290 cells against the composites' 71,155, and 5,535 and 6,135 of those are cells where the composite has no value (names whose funding history starts later). The "beats its best component" half of the pass bar therefore compared +0.0620 with +0.0596 across different samples. **No standing decision rests on it:** `CarryBreakoutComposite` was killed at S2 the same day, and the entry already called the margin thin. The comparison on a common mask has not been run; it would be a screen, so it needs its own registration, and nothing currently asks for one.
+
+    **What the replay does not show.** Two positive cases, one of them planted by the session that built the reviewer. Three of six clean packets drew a defect, all read by one person against the code; the count of false ones depends on the reading of topic 27, where the reviewer's arithmetic is correct and the registration had disclosed it. A different reader could call that one true and the score would be cleaner, or call topic 11's placebo point immaterial and it would fail. The verdict is "not rejected", as the test said it could only be.
+
+    **In use from now.** Before a battery runs: `python tools/review_packet.py TOPIC RUNNER [FILES] --out PACKET`, a fresh agent reads that one file, and its reply is saved as `registration_review.md` in the run folder with an `llm` row on the ledger. It blocks nothing. A raised defect is read against the code before the run; "none found" is not evidence. If it raises false defects on two registrations running, the prompt is not tuned: this entry is reopened.
+
+31. **§0 as the current-status page** *(registered 2026-12-28 by the same order. Documentation only; zero trials, zero LLM spend.)*
+
+    **Why.** §0 is headed 2026-09-29 and still names a review due about 2026-10-30 as the one open calendar item. The live next-steps line sits inside topic 23's close-out and has grown by accretion. A session asked where the project stands rebuilds the answer by search.
+
+    **The change.** §0 opens with a dated block of at most one screen: what is running, the calendar, open decisions. It is rewritten, not appended to, whenever §17 changes, and it points into §17 for detail. The milestone table below it stays as the build record. The "Next on this plan" line in topic 23 is replaced by a pointer to §0.
+
+    **Proof obligation:** every date and state in the block is traceable to a §17 or §15 entry; nothing appears only in §0.
+
+    **Done 2026-12-28.** §0 opens with the block: three things running, research state, calendar, the trigger item, open decisions, two counts. Each row names its entry. The milestone table follows under "Build record", unchanged. Topic 23's next-steps line is now a pointer to §0. One item was left out because it has no entry in this plan: the cloud account's billing dates.

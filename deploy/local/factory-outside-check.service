@@ -1,0 +1,13 @@
+# The outside check (PLAN §17 topic 29, Layer B). Install: deploy/local/README.md
+[Unit]
+Description=strategy-factory outside check (reports, never acts)
+
+[Service]
+Type=oneshot
+# FACTORY_REPO, PROJECT, ZONE, DRYRUN_VM, GATEWAY_VM and, if gcloud is not on the
+# default PATH, PATH — all in this file, which is outside the repo
+EnvironmentFile=%h/.config/strategy-factory/outside-check.env
+ExecStart=/bin/bash -c 'exec "$FACTORY_REPO/tools/outside_check.sh"'
+# a failed check exits 1; that is a report, not a broken unit
+SuccessExitStatus=1
+TimeoutStartSec=900
