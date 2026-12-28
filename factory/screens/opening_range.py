@@ -110,7 +110,8 @@ def resolve(o, h, l, c, entry_idx: int, side: int, entry: float, risk: float,
         if o[j] >= goal:
             return _out((o[j] - entry) / risk, "target", max(mfe, (o[j] - entry) / risk), mae)
         if l[j] <= stop:
-            return _out(-1.0, "stop", max(mfe, (h[j] - entry) / risk), max(mae, 1.0))
+            return _out(-1.0, "stop", max(mfe, (h[j] - entry) / risk), max(mae, 1.0),
+                        both=bool(h[j] >= goal))
         if h[j] >= goal:
             return _out(target, "target", max(mfe, target), max(mae, (entry - l[j]) / risk))
         mfe = max(mfe, (h[j] - entry) / risk)
@@ -118,8 +119,16 @@ def resolve(o, h, l, c, entry_idx: int, side: int, entry: float, risk: float,
     return _out((c[-1] - entry) / risk, "time", mfe, mae)
 
 
-def _out(r, kind, mfe, mae):
-    return {"r": float(r), "kind": kind, "mfe": float(mfe), "mae": float(mae)}
+def _out(r, kind, mfe, mae, both=False):
+    """`both`: the exit bar reached the stop and the target; booked as the stop."""
+    return {"r": float(r), "kind": kind, "mfe": float(mfe), "mae": float(mae),
+            "both": both}
+
+
+def excess(r_side: float, r_other: float) -> float:
+    """A side's result over the zero-information baseline at the same entry
+    (the average of the two sides): half the difference between them."""
+    return 0.5 * (r_side - r_other)
 
 
 def oracle_side(c, entry: float) -> int:

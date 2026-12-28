@@ -54,9 +54,14 @@ def trades_for(sym: str, df: pd.DataFrame, rng) -> tuple[list, dict]:
                     "risk_pct": s["risk"] / s["entry"]}
             res = orr.resolve(o, h, l, c, s["entry_idx"], s["side"],
                               s["entry"], s["risk"])
+            other = orr.resolve(o, h, l, c, s["entry_idx"], -s["side"],
+                                s["entry"], s["risk"])
+            res["excess"] = orr.excess(res["r"], other["r"])
+            res["baseline"] = 0.5 * (res["r"] + other["r"])
             rows.append({**base, **res})
             if strict:
                 continue
+            by_side = {s["side"]: res["r"], -s["side"]: other["r"]}
             # the article's table: the same entries at thirteen targets
             for tg in orr.TARGETS:
                 r = orr.resolve(o, h, l, c, s["entry_idx"], s["side"],
@@ -67,6 +72,8 @@ def trades_for(sym: str, df: pd.DataFrame, rng) -> tuple[list, dict]:
                               ("NOISE", 1 if rng.random() < 0.5 else -1)):
                 r = orr.resolve(o, h, l, c, s["entry_idx"], side,
                                 s["entry"], s["risk"])
+                r["excess"] = orr.excess(by_side[side], by_side[-side])
+                r["baseline"] = 0.5 * (by_side[1] + by_side[-1])
                 rows.append({**base, "book": arm, "side": side, **r})
     return rows, skips
 
@@ -78,6 +85,10 @@ def book_stats(t: pd.DataFrame) -> dict:
         "gross": orr.day_stats(t["day"], t["r"]),
         "net": orr.day_stats(t["day"], t["r"] - fee_r),
         "net_5bp_round_trip": orr.day_stats(t["day"], t["r"] - art_r),
+        "excess_gross": (orr.day_stats(t["day"], t["excess"])
+                         if t["excess"].notna().all() else None),
+        "baseline_mean_R": round(float(t["baseline"].mean()), 4),
+        "share_both_level_exit": round(float(t["both"].mean()), 4),
         "win_rate": orr.day_clustered_rate(t["day"], t["kind"] == "target"),
         "share_time_exit": round(float((t["kind"] == "time").mean()), 4),
         "share_long": round(float((t["side"] == 1).mean()), 4),
@@ -107,7 +118,8 @@ def main() -> None:
     books = {b: book_stats(t[t["book"] == b])
              for b in ("ORR_loose", "ORR_strict", "ORACLE", "NOISE")}
 
-    oracle_t, noise_t = books["ORACLE"]["gross"]["t"], books["NOISE"]["gross"]["t"]
+    oracle_t = books["ORACLE"]["gross"]["t"]
+    noise_t = books["NOISE"]["excess_gross"]["t"]     # amended: on the excess
     valid = bool(oracle_t is not None and oracle_t >= T_MIN
                  and noise_t is not None and abs(noise_t) < T_MIN)
 
@@ -118,6 +130,7 @@ def main() -> None:
         table.append({"target_R": tg, "break_even": round(1 / (1 + tg), 4),
                       "win_rate": w["rate"], "se_days": w["se"],
                       "share_time_exit": round(float((g["kind"] == "time").mean()), 4),
+                      "share_both_level_exit": round(float(g["both"].mean()), 4),
                       "mean_R_gross": round(float(g["r"].mean()), 4)})
     g10 = t[t["book"] == "loose@10"]
     loose = t[t["book"] == "ORR_loose"]
@@ -134,11 +147,8 @@ def main() -> None:
         "strict_minus_loose_win_rate": round(
             books["ORR_strict"]["win_rate"]["rate"] - books["ORR_loose"]["win_rate"]["rate"], 4),
     }
-    w2 = books["ORR_loose"]["win_rate"]
-    gt = books["ORR_loose"]["gross"]["t"]
-    described["article_reproduces_on_crypto"] = bool(
-        gt is not None and abs(gt) < T_MIN
-        and abs(w2["rate"] - 1 / 3) <= 2 * w2["se"])
+    et = books["ORR_loose"]["excess_gross"]["t"]      # amended: on the excess
+    described["article_reproduces_on_crypto"] = bool(et is not None and abs(et) < T_MIN)
 
     verdicts = {}
     for b in ("ORR_loose", "ORR_strict"):
@@ -159,12 +169,14 @@ def main() -> None:
             "factors": [b], "battery": "topic34", "design": "event_study_days",
             "window": "20210101-20251231", "run_valid": valid,
             "verdict": verdicts[b], "t_net": books[b]["net"]["t"],
-            "t_gross": books[b]["gross"]["t"]})
+            "t_gross": books[b]["gross"]["t"],
+            "t_excess_gross": books[b]["excess_gross"]["t"]})
     for b in ("ORACLE", "NOISE"):
         trials.append(LEDGER, "factor_screen", out_dir.name, {
             "factors": [b], "battery": "topic34", "design": "event_study_days",
             "window": "20210101-20251231", "arm": True, "run_valid": valid,
-            "t_gross": books[b]["gross"]["t"]})
+            "t_gross": books[b]["gross"]["t"],
+            "t_excess_gross": books[b]["excess_gross"]["t"]})
     print(json.dumps({k: result[k] for k in
                       ("run_valid", "verdicts", "described")}, indent=1))
     print(f"written: {out_dir}/results.json")

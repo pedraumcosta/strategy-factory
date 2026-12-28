@@ -48,7 +48,16 @@ def test_long_reaches_target_and_short_mirrors():
 
 def test_bar_reaching_both_is_the_stop():
     _, r = run(BASE + [(8, 101.2, 101.9, 100.8, 101.5)])
-    assert r["kind"] == "stop" and r["r"] == -1.0
+    assert r["kind"] == "stop" and r["r"] == -1.0 and r["both"]
+
+
+def test_excess_is_zero_mean_for_either_side():
+    m, o, h, l, c = bars(BASE + [(8, 101.2, 101.9, 100.5, 101.5)])
+    s = orr.find_setup(m, o, h, l, c)
+    a = orr.resolve(o, h, l, c, s["entry_idx"], 1, s["entry"], s["risk"])
+    b = orr.resolve(o, h, l, c, s["entry_idx"], -1, s["entry"], s["risk"])
+    assert a["r"] == -1.0 and b["r"] == -1.0      # the bar spans both levels both ways
+    assert orr.excess(a["r"], b["r"]) + orr.excess(b["r"], a["r"]) == 0.0
 
 
 def test_gap_through_stop_fills_at_open():
