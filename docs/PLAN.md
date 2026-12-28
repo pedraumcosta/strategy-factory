@@ -4,7 +4,23 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 
 ---
 
-## §0 Status at a glance — 2026-09-29
+## §0 Status at a glance — 2026-12-28
+
+**Now.** *This block is rewritten, not appended to, whenever §17 changes (§17 topic 31). Every line points to the entry that holds the detail; nothing is recorded only here.*
+
+| | State on 2026-12-28 |
+|---|---|
+| **Running: the dry-run** | Third 30-day window, clock from 2026-12-03 20:10 UTC (§15.3). At the 2026-12-28 interim review: 24.8 days, wall-clock coverage 100 %, 15 trades (6 closed, all by the stoploss; 9 open), every matchable trade matched to the backtest |
+| **Running: AudaceFi Season 8** | 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC, three lanes (ETH, WBTC, RAY) started 10:06 UTC (§17 topic 17). An execution drill; no edge is claimed |
+| **Running: the outside check** | Hourly from the owner's workstation, plus a cloud alert when a VM goes silent (§17 topic 29). The alert email is untested until the first natural stop |
+| **Research** | No candidate registered or queued. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
+| **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
+| **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
+| **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis · whether the registration reviewer is adopted, which its replay decides (topic 30) |
+| **Counts** | 489 rows on the trial ledger; 318 tests |
+
+**Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
+
 
 | | State |
 |---|---|
@@ -653,7 +669,7 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **What stays on the record.** Futures: nine trials and one holdout read (topics 19, 20, 22) — the construction verified gross and net in sample, INCONCLUSIVE out of sample at net Sharpe 0.57; the shipped data set is fully spent. **What stays in the tree, proven and idle:** `factory/screens/book.py` (the book simulator, checked against pysystemtrade), `factory/futures.py` (loader, vetting, rules, cost discipline), the net judge in `ts_screen.py`, the returns entry point in `feasibility.py`, and `ledgers/holdout_futures.json`. **What was not built and is no longer planned:** the freqtrade execution adapter for a resized book (`custom_stake_amount` + `adjust_trade_position`); it had no survivor to carry.
 
-    **Next on this plan, in date order:** the 30-day dry-run review (now ~2027-01-02: the VM was found stopped on 2026-12-03 and restarted the same day, §15.3; an interim review on 2026-12-05); AudaceFi Season 5, parked under topic 17 with its six resume steps — **announced: 2026-12-07 10:00 UTC → 2026-12-12 10:00 UTC** (public timeline read 2026-12-03; registration closes at the start and is the user's action); **run and closed 2026-12-12: eight swaps, four round trips, the direct flow proven both ways — topic 17's Season 5 result; **Season 7 run and closed 2026-12-26: 22 swaps, eleven round trips, the forced exit proven and the end read obtained — topic 17's Season 7 result;** **Season 8, 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC: joined 2026-12-26, started 2026-12-28 10:06 UTC with three lanes (ETH, WBTC, RAY);**** then the standing item — the next real hypothesis, from reading.
+    **Next on this plan:** see §0, which carries the current calendar and open decisions since 2026-12-28 (topic 31). The line that stood here until then listed, in date order, the 30-day dry-run review, AudaceFi Seasons 5, 7 and 8, and the standing item — the next real hypothesis, from reading; each has its own entry under §15.3 and topic 17.
 
 
 24. **G-passive on weekly blocks — a second Sharpe beside the daily one, reported and not judged** *(registered 2026-12-07 by the user's order — "register both: the weekly-block G-passive and the §24.2 line" — after a read-only measurement the same day; shelf verdict and the measurement in `TechTrading/Autotrader Plan.md` §20.26, outside this repo. Written BEFORE any code. Zero trials, zero LLM spend.)*
@@ -852,10 +868,12 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **Budget:** about ten reviewer calls for the replay, on the ledger; zero trials.
 
-31. **§0 as the current-status page** *(registered 2026-12-28 by the same order. Documentation only; zero trials, zero LLM spend. Not started: topic 29 goes first.)*
+31. **§0 as the current-status page** *(registered 2026-12-28 by the same order. Documentation only; zero trials, zero LLM spend.)*
 
     **Why.** §0 is headed 2026-09-29 and still names a review due about 2026-10-30 as the one open calendar item. The live next-steps line sits inside topic 23's close-out and has grown by accretion. A session asked where the project stands rebuilds the answer by search.
 
     **The change.** §0 opens with a dated block of at most one screen: what is running, the calendar, open decisions. It is rewritten, not appended to, whenever §17 changes, and it points into §17 for detail. The milestone table below it stays as the build record. The "Next on this plan" line in topic 23 is replaced by a pointer to §0.
 
     **Proof obligation:** every date and state in the block is traceable to a §17 or §15 entry; nothing appears only in §0.
+
+    **Done 2026-12-28.** §0 opens with the block: three things running, research state, calendar, the trigger item, open decisions, two counts. Each row names its entry. The milestone table follows under "Build record", unchanged. Topic 23's next-steps line is now a pointer to §0. One item was left out because it has no entry in this plan: the cloud account's billing dates.
