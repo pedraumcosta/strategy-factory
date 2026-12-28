@@ -1,6 +1,6 @@
 #!/bin/bash
 # The Season 5 exerciser bot (factory PLAN §17 topic 17): DonchianBreakoutEth15m, dry-run,
-# ETH/USDT only, API on 127.0.0.1:8081. Recreates the container as it was started on
+# API on 127.0.0.1:8081. Pairs: user_data/config.json (ETH/USDT only until 2026-12-26; one pair per lane since). Recreates the container as it was started on
 # 2026-12-07. Files: ~/audacefi/bot15m/{strategy,user_data}; secrets/ft15.docker.env holds
 # the API password and JWT secret; secrets/ft15.env gives the forwarder FT_API_URL/FT_API_PASS.
 set -eu; H=$HOME/audacefi
