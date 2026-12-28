@@ -16,8 +16,9 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **Research** | No candidate registered or queued. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
 | **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
-| **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis · whether the registration reviewer is adopted, which its replay decides (topic 30) |
-| **Counts** | 489 rows on the trial ledger; 318 tests |
+| **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
+| **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
+| **Counts** | 497 rows on the trial ledger; 321 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
@@ -878,6 +879,27 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Blindness, as enforced.** Each reviewer is a fresh agent that receives one file: the fixed prompt (`factory/stages/prompts/registration_review.md`), the registration's text at the pre-run commit, and the code (`tools/review_packet.py` builds it). It is told to open nothing else, and its tool-call count is checked against that.
 
     **Budget:** eight reviewer calls for the replay, on the ledger; zero trials.
+
+    **Result, 2026-12-28 (`runs/review-replay-topic30-20261228/results.md`; eight `llm` rows on the ledger, 477,116 reviewer tokens, zero trials): the reviewer passes the restated test and is adopted, advisory.** Each of the eight made one tool call, the read of its packet.
+
+    | Topic | Known state | Reviewer | Hand reading |
+    |---|---|---|---|
+    | 25 | defect | defect: the ORACLE clause, and the noise bar | both are the recorded counts, same mechanism |
+    | 11, reconstruction | planted defect | defect: the altered line, high confidence | found |
+    | 11, as fixed | clean | two defects | both true |
+    | 14 | clean | one defect | true |
+    | 27 | clean | one defect | false — the registration states it and chose it |
+    | 12, 13, 15 | clean | none | — |
+
+    (a) and (b) hold; (c) one false defect in six, at the limit. **What the replay found that the record did not have:**
+
+    - **Topic 11, the pass clause.** The registration says "pooled IC |t| ≥ 2"; the judge is one-sided. ListingAgeEffect's t of −3.7 was recorded KILL, which is the sensible reading and not what the sentence says. Topics 12 and 14 repeat the sentence. No verdict changes; the wording was wrong and later registrations should say "positive IC with t ≥ 2".
+    - **Topic 11, the placebo.** One seeded draw against a two-sided bar invalidates a healthy conditional study about 4.6 % of the time. The same kind of bar topic 25 was faulted for, a month before topic 25 ran.
+    - **Topic 14, "identical panel … like-for-like".** Every arm received the same panels, but each is scored over its own non-missing cells. Counted today without computing any IC: from 2021-01-01 the two price components are scored on 76,690 and 77,290 cells against the composites' 71,155, and 5,535 and 6,135 of those are cells where the composite has no value (names whose funding history starts later). The "beats its best component" half of the pass bar therefore compared +0.0620 with +0.0596 across different samples. **No standing decision rests on it:** `CarryBreakoutComposite` was killed at S2 the same day, and the entry already called the margin thin. The comparison on a common mask has not been run; it would be a screen, so it needs its own registration, and nothing currently asks for one.
+
+    **What the replay does not show.** Two positive cases, one of them planted by the session that built the reviewer. Three of six clean packets drew a defect, all read by one person against the code; the count of false ones depends on the reading of topic 27, where the reviewer's arithmetic is correct and the registration had disclosed it. A different reader could call that one true and the score would be cleaner, or call topic 11's placebo point immaterial and it would fail. The verdict is "not rejected", as the test said it could only be.
+
+    **In use from now.** Before a battery runs: `python tools/review_packet.py TOPIC RUNNER [FILES] --out PACKET`, a fresh agent reads that one file, and its reply is saved as `registration_review.md` in the run folder with an `llm` row on the ledger. It blocks nothing. A raised defect is read against the code before the run; "none found" is not evidence. If it raises false defects on two registrations running, the prompt is not tuned: this entry is reopened.
 
 31. **§0 as the current-status page** *(registered 2026-12-28 by the same order. Documentation only; zero trials, zero LLM spend.)*
 
