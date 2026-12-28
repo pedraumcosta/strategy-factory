@@ -5,6 +5,11 @@ on the loose candidate's own entries.
 
   uv run python tools/fetch_klines_1m_session.py        (once)
   uv run python tools/run_battery34.py
+
+Topic 35 runs the same code on Binance's US-stock perpetuals: the settings
+below are module globals that `tools/run_battery35.py` replaces through
+`configure`. `--check <results.json>` recomputes with the current settings,
+writes nothing, and compares every figure with a recorded run.
 """
 
 from __future__ import annotations
@@ -29,6 +34,19 @@ SPAN = ("2021-01-01", "2025-12-31")
 SEED = 20261228
 T_MIN = 2.0
 FEE_ARTICLE_ROUND_TRIP = 0.0005
+UNIVERSE = list(LEGACY_17)
+FEE_SIDE = WORKING.fee_per_side      # the judged net figure
+HOLIDAYS: frozenset = frozenset()    # New York dates dropped from every pair
+TOPIC, BATTERY = 34, "topic34"
+CLASSES: dict = {}                   # {label: [symbols]} reported, not judged
+
+
+def configure(**kw) -> None:
+    """Replace module settings (topic 35). Unknown names are an error."""
+    for k, v in kw.items():
+        if k not in globals():
+            raise KeyError(k)
+        globals()[k] = v
 
 
 def load(sym: str) -> pd.DataFrame:
@@ -41,7 +59,7 @@ def load(sym: str) -> pd.DataFrame:
 def trades_for(sym: str, df: pd.DataFrame, rng) -> tuple[list, dict]:
     rows, skips = [], {}
     for day, minute, o, h, l, c in orr.sessions(df):
-        if not (SPAN[0] <= day <= SPAN[1]):
+        if not (SPAN[0] <= day <= SPAN[1]) or day in HOLIDAYS:
             continue
         for name, strict in (("ORR_loose", False), ("ORR_strict", True)):
             s = orr.find_setup(minute, o, h, l, c, strict=strict)
@@ -79,7 +97,7 @@ def trades_for(sym: str, df: pd.DataFrame, rng) -> tuple[list, dict]:
 
 
 def book_stats(t: pd.DataFrame) -> dict:
-    fee_r = 2 * WORKING.fee_per_side / t["risk_pct"]
+    fee_r = 2 * FEE_SIDE / t["risk_pct"]
     art_r = FEE_ARTICLE_ROUND_TRIP / t["risk_pct"]
     out = {
         "gross": orr.day_stats(t["day"], t["r"]),
@@ -96,18 +114,21 @@ def book_stats(t: pd.DataFrame) -> dict:
         "median_fee_in_R": round(float(fee_r.median()), 3),
         "by_year": {},
     }
+    if FEE_SIDE != WORKING.fee_per_side:
+        out["net_working_fee"] = orr.day_stats(
+            t["day"], t["r"] - 2 * WORKING.fee_per_side / t["risk_pct"])
     for y, g in t.groupby(t["day"].str[:4]):
         out["by_year"][y] = {
             "gross": orr.day_stats(g["day"], g["r"]),
-            "net": orr.day_stats(g["day"], g["r"] - 2 * WORKING.fee_per_side / g["risk_pct"]),
+            "net": orr.day_stats(g["day"], g["r"] - 2 * FEE_SIDE / g["risk_pct"]),
         }
     return out
 
 
-def main() -> None:
+def compute() -> dict:
     rng = np.random.default_rng(SEED)
     rows, skips, bars = [], {}, {}
-    for sym in LEGACY_17:
+    for sym in UNIVERSE:
         df = load(sym)
         bars[sym] = int(len(df))
         r, s = trades_for(sym, df, rng)
@@ -156,25 +177,53 @@ def main() -> None:
         verdicts[b] = "PASS" if (valid and nt is not None and nt >= T_MIN) else (
             "KILL" if valid else "INVALID_RUN")
 
-    out_dir = ROOT / "runs" / f"battery-topic34-{time.strftime('%Y%m%d-%H%M%S')}"
+    if CLASSES:
+        described["by_class"] = {}
+        for label, syms in CLASSES.items():
+            g = t[t["sym"].isin(syms)]
+            described["by_class"][label] = {
+                b: {k: v for k, v in book_stats(g[g["book"] == b]).items()
+                    if k != "by_year"}
+                for b in ("ORR_loose", "ORR_strict")}
+        described["by_quarter"] = {}
+        q = loose["day"].str[:4] + "Q" + ((loose["day"].str[5:7].astype(int) + 2) // 3).astype(str)
+        for label, g in loose.groupby(q):
+            described["by_quarter"][label] = {
+                "gross": orr.day_stats(g["day"], g["r"]),
+                "excess_gross": orr.day_stats(g["day"], g["excess"])}
+    return {"topic": TOPIC, "span": SPAN, "universe": UNIVERSE, "seed": SEED,
+            "fee_per_side_judged": FEE_SIDE,
+            "bars_read": bars, "run_valid": valid, "verdicts": verdicts,
+            "books": books, "described": described, "skips": skips}
+
+
+def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        old = json.loads(Path(sys.argv[2]).read_text())
+        new = json.loads(json.dumps(compute()))
+        new.pop("fee_per_side_judged")
+        same = new == old
+        print("identical to the recorded run" if same else "DIFFERS from the recorded run")
+        sys.exit(0 if same else 1)
+    result = compute()
+    valid, verdicts, books = result["run_valid"], result["verdicts"], result["books"]
+    window = SPAN[0].replace("-", "") + "-" + SPAN[1].replace("-", "")
+    out_dir = ROOT / "runs" / f"battery-{BATTERY}-{time.strftime('%Y%m%d-%H%M%S')}"
     out_dir.mkdir(parents=True)
-    result = {"topic": 34, "span": SPAN, "universe": LEGACY_17, "seed": SEED,
-              "bars_read": bars, "run_valid": valid, "verdicts": verdicts,
-              "books": books, "described": described, "skips": skips}
     (out_dir / "results.json").write_text(json.dumps(result, indent=1))
 
     from factory.ledgers import trials
     for b in ("ORR_loose", "ORR_strict"):
         trials.append(LEDGER, "factor_screen", out_dir.name, {
-            "factors": [b], "battery": "topic34", "design": "event_study_days",
-            "window": "20210101-20251231", "run_valid": valid,
+            "factors": [b], "battery": BATTERY, "design": "event_study_days",
+            "window": window, "run_valid": valid,
             "verdict": verdicts[b], "t_net": books[b]["net"]["t"],
             "t_gross": books[b]["gross"]["t"],
             "t_excess_gross": books[b]["excess_gross"]["t"]})
     for b in ("ORACLE", "NOISE"):
         trials.append(LEDGER, "factor_screen", out_dir.name, {
-            "factors": [b], "battery": "topic34", "design": "event_study_days",
-            "window": "20210101-20251231", "arm": True, "run_valid": valid,
+            "factors": [b], "battery": BATTERY, "design": "event_study_days",
+            "window": window, "arm": True, "run_valid": valid,
             "t_gross": books[b]["gross"]["t"],
             "t_excess_gross": books[b]["excess_gross"]["t"]})
     print(json.dumps({k: result[k] for k in

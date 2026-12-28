@@ -39,8 +39,8 @@ MONTHS = [f"{y}-{m:02d}" for y in range(2021, 2026) for m in range(1, 13)]
 KEEP_FROM, KEEP_TO = 13 * 60, 21 * 60 + 5     # minutes of the UTC day
 
 
-def month_frame(sym: str, month: str) -> pd.DataFrame | None:
-    url = URL.format(sym=sym, month=month)
+def month_frame(sym: str, month: str, url_fmt: str = URL) -> pd.DataFrame | None:
+    url = url_fmt.format(sym=sym, month=month)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(url, timeout=120) as r:
@@ -69,14 +69,15 @@ def month_frame(sym: str, month: str) -> pd.DataFrame | None:
     return out[(minute >= KEEP_FROM) & (minute <= KEEP_TO)]
 
 
-def fetch(sym: str) -> tuple[str, int, list[str]]:
-    dest = OUT / f"{sym}_USDT-1m.feather"
+def fetch(sym: str, out: Path = OUT, months=MONTHS,
+          url_fmt: str = URL) -> tuple[str, int, list[str]]:
+    dest = out / f"{sym}_USDT-1m.feather"
     if dest.exists():
         return sym, -1, []
     pair = f"{sym}USDT"
     frames, missing = [], []
-    for month in MONTHS:
-        f = month_frame(pair, month)
+    for month in months:
+        f = month_frame(pair, month, url_fmt)
         if f is None:
             missing.append(month)
         else:

@@ -126,3 +126,42 @@ def test_day_stats_counts_days_not_trades():
     assert s["mean_daily"] == 0.0 and s["t"] == 0.0
     r = orr.day_clustered_rate(["a", "a", "b", "b"], [1, 1, 0, 0])
     assert r["rate"] == 0.5 and r["se"] > 0.3    # two days, not four trades
+
+
+def _runner():
+    import importlib
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    return importlib.reload(importlib.import_module("run_battery34"))
+
+
+def _session_frame(day, rows):
+    base = pd.Timestamp(f"{day} 13:30", tz="UTC")       # 09:30 EDT
+    return pd.DataFrame({
+        "date": [base + pd.Timedelta(minutes=int(m)) for m, *_ in rows],
+        "open": [r[1] for r in rows], "high": [r[2] for r in rows],
+        "low": [r[3] for r in rows], "close": [r[4] for r in rows]})
+
+
+def test_holiday_session_is_dropped_and_fee_reaches_net():
+    b = _runner()
+    df = pd.concat([_session_frame("2026-07-02", WIN), _session_frame("2026-07-03", WIN)])
+    b.configure(SPAN=("2026-01-01", "2026-12-31"))
+    rows, _ = b.trades_for("X", df, np.random.default_rng(0))
+    assert {r["day"] for r in rows} == {"2026-07-02", "2026-07-03"}
+    b.configure(HOLIDAYS=frozenset({"2026-07-03"}))
+    rows, _ = b.trades_for("X", df, np.random.default_rng(0))
+    assert {r["day"] for r in rows} == {"2026-07-02"}
+
+    t = pd.DataFrame([r for r in rows if r["book"] == "ORR_loose"] * 2)
+    t.loc[1, "day"] = "2026-07-06"
+    risk_pct = 0.3 / 101.2
+    for fee in (0.001, 0.0005):
+        b.configure(FEE_SIDE=fee)
+        net = b.book_stats(t)["net"]["mean_trade"]
+        assert abs(net - (2.0 - 2 * fee / risk_pct)) < 1e-4
+    assert "net_working_fee" in b.book_stats(t)
+    import pytest
+    with pytest.raises(KeyError):
+        b.configure(NOT_A_SETTING=1)
