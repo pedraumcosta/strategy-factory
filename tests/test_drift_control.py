@@ -24,7 +24,7 @@ def test_long_only_is_plus_ten_exactly_on_the_candidates_cells():
     fc.iloc[20:25, 1] = np.nan
     lo = dc.long_only_panel(fc)
     assert lo.isna().equals(fc.isna())
-    assert (lo.stack() == 10.0).all()
+    assert (lo.to_numpy()[~fc.isna().to_numpy()] == 10.0).all()
 
 
 def test_expanding_vol_is_causal():
