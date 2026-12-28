@@ -18,7 +18,7 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
 | **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
 | **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
-| **Counts** | 497 rows on the trial ledger; 321 tests |
+| **Counts** | 497 rows on the trial ledger; 325 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
