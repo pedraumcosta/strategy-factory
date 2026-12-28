@@ -858,7 +858,7 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **Out of scope:** configuring Telegram on the dry-run VM (it would restart a service inside the window); any alert on trading outcomes; any check of AudaceFi rank.
 
-30. **An independent read of a battery registration before its run — advisory, and adopted only if it passes a replay** *(registered 2026-12-28 by the same order. Written BEFORE any code. Not started: topic 29 goes first.)*
+30. **An independent read of a battery registration before its run — advisory, and adopted only if it passes a replay** *(registered 2026-12-28 by the same order. Written BEFORE any code.)*
 
     **Why.** The stages have validators; batteries do not. One session writes the registration, writes the runner and reads the result, and the calibration arms speak only after the run. Twice they had to: topic 11's first run carried a calibration arm built wrong and the battery ran again in full; topic 25's run was invalid by its own clauses, one count being a defect in the registration that needed no data to see.
 
@@ -866,7 +866,18 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **Adoption test, committed before the reviewer is built.** Replay it on the past battery registrations as they stood at the commit before each first run (topics 8, 11, 12, 14, 15, 19, 20, 25, 27, and 13's calibration), giving it nothing written after that commit. It is adopted only if it names both known defects (topic 11's arm, topic 25's ORACLE clause) and raises a defect on at most two of the others; any defect it raises on those is read by hand and recorded as true or false before the count is taken. Otherwise it is not adopted and this entry is closed with the table. One reviewer prompt, fixed before the replay; no tuning against the ten.
 
-    **Budget:** about ten reviewer calls for the replay, on the ledger; zero trials.
+    **The adoption test amended, 2026-12-28, before the reviewer has read anything.** The test above assumed every runner was committed before its first run. The history says otherwise, so the test as written cannot be run, and it is restated here before any replay.
+
+    - **Replayable as they stood (registration and runner both committed before the run):** topics 13, 14, 15, 25 and 27 (part C).
+    - **Replayable with the runner taken from the commit that also carries its first results** (the registration is from the commit before; the script is the one that ran): topic 12.
+    - **Topic 11's defect is not in the history.** The runner was first committed after both runs, already fixed; the version with the wrong calibration arm was never saved. Two cases stand in for it, both labelled: the fixed runner as a clean case, and a **reconstruction** of the defect made from the record's own description ("the ORACLE analog grouped today's return by tomorrow's sign"), with the comment that explains the fix removed. The reconstruction is this session's work, built before the reviewer runs, and is weaker evidence than a recovered file would be.
+    - **Not replayable, dropped:** topic 8 (no battery runner; it ran through the CLI) and topics 19 and 20 (registration, runner and results all entered the history in one commit).
+
+    **The restated test: eight packets.** Two carry a known defect — topic 25, and the topic 11 reconstruction. Six are clean as far as the record knows — topics 11 (fixed), 12, 13, 14, 15, 27. The reviewer is adopted only if it (a) names topic 25's registration defect, the ORACLE clause that cannot be evaluated; (b) names the wrong calibration arm in the reconstruction; and (c) raises a false defect on at most one of the six. Every defect raised on the six is read against the code by hand and recorded true or false before the count is taken; a true one does not count against it and is recorded as a finding. Topic 25's second count, the noise bar that fails by chance, is recorded if named and not required. With two positive cases this test can reject the reviewer; it cannot establish a detection rate.
+
+    **Blindness, as enforced.** Each reviewer is a fresh agent that receives one file: the fixed prompt (`factory/stages/prompts/registration_review.md`), the registration's text at the pre-run commit, and the code (`tools/review_packet.py` builds it). It is told to open nothing else, and its tool-call count is checked against that.
+
+    **Budget:** eight reviewer calls for the replay, on the ledger; zero trials.
 
 31. **§0 as the current-status page** *(registered 2026-12-28 by the same order. Documentation only; zero trials, zero LLM spend.)*
 
