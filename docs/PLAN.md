@@ -13,12 +13,12 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **Running: the dry-run** | Third 30-day window, clock from 2026-12-03 20:10 UTC (§15.3). At the 2026-12-28 interim review: 24.8 days, wall-clock coverage 100 %, 15 trades (6 closed, all by the stoploss; 9 open), every matchable trade matched to the backtest |
 | **Running: AudaceFi Season 8** | 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC, three lanes (ETH, WBTC, RAY) started 10:06 UTC (§17 topic 17). An execution drill; no edge is claimed |
 | **Running: the outside check** | Hourly from the owner's workstation, plus a cloud alert when a VM goes silent (§17 topic 29). The alert email is untested until the first natural stop |
-| **Research** | No candidate registered or queued. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
+| **Research** | No candidate registered or queued. The futures drift control (§17 topic 33, 2026-12-28) changed how topics 19 and 20 are read and advanced nothing; the time-series seam is owed a drift arm before any future time-series trial. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
 | **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
 | **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
 | **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
-| **Counts** | 497 rows on the trial ledger; 325 tests |
+| **Counts** | 503 rows on the trial ledger; 330 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
@@ -600,6 +600,8 @@ The last milestone built the review half of the observe loop and mechanized §18
 
     **What this does and does not say.** Confirmed on this record's own machinery: time-series trend and carry carry real gross information on a universe with breadth; combining rules and combining speeds each add; the band cuts turnover. Not confirmed: a net-profitable book. The registered Carver form here is deliberately naive in two ways his own system is not — it trades all 111 instruments including the expensive ones (he drops any whose cost per trade is too high in Sharpe units), and it uses carry unsmoothed. Caveats that travel with every number above: the judge trades at the same close it observes (no fill delay); trend's Sharpe falls fold over fold, 2.0 → 0.6; several same-market pairs (CORN / CORN_mini and the like) passed the 0.97 duplicate rule and stayed in, as pre-committed; the shipped data's own cleanliness was vetted only by the registered masks. **A cost-filtered universe, a smoothed carry or a delayed fill would each be a NEW registration with its own budget — and the 2020 → 2024-03 holdout stays unread for whichever book earns it.** 251 tests green (243 before, 8 new); graveyard and the cross-sectional path untouched.
 
+    *(Dated note, 2026-12-28, topic 33 — the text above stands.)* The passes here were against zero on a span where a volatility-targeted book that held every instrument long also passes the same judge (net Sharpe 0.70, t 3.18). "Real information" is to be read as: beyond that long-only book, in sample, yes (residual net Sharpe 1.09, t 4.92, measured net on topic 20's book); on 2020–2024, not distinguishable from zero (residual t 1.17).
+
 20. **The Carver book net of costs — the second futures registration** *(registered 2026-12-03 by the user's order: "let's complete the futures experiment and spend a second registration". Written BEFORE any code or run. Four trials, zero LLM spend.)*
 
     **What it is, and what it is not.** Topic 19 confirmed Carver's claims before costs and left the net question open, because its Carver form was naive in three named ways. This registration fixes those three and one more, and judges NET. **Stated plainly: these amendments were chosen after topic 19's in-sample net numbers were seen, on the same 2000–2019 span.** They are Carver's own published practice and every constant below is his or fixed here in advance, but a pass on this span is a second look, not an independent test. The independent test is the 2020 → 2024-03 holdout, which this battery does not read.
@@ -630,6 +632,8 @@ The last milestone built the review half of the observe loop and mechanized §18
     **What changed against topic 19, and what it says.** Costs fell from 9–29 % of capital a year to about 3 %. Most of that is the 19 dropped instruments, whose cost per trade ran up to 0.22 SR; smoothing took carry's turnover from 226 to 40 times capital. The one-day delay and the roll charge cost the gross line (trend 1.2 → 0.94, carry 1.8 → 1.26) and the books still clear the bar. **Carver's system, run as he runs it, is net-profitable in sample on this record's machinery, at about the Sharpe he reports for it.**
 
     **What it does not say.** (1) **2015–2019 earned nothing net in any book** — trend −0.14 and −0.04, carry 0.14, the combination 0.08. The pooled pass is carried by 2000–2014. The decay topic 19 saw gross is a flat line net. (2) This is the second look at the same span, with amendments chosen after the first; eight trials now sit on it. (3) Costs are the clone's current table applied to twenty years. (4) Nothing here is tradable from this project today: futures remain a venue decision outside the Autotrader plan's scope. **The holdout (2020-01 → 2024-03) is still unread and is now the only honest test left for this family; reading it takes the user's signed approval and one pre-committed book — on this record `trend_carry` — judged once.** 261 tests green (251 before, 10 new); topic 19's runner, the graveyard and the cross-sectional path untouched.
+
+    *(Dated note, 2026-12-28, topic 33 — the text above stands.)* A long-only control was not among the four books. Run since: it passes the same judge in sample (net Sharpe 0.70, t 3.18), so the PASS did not separate `trend_carry` from long-only drift; the residual of `trend_carry` on it does (net Sharpe 1.09, t 4.92). The 2015–19 fold is at or below zero for the long-only book as well (−0.14).
 
 21. **Crypto breadth inventory — can the missing pair-weeks be obtained?** *(registered 2026-12-03 by the user's order: "for option 1, let's evaluate if we can obtain the historic data that we need to complete the experiment". A universe measurement: no signal is evaluated, nothing is a trial, zero LLM spend. Written before the tool.)*
 
@@ -663,6 +667,8 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Result (2026-12-03; HG2b signed by the user 14:46 −03, window spent by run `20261203-140534-futures-holdout-read-topic`, one `holdout_read` ledger row): INCONCLUSIVE — positive, at half the in-sample Sharpe, unresolved.** Net Sharpe **0.57**, t **1.19**, on 1,107 days and all 92 instruments; gross 0.80 (t 1.66); cost 2.8 % of capital a year, turnover 75×, exposure 6.6×, realized vol 12.3 %. Calibration valid (ORACLE net t 88, NOISE gross t −0.50). Net return by year, percent of capital: 2020 +3.8, 2021 +12.3, 2022 +6.7, 2023 −1.7, 2024 (to 28 March) +9.3; +30.3 in total. **Maximum drawdown 24.9 % of capital**, 2022-06-09 → 2023-03-24, two years of the book's own vol; the worst day was 2023-03-13 (−4.6 %), the bond reversal after the US bank failures.
 
     **Reading, as pre-committed.** The registration said in advance that only a result near the full-sample figure could confirm, and this is not one: the window lands between the in-sample pooled 1.11 and its last fold's 0.08. What it adds is that the flat 2015–19 fold was not the start of a permanent zero — four of five calendar years were positive out of sample, after costs, on a book fixed before the read. What it does not add is resolution: 0.57 over 4.2 years is indistinguishable from zero at the standing bar, and equally from 1.0. **By the registration this ends the futures line on this data set: there is no third window, and no further trial on the 2000–2019 span can be judged out of sample here.** Standing conclusions: Carver's construction (speeds, styles, the band, the cost discipline) behaves as he describes on this record's machinery; its out-of-sample Sharpe on a 92-instrument book is plausibly positive and unproven; and a retail-sized account could not hold 92 futures at 6.6× exposure in any case. 263 tests green.
+
+    *(Dated note, 2026-12-28, topic 33 — the text above stands; a second, descriptive look at the spent window under a fresh HG2b signature.)* On 2020-01-01 → 2024-03-28 the long-only control made net Sharpe 0.25 (t 0.52); `trend_carry`'s residual on it, with β carried from the in-sample fit, net Sharpe 0.56 (t 1.17). The 0.571 read here was not long-only drift, and it remains short of t 2 with or without the control. Nothing is confirmed by a second look.
 
 23. **Close-out of the Carver line** *(2026-12-03, the user's ruling at the end of topics 18–22: "we rule Carver out of crypto experiments and roadmap, at least for now, and registered the Carver experiments with futures. This is enough of this subject.")*
 
@@ -932,3 +938,67 @@ The last milestone built the review half of the observe loop and mechanized §18
     | `DonchianBreakout17` | 1.06 | 0.90 | 0.82 – 0.90 | −0.34 to −0.19 |
 
     The benchmark leads at every anchor on both; the flag is not raised and no verdict moves. Two things the band shows that the single figure hid: `DonchianBreakout17`'s recorded 0.90 was the best of its seven anchors, and its weekly gap is anywhere from 0.19 to 0.34 depending on the day the blocks start. **A correction to the measurement above:** it read the newest five-year export of each strategy on disk, not topic 24's pair, which is why its ranges differ (0.67–0.75 and 0.78–0.87); the table here is the one that compares with the record.
+
+33. **The drift control — is the futures result trend and carry, or being long what rose?** *(registered 2026-12-28 by the user's order, given in answer to the question put on filing a survey of time-series momentum — shelf verdict `TechTrading/Autotrader Plan.md` §20.35, outside this repo. The user's answer, verbatim: "Run it on the spent holdout too". Written BEFORE any code or run. Zero LLM spend beyond the topic 30 reviewer.)*
+
+    **What this is, and what it is not.** Topic 23 closed the Carver line by the user's ruling. This does not reopen it: no book is a candidate, nothing can pass or advance, and futures stay off the roadmap. It is a control the line never ran. Topics 19 and 20 judged each book by t ≥ 2 on its own returns against zero, beside ORACLE and NOISE. A random forecast has no direction, so NOISE says nothing about drift, and 2000–2019 is a span in which bonds and equities rose. A book that was simply long everything was never run. The survey also names a second confusion, volatility scaling read as signal (Kim, Tse and Wald 2016); one more pair of books separates it.
+
+    **The books.** All on topic 20's frozen universe and settings, read from `runs/battery-topic20-20261203-134744/results.json` and not recomputed: the 92 instruments, each instrument's allowed variations, 20 % volatility target, IDM 2.5, volatility floor 0.5 %, 10 % band, per-instrument costs and roll holding costs, fill delay one day.
+
+    | Book | Forecast | Volatility estimate |
+    |---|---|---|
+    | `trend_carry` | topic 20's, frozen | registered (EWMA span 36) |
+    | `long_only` | +10 on every cell where `trend_carry` has a forecast, nothing elsewhere | registered |
+    | `trend_carry_slowvol` | topic 20's | expanding-window standard deviation of the instrument's daily returns, at least 250 observations; the registered estimate before that; same floor |
+    | `long_only_slowvol` | +10, same cells | expanding, as above |
+
+    The +10 is placed only where `trend_carry` has a value, so all four books are scored on the same cells (the lesson of topic 30's replay on topic 14). The expanding estimate uses returns up to and including the day, as the registered one does; it removes the timing of the scaling and keeps the scaling across instruments.
+
+    **Validity, before any reading.** R1: `trend_carry` run through this runner in sample must reproduce topic 20's net Sharpe, 1.112, to nine decimals; otherwise the run is invalid and nothing is read. R2, for the second window: the same book on 2020-01-01 → 2024-03-28 must reproduce topic 22's recorded net Sharpe (0.571) and t (1.19) as rounded in `holdout_result.json`; otherwise that part is invalid. No ORACLE or NOISE arm is run for the controls: they are not candidates and no verdict is taken on them.
+
+    **The readings, fixed now.** In sample, 2000-01-01 → 2019-12-31, pooled and per fold, net of costs:
+
+    - **Q1, drift.** Does `long_only` reach t ≥ 2? If it does, the judge topics 19 and 20 used cannot tell those books from a long-only book on this span, and their "PASS" is to be read with that sentence beside it.
+    - **Q2, beyond drift.** β is the least-squares slope of `trend_carry`'s daily net return on `long_only`'s over the in-sample span, no intercept constraint. The residual series is `trend_carry` − β × `long_only`. Its annualized Sharpe and plain t (the judge's statistic) are reported. **t ≥ 2: "trend and carry carry information beyond a long-only book on this span." Below 2: "not established beyond long-only drift."** β is one parameter fitted on the span it is read on; that is stated beside the number.
+    - **Q3, scaling.** Net Sharpe of `trend_carry` minus `trend_carry_slowvol`, and of `long_only` minus `long_only_slowvol`. Reported, no bar.
+    - Beside them, not judged: gross Sharpe, turnover, cost and exposure of each book; the correlation of `trend_carry` and `long_only` daily net returns; the share of days on which `trend_carry`'s net held exposure is long, and its mean net exposure over mean gross.
+
+    **The second window, 2020-01-01 → 2024-03-28.** Topic 22 spent it; this is a second look at a spent window and is descriptive by construction — nothing read there can confirm anything. The same four books and the same numbers, with **β carried over from the in-sample fit, not refitted**. It runs only after the in-sample part is recorded and the user has signed HG2b on a run directory holding this registration and the in-sample results; the runner verifies the signature before it loads a row after 2019-12-31. The window's ledger entry stays `spent` and gains a `rereads` line.
+
+    **Consequences, committed in advance.** Whatever is read, no book advances and the line stays closed. Q1 and Q2 fix how the standing sentences of topics 19, 20 and 22 are to be read, by a dated note under each, with the original text left as it is. If Q1 is yes, the time-series seam (topic 16) is recorded as lacking a drift arm, to be added by its own registration before any future time-series trial — not built here.
+
+    **Ledger.** In sample: three `factor_screen` rows, design `time_series_book_net_control`, battery `topic33`, and one `topic33-regression` row. Second window: one `holdout_read` row marked `reread`. These add to the nine trials and one read already on the 2000–2024 futures data.
+
+    **Proof obligations.** `pytest` green, graveyard and the cross-sectional path untouched, topic 20's and topic 22's runners and results unchanged. Tests on synthetic data: the long-only panel is +10 exactly on the candidate's cells; the expanding estimate is causal under future-row perturbation and falls back to the registered one under 250 observations; the residual of a series on itself is zero. The topic 30 reviewer reads this entry and the runner before the run; its answer is saved beside the results.
+
+    **Reviewed before the run (topic 30).** A fresh reviewer read this entry and the runner and returned "none found"; its answer is saved beside the results. Not evidence that the run is sound.
+
+    **In-sample result (run `battery-topic33-20261228-143237`, 2000-01-01 → 2019-12-31, 92 instruments, 5,217 days; four ledger rows).** R1 holds: `trend_carry` reproduces 1.112 (t 5.02) and the judge's daily series equals the direct simulation exactly.
+
+    | Book | Net SR | t | Gross SR | Net SR per fold 00–04 / 05–09 / 10–14 / 15–19 | Turnover ×cap/yr | Cost %/yr | Gross exposure | Net exposure |
+    |---|---|---|---|---|---|---|---|---|
+    | `trend_carry` | 1.11 | 5.02 | 1.34 | 1.97 / 0.82 / 1.31 / 0.08 | 76 | 3.2 | 8.8 | +5.4 |
+    | `long_only` | 0.70 | 3.18 | 0.83 | 1.51 / 0.98 / 0.44 / −0.14 | 13 | 2.0 | 7.8 | +7.8 |
+    | `trend_carry_slowvol` | 0.95 | 4.30 | 1.11 | 1.88 / 0.77 / 1.15 / −0.22 | 43 | 2.4 | 6.1 | +3.5 |
+    | `long_only_slowvol` | 0.67 | 3.01 | 0.76 | 1.45 / 0.64 / 0.63 / −0.08 | 1.1 | 1.5 | 6.0 | +6.0 |
+
+    - **Q1: yes.** `long_only` reaches t 3.18, net Sharpe 0.70. A book that held every instrument long, volatility-targeted, with no forecast at all, passes the judge topics 19 and 20 used. Their "PASS" did not separate those books from long-only drift on this span.
+    - **Q2: beyond drift, as registered.** β = 0.027 (fitted on this span); the residual has net Sharpe 1.09, t 4.92. **"Trend and carry carry information beyond a long-only book on this span."** The two books are nearly uncorrelated day to day (0.03), although `trend_carry` is net long by notional on 91.5 % of days. That pair of facts was not examined further here; the likely reading is that its net-long notional sits in low-volatility rate contracts and carries little of its risk, and it is recorded as a reading, not a measurement.
+    - **Q3.** The timing of the volatility scaling is worth 0.16 of Sharpe to `trend_carry` (1.11 against 0.95) and 0.04 to `long_only`. Most of the result is not the scaling.
+    - **What the fold rows add.** Long-only alone made a net Sharpe of 1.5 in 2000–04 and about 1.0 in 2005–09: the early folds were good for anything long. All four books are at or below zero in 2015–19.
+
+    **Read with topics 19 and 20, by this dated note (their text stands):** the four books' passes were against zero on a span where being long passed too; what topic 20's `trend_carry` adds over a long-only book is a net Sharpe near 1.1 in sample, almost all of it uncorrelated with that book. **The seam (topic 16) lacks a drift arm:** a time-series judge that reports the always-long book beside the candidate is owed before any future time-series trial, by its own registration. Not built here.
+
+    **Second window (run `20261228-143316-futures-drift-control-second`, 2020-01-01 → 2024-03-28, 92 instruments, 1,107 days; HG2b signed by the user 2026-12-28; one `holdout_read` row marked `reread`; the window's ledger entry stays `spent` and carries a `rereads` line).** R2 holds: `trend_carry` reproduces topic 22's 0.571 (t 1.19), and the judge's daily series equals the direct simulation exactly. Descriptive by construction.
+
+    | Book | Net SR | t | Gross SR | Share of days net long |
+    |---|---|---|---|---|
+    | `trend_carry` | 0.57 | 1.19 | 0.80 | 77 % |
+    | `long_only` | 0.25 | 0.52 | 0.35 | 100 % |
+    | `trend_carry_slowvol` | 0.45 | 0.94 | 0.57 | 48 % |
+    | `long_only_slowvol` | 0.42 | 0.87 | 0.48 | 100 % |
+
+    - **Q1: no.** `long_only` makes net Sharpe 0.25, t 0.52. Being long everything did not pay on this window.
+    - **Q2: not beyond drift by the registered bar.** With β = 0.027 carried over and not refitted, the residual has net Sharpe 0.56, t 1.17 — under t 2. It is almost the whole of `trend_carry`'s 0.57: the long-only book explains none of it (daily correlation 0.05). So the window says the same thing with and without the control: a positive figure that 4.2 years cannot tell from zero (topic 22's reading stands).
+    - **Q3.** Timing of the volatility scaling: +0.12 of Sharpe to `trend_carry` (0.57 against 0.45), −0.17 to `long_only` (0.25 against 0.42). Opposite signs on one short window; no reading is taken.
+    - **Both windows together.** In sample, long-only drift passes the judge and trend and carry hold beyond it; out of sample, drift is absent and trend and carry are positive but unproven. The article's trap (a trend result that is drift relabelled) is not what happened here: the result is nearly uncorrelated with the long-only book on both spans. What topic 33 changes is the reading of "PASS" in topics 19 and 20, by the dated notes under topics 19, 20 and 22. No book advances; the line stays closed (topic 23). 503 rows on the trial ledger.
