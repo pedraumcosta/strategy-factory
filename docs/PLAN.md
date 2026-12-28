@@ -18,7 +18,7 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
 | **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
 | **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
-| **Counts** | 497 rows on the trial ledger; 321 tests |
+| **Counts** | 497 rows on the trial ledger; 325 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
@@ -910,3 +910,25 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Proof obligation:** every date and state in the block is traceable to a §17 or §15 entry; nothing appears only in §0.
 
     **Done 2026-12-28.** §0 opens with the block: three things running, research state, calendar, the trigger item, open decisions, two counts. Each row names its entry. The milestone table follows under "Build record", unchanged. Topic 23's next-steps line is now a pointer to §0. One item was left out because it has no entry in this plan: the cloud account's billing dates.
+
+32. **The weekly-block Sharpe at every anchor — a band beside the one figure, reported and not judged** *(registered 2026-12-28 by the user's order — "see if anything is worth for us, if yes let's file it and use strategy factory" — on the filing of a track-record article, shelf verdict in `TechTrading/Autotrader Plan.md` §20.34, outside this repo. Written BEFORE the code, after a read-only measurement the same day, the order topic 24 followed. Zero trials, zero LLM spend.)*
+
+    **Why.** Topic 24 added a Sharpe on non-overlapping 7-day blocks beside the daily one. `block_sharpe` anchors the blocks at the series' first row, so the figure is one of seven it could have been. The judge's every-h-th-observation t has reported its range over offsets since topic 25 (`ic_robust`); the weekly Sharpe never did.
+
+    **What was measured (not a trial: recorded equity curves re-read, nothing judged).** On two five-year exports, 2021-01-03 → 2026-01-01, the weekly-block Sharpe at each of the seven anchors: the universe benchmark 1.07 to 1.16; an `XSMomentum` export 0.67 to 0.75; a `DonchianBreakout17` export 0.78 to 0.87. The gap to the benchmark runs 0.37 to 0.47 for the first and 0.23 to 0.37 for the second. It never changes sign, so no reading on record moves; the anchor alone moves the smaller gap by half.
+
+    **The change.** `gpassive.block_sharpe_band` returns the minimum, median and maximum over the seven anchors. `g_passive` gains `sharpe_strategy_weekly_band`, `sharpe_universe_weekly_band`, and `sharpe_weekly_gap_band` — the minimum and maximum of strategy minus universe taken anchor by anchor — and `sharpe_horizons_disagree` becomes true when the weekly comparison disagrees with the daily one at ANY anchor, not only the first. The existing single-anchor fields keep their values, so recorded dossiers still compare. The dossier prints the band under the weekly line. **Still reported and never judged:** `pass_sharpe` stays the daily verdict.
+
+    **Proof obligations.** `pytest` green, graveyard and existing fixtures untouched; tests that the band's first-anchor value equals `block_sharpe`, that iid returns give a narrow band, that a series built to flip the comparison at one anchor raises the flag, and that a series too short at the last anchor returns no band. The two exports re-read through the shipped code, recorded here.
+
+    **Shipped 2026-12-28 (zero trials).** `gpassive.block_sharpe_anchors` and `block_sharpe_band`; three new `g_passive` fields and the widened flag; the S5 dossier line prints the three ranges. **325 tests green** (321 before, four new): the first anchor equals `block_sharpe` and iid returns give a narrow band; no band when the last anchor is one block short; a seeded pair where the benchmark leads on daily returns and at the first anchor but not at every anchor raises the flag while `pass_sharpe` stays the daily verdict; the dossier line. Graveyard and existing fixtures untouched.
+
+    **Topic 24's two exports re-read through the shipped code** (`backtest-result-2026-09-28_22-59-29` and `-2026-09-30_10-11-42`, 2021-01-03 → 2026-01-01; their daily and first-anchor figures reproduce topic 24's):
+
+    | | Daily | Weekly, first anchor | Weekly, over seven anchors | Gap to universe, weekly |
+    |---|---|---|---|---|
+    | Universe | 1.38 | 1.12 | 1.07 – 1.16 | |
+    | `XSMomentum` | 0.93 | 0.85 | 0.80 – 0.89 | −0.35 to −0.25 |
+    | `DonchianBreakout17` | 1.06 | 0.90 | 0.82 – 0.90 | −0.34 to −0.19 |
+
+    The benchmark leads at every anchor on both; the flag is not raised and no verdict moves. Two things the band shows that the single figure hid: `DonchianBreakout17`'s recorded 0.90 was the best of its seven anchors, and its weekly gap is anywhere from 0.19 to 0.34 depending on the day the blocks start. **A correction to the measurement above:** it read the newest five-year export of each strategy on disk, not topic 24's pair, which is why its ranges differ (0.67–0.75 and 0.78–0.87); the table here is the one that compares with the record.
