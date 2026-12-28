@@ -7,7 +7,15 @@
    "note": "the shipped futures data after futures.HARD_STOP; never read (Plan \u00a717 topics 19-22)",
    "spent_at": "2026-12-03T14:47:14-0300",
    "spent_by_run": "20261203-140534-futures-holdout-read-topic",
-   "approval": "2026-12-03T14:46:48-0300"
+   "approval": "2026-12-03T14:46:48-0300",
+   "rereads": [
+    {
+     "at": "2026-12-28T15:29:09-0300",
+     "run": "20261228-143316-futures-drift-control-second",
+     "approval": "2026-12-28T15:28:52-0300",
+     "note": "descriptive second read, Plan \u00a717 topic 33"
+    }
+   ]
   }
  ]
 }

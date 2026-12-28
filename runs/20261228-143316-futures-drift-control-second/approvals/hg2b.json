@@ -1,0 +1,10 @@
+{
+ "gate": "hg2b",
+ "signed_by": "pedraum",
+ "signed_at": "2026-12-28T15:28:52-0300",
+ "notes": "",
+ "artifact_hashes": {
+  "artifacts/dossier.json": "6fe34060b296268b94166331eb6e9a871159b83ae200baae83e31437f6cd4bf6",
+  "artifacts/prereg.md": "78f5563eaa92410672de87a9116ee3c2a281d5c28e897171c890b28018b2bd00"
+ }
+}

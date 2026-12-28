@@ -1,0 +1,118 @@
+{
+ "window": [
+  "2020-01-01",
+  "2024-03-28"
+ ],
+ "reread": true,
+ "valid_R2": true,
+ "regression": {
+  "sr_net": 0.571,
+  "t": 1.19,
+  "max_abs_diff_vs_direct_simulate": 0.0,
+  "n_instruments": 92
+ },
+ "books": {
+  "trend_carry": {
+   "net": {
+    "n_days": 1107,
+    "mean_bp": 2.73,
+    "t": 1.19,
+    "sr_ann": 0.571
+   },
+   "gross": {
+    "n_days": 1107,
+    "mean_bp": 3.82,
+    "t": 1.66,
+    "sr_ann": 0.798
+   },
+   "net_per_fold": {},
+   "vol_ann": 0.1226,
+   "turnover_ann": 74.5,
+   "cost_ann": 0.0279,
+   "exposure_mean": 6.56,
+   "net_exposure_mean": 1.63,
+   "share_days_net_long": 0.766
+  },
+  "long_only": {
+   "net": {
+    "n_days": 1107,
+    "mean_bp": 1.68,
+    "t": 0.52,
+    "sr_ann": 0.249
+   },
+   "gross": {
+    "n_days": 1107,
+    "mean_bp": 2.36,
+    "t": 0.73,
+    "sr_ann": 0.349
+   },
+   "net_per_fold": {},
+   "vol_ann": 0.1729,
+   "turnover_ann": 14.73,
+   "cost_ann": 0.0172,
+   "exposure_mean": 7.72,
+   "net_exposure_mean": 7.72,
+   "share_days_net_long": 1.0
+  },
+  "trend_carry_slowvol": {
+   "net": {
+    "n_days": 1107,
+    "mean_bp": 2.43,
+    "t": 0.94,
+    "sr_ann": 0.451
+   },
+   "gross": {
+    "n_days": 1107,
+    "mean_bp": 3.1,
+    "t": 1.19,
+    "sr_ann": 0.574
+   },
+   "net_per_fold": {},
+   "vol_ann": 0.1382,
+   "turnover_ann": 49.79,
+   "cost_ann": 0.0171,
+   "exposure_mean": 4.48,
+   "net_exposure_mean": -0.12,
+   "share_days_net_long": 0.476
+  },
+  "long_only_slowvol": {
+   "net": {
+    "n_days": 1107,
+    "mean_bp": 3.07,
+    "t": 0.87,
+    "sr_ann": 0.417
+   },
+   "gross": {
+    "n_days": 1107,
+    "mean_bp": 3.5,
+    "t": 0.99,
+    "sr_ann": 0.476
+   },
+   "net_per_fold": {},
+   "vol_ann": 0.1885,
+   "turnover_ann": 0.63,
+   "cost_ann": 0.0111,
+   "exposure_mean": 6.01,
+   "net_exposure_mean": 6.01,
+   "share_days_net_long": 1.0
+  }
+ },
+ "beta_from_in_sample": 0.0271,
+ "readings": {
+  "Q1_long_only_t": 0.52,
+  "Q1_long_only_sr_net": 0.249,
+  "Q1_long_only_reaches_t2": false,
+  "Q2_beta": 0.0271,
+  "Q2_beta_fitted_on_this_span": false,
+  "Q2_residual": {
+   "n_days": 1107,
+   "mean_bp": 2.69,
+   "t": 1.17,
+   "sr_ann": 0.562
+  },
+  "Q2_beyond_drift": false,
+  "Q3_trend_carry_minus_slowvol": 0.12,
+  "Q3_long_only_minus_slowvol": -0.168,
+  "corr_trend_carry_long_only": 0.053
+ }
+}
