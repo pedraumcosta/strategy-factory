@@ -13,12 +13,12 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **Running: the dry-run** | Third 30-day window, clock from 2026-12-03 20:10 UTC (§15.3). At the 2026-12-28 interim review: 24.8 days, wall-clock coverage 100 %, 15 trades (6 closed, all by the stoploss; 9 open), every matchable trade matched to the backtest |
 | **Running: AudaceFi Season 8** | 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC, three lanes (ETH, WBTC, RAY) started 10:06 UTC (§17 topic 17). An execution drill; no edge is claimed |
 | **Running: the outside check** | Hourly from the owner's workstation, plus a cloud alert when a VM goes silent (§17 topic 29). The alert email is untested until the first natural stop |
-| **Research** | No candidate registered or queued. The futures drift control (§17 topic 33, 2026-12-28) changed how topics 19 and 20 are read and advanced nothing; the time-series seam is owed a drift arm before any future time-series trial. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
+| **Research** | No candidate registered or queued. The futures drift control (§17 topic 33, 2026-12-28) changed how topics 19 and 20 are read and advanced nothing; the time-series seam is owed a drift arm before any future time-series trial. The opening-range retest (topic 34, 2026-12-28) was killed on crypto: a gross tilt of +0.04 R against a fee of 1.2 R. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
 | **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
 | **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
 | **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
-| **Counts** | 503 rows on the trial ledger; 330 tests |
+| **Counts** | 508 rows on the trial ledger; 342 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
@@ -1040,3 +1040,17 @@ The last milestone built the review half of the observe loop and mechanized §18
     2. *NOISE is judged on its excess.* The seeded coin's excess has mean zero by construction; it must stay inside |t| < 2. ORACLE is unchanged (raw gross t ≥ 2).
     3. *"Reproduces" is read on the excess.* The article's finding reproduces on crypto if `ORR_loose`'s gross daily |t| on its excess is under 2. The win-rate-against-break-even table is still reported, with the share of trades that exit on a both-level bar beside it, and decides nothing.
     The judged criterion is untouched: a candidate passes only if its net daily t, on its raw result, is at least 2. The baseline's own mean and the both-level share are reported.
+
+    **Result (run `battery-topic34-20261228-161852`, 2021-01-01 → 2025-12-31, 17 pairs, 887,376 one-minute bars each with no missing month, 1,300 trading days; four ledger rows and one reviewer row).** The run is valid: ORACLE gross t 10.97; NOISE excess t −0.83 (raw −0.24).
+
+    | Book | Trades | Days | Win rate at 2R (day-clustered s.e.) | Gross mean R / trade | Gross daily t | Excess over the two-sided baseline, daily t | Net mean R (0.1 % a side) | Net daily t | Net at 5 bp round trip, mean R (t) | Verdict |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | `ORR_loose` | 16,020 | 1,300 | 34.6 % (0.6) | +0.039 | 2.51 | 2.39 | −1.63 | −53.4 | −0.38 (−19.5) | **KILL** |
+    | `ORR_strict` | 6,560 | 1,257 | 34.3 % (0.7) | +0.030 | 2.01 | 2.12 | −1.68 | −43.4 | −0.40 (−15.8) | **KILL** |
+
+    - **Both candidates are killed, and the cost did it.** The median stop sits 0.17 % from the entry, so the working fee of 0.2 % a round trip is 1.18 R per trade against a gross result of +0.04 R: the fee is about thirty times the gross edge. At the article's 5 basis points the trade still loses 0.38 R. No fee schedule on this record rescues it; a zero-fee venue would leave +0.04 R × 0.17 % ≈ 0.7 basis points a trade before spread.
+    - **Gross, it is not quite the article's coin flip.** By the registered reading the article's finding does **not** reproduce: `ORR_loose`'s excess over the measured zero-information baseline has daily t 2.39. The win rate sits above break-even at every target from 1.5 R to 10 R (34.6 % against 33.3 % at 2R; 9.5 % against 9.1 % at 10R). It is small, it is one reading out of two candidates, and 2023 is negative (gross mean R by year: +0.038, +0.035, −0.008, +0.069, +0.055; no single year reaches t 2). The best five days carry 124 of the 618 R total, 20 %. Recorded as a weak gross tilt in the direction of the breakout, of no use at any cost.
+    - **The stricter confirmation does not help**, as in the article: win rate 0.3 points lower than the loose rule, well inside the error; it removes 59 % of the trades and keeps the same gross mean.
+    - **Bookkeeping.** The baseline mean is −0.007 R and 1.1 % of 2R trades exit on a both-level bar, so the reviewer's bias was real and small; NOISE would have passed as first written. Skips for `ORR_loose`: 4,045 voided by an opposite-side close, 1,654 without a rejection by 12:00, 424 with non-positive risk, 25 for the range. 12.3 trades a day; 47 % long. Mean favourable excursion to the 10R exit is 2.5 R against 0.9 R adverse; the adverse side is capped at 1 R by the stop, so the pair is not the article's and is not read.
+    - **What this leaves.** Nothing advances to S0. The setup is closed on crypto at any fee on this record. The gross tilt is not a candidate: turning it into one would mean a wider stop or a longer hold, which is a different strategy and its own registration. The user asked to be prompted about a US-stock data account if the article's finding did not reproduce; that question is put to the user with this result. 342 tests; 508 rows on the trial ledger.
+
