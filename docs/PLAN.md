@@ -13,12 +13,12 @@ Steering document for this repository — **moved into the repo as `docs/PLAN.md
 | **Running: the dry-run** | Third 30-day window, clock from 2026-12-03 20:10 UTC (§15.3). At the 2026-12-28 interim review: 24.8 days, wall-clock coverage 100 %, 15 trades (6 closed, all by the stoploss; 9 open), every matchable trade matched to the backtest |
 | **Running: AudaceFi Season 8** | 2026-12-28 10:00 UTC → 2027-01-02 10:00 UTC, three lanes (ETH, WBTC, RAY) started 10:06 UTC (§17 topic 17). An execution drill; no edge is claimed |
 | **Running: the outside check** | Hourly from the owner's workstation, plus a cloud alert when a VM goes silent (§17 topic 29). The alert email is untested until the first natural stop |
-| **Research** | No candidate registered or queued. The futures drift control (§17 topic 33, 2026-12-28) changed how topics 19 and 20 are read and advanced nothing; the time-series seam is owed a drift arm before any future time-series trial. The opening-range retest (topic 34, 2026-12-28) was killed on crypto: a gross tilt of +0.04 R against a fee of 1.2 R. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
+| **Research** | No candidate registered or queued. The futures drift control (§17 topic 33, 2026-12-28) changed how topics 19 and 20 are read and advanced nothing; the time-series seam is owed a drift arm before any future time-series trial. The opening-range retest (topic 34, 2026-12-28) was killed on crypto: a gross tilt of +0.04 R against a fee of 1.2 R. The same rules on Binance's US-stock perpetuals for 2026 (topic 35) were killed too, with no gross edge distinguishable from zero. The last one, `EthBtcSectorCascade`, was killed at S2 on 2026-12-08 (§17 topic 28). The Carver line is closed (topic 23). The next hypothesis comes from reading (§10.1) |
 | **Calendar** | 2027-01-02 00:00 UTC Season 8 forced flat, 09:45 UTC end read (topic 17) · about 2027-01-03 the full 30-day dry-run review, the first HG3-grade judgment through the factory (§17 Calendar) · about 2027-03-28 the accrued holdout matures (§17 Calendar) |
 | **On a trigger, not a date** | Raise the factor judge's placebo count before the next cross-sectional screen is read (§17 Calendar) |
 | **Open, the owner's call** | What happens to the gateway VM after Season 8 (topic 17) · the next hypothesis |
 | **Standing practice since 2026-12-28** | A battery registration is read by a fresh reviewer before its run, advisory only (§17 topic 30) |
-| **Counts** | 508 rows on the trial ledger; 342 tests |
+| **Counts** | 513 rows on the trial ledger; 343 tests |
 
 **Build record** (written 2026-09-29 → 2026-09-30, kept as it was; one line added 2026-12-03):
 
@@ -1076,3 +1076,20 @@ The last milestone built the review half of the observe loop and mechanized §18
     **Ledger.** Two `factor_screen` rows, design `event_study_days`, battery `topic35`, and two arm rows.
 
     **Proof obligations.** `pytest` green. The runner is topic 34's with its settings made arguments; before topic 35 is run, topic 34's results are recomputed through the changed code without touching the ledger and must equal `runs/battery-topic34-20261228-161852/results.json` in every figure. New tests: a holiday session is dropped; the fee argument reaches the net figure. The topic 30 reviewer reads this entry and the changed code before the run.
+
+    **Reviewed before the run (topic 30).** A fresh reviewer read this entry, topic 34's as reference, and the changed code, and returned "none found"; its answer is saved beside the results. Not evidence that the run is sound. Before the run, topic 34 recomputed through the changed runner equalled its recorded results in every figure.
+
+    **Result (run `battery-topic35-20261228-183413`, 2026-01-01 → 2026-11-30, 17 contracts, no missing month, 210 days with a trade; four ledger rows and one reviewer row).** The run is valid: ORACLE gross t 7.28; NOISE excess t −0.11.
+
+    | Book | Trades | Days | Win rate at 2R (day-clustered s.e.) | Gross mean R / trade | Gross daily t | Excess over the baseline, daily t | Net mean R at 0.05 % a side | Net daily t | Net at 5 bp round trip (t) | Net at 0.1 % a side (t) | Verdict |
+    |---|---|---|---|---|---|---|---|---|---|---|---|
+    | `ORR_loose` | 2,353 | 210 | 34.8 % (1.1) | +0.046 | 1.29 | 1.03 | −0.70 | −13.8 | −0.33 (−7.6) | −1.44 (−19.5) | **KILL** |
+    | `ORR_strict` | 1,037 | 206 | 33.7 % (1.5) | +0.014 | 0.06 | 0.49 | −0.91 | −11.9 | −0.45 (−7.8) | −1.83 (−14.7) | **KILL** |
+
+    - **Both killed, on cost again.** The median stop is 0.24 % from the entry (0.26 % on the single names, 0.07 % on the two index contracts), so 0.05 % a side costs 0.42 R a trade against a gross +0.05 R. The doubt about the exact taker fee does not matter: at half of it the trade loses 0.33 R.
+    - **The article's finding reproduces here, by the registered reading and within this sample's power.** `ORR_loose`'s gross excess has daily t 1.03: not distinguishable from a zero-information entry. The win rate tracks break-even across the thirteen targets, a little above up to 3 R (34.8 % against 33.3 % at 2R) and below from 3.5 R (7.3 % against 9.1 % at 10R). As registered, a sample of 210 days cannot tell the article's −0.02 R from topic 34's +0.04 R; the point estimate here, +0.03 R of excess, sits between them and nearer the crypto figure.
+    - **The stricter confirmation is worse in point estimate**, the article's Finding 2 in direction: 1.2 points lower win rate, gross +0.014 R against +0.046 R, inside the error.
+    - **By class and quarter, not judged.** Single names: 2,112 trades, gross t 1.31. Index contracts: 241 trades, gross t 0.14. Quarters, gross mean R per trade: +0.08, +0.07, +0.09, −0.07 (Q4 is October and November only). The best five days carry 75 of the 108 R total, 69 %: on this sample the gross sum is a handful of days.
+    - **Not examined.** Bar counts run about 8 % under a full calendar (TSLA: 149,112 bars over eleven months), so these contracts do not trade every minute of every day; the sessions used had their five range bars (10 skipped for an incomplete range, 21 with no breakout at all). How closely a contract's opening range matches the stock's was not measured, as registered.
+    - **Both topics together.** The retest setup is untradable on crypto and on Binance's stock contracts at any fee on this record, and a stricter confirmation candle helps on neither. Whether the entry is exactly a coin flip before costs is not settled by us: a small positive tilt on five years of crypto (t 2.4), nothing distinguishable on eleven months of stock contracts. Nothing advances. 343 tests; 513 rows on the trial ledger.
+
