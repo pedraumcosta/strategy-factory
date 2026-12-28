@@ -192,3 +192,55 @@ def test_dossier_line_states_the_weekly_pair_or_why_it_is_missing():
                                  "sharpe_universe_weekly": 1.1,
                                  "sharpe_horizons_disagree": True})
     assert "disagree" in split
+
+
+# --- Plan §17 topic 32: the weekly-block Sharpe at every anchor ---
+
+def test_the_first_anchor_is_block_sharpe_and_iid_gives_a_narrow_band():
+    import random
+
+    rng = random.Random(32)
+    rets = [rng.gauss(0.001, 0.01) for _ in range(7 * 1500)]
+    anchors = gpassive.block_sharpe_anchors(rets)
+    assert len(anchors) == 7
+    assert anchors[0] == pytest.approx(gpassive.block_sharpe(rets))
+    band = gpassive.block_sharpe_band(rets)
+    assert band["min"] <= band["median"] <= band["max"]
+    assert band["max"] - band["min"] < 0.25   # 1,500 blocks: sampling error only
+
+
+def test_no_band_when_the_last_anchor_is_one_block_short():
+    rets = [0.001 * ((i % 5) - 2) for i in range(7 * 26)]
+    assert gpassive.block_sharpe(rets) is not None      # 26 blocks at anchor 0
+    assert gpassive.block_sharpe_anchors(rets) is None  # 25 from anchor 1 on
+    assert gpassive.block_sharpe_band(rets) is None
+
+
+def test_a_disagreement_at_one_anchor_raises_the_flag_and_moves_no_verdict():
+    import random
+
+    rng = random.Random(1)
+    n = 7 * 200
+    strat = [rng.gauss(0.001, 0.01) for _ in range(n)]
+    bench = [rng.gauss(0.001, 0.01) for _ in range(n)]
+    _, gp = gpassive.judge(_curves(strat, bench))
+    # daily: the benchmark leads, and so it does at the first anchor …
+    assert gp["pass_sharpe"] is False
+    assert gp["sharpe_strategy_weekly"] < gp["sharpe_universe_weekly"]
+    # … but not at every anchor: the gap band straddles zero
+    assert gp["sharpe_weekly_gap_band"]["min"] < 0 < gp["sharpe_weekly_gap_band"]["max"]
+    assert gp["sharpe_horizons_disagree"] is True
+    assert gp["sharpe_strategy_weekly_band"]["min"] <= gp["sharpe_strategy_weekly"]
+
+
+def test_dossier_line_prints_the_band_when_there_is_one():
+    from factory.stages.validate import _weekly_sharpe_line
+
+    line = _weekly_sharpe_line({
+        "sharpe_strategy_weekly": 0.87, "sharpe_universe_weekly": 1.12,
+        "sharpe_strategy_weekly_band": {"min": 0.78, "median": 0.83, "max": 0.87},
+        "sharpe_universe_weekly_band": {"min": 1.07, "median": 1.12, "max": 1.16},
+        "sharpe_weekly_gap_band": {"min": -0.37, "max": -0.23},
+        "sharpe_horizons_disagree": False})
+    assert "0.78–0.87" in line and "1.07–1.16" in line
+    assert "-0.37 to -0.23" in line and "disagree" not in line

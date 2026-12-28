@@ -275,7 +275,16 @@ def _weekly_sharpe_line(gp: dict) -> str:
     line = (f"- Sharpe on 7-day blocks (reported, not judged): strategy "
             f"{gp['sharpe_strategy_weekly']:.2f} vs universe "
             f"{gp['sharpe_universe_weekly']:.2f}")
+    sb, ub, gb = (gp.get(k) for k in ("sharpe_strategy_weekly_band",
+                                      "sharpe_universe_weekly_band",
+                                      "sharpe_weekly_gap_band"))
+    if sb and ub and gb:
+        # topic 32: the figure above is one anchor of seven
+        line += (f"; over the seven block anchors: strategy "
+                 f"{sb['min']:.2f}–{sb['max']:.2f}, universe "
+                 f"{ub['min']:.2f}–{ub['max']:.2f}, gap "
+                 f"{gb['min']:+.2f} to {gb['max']:+.2f}")
     if gp.get("sharpe_horizons_disagree"):
         line += (" — **the daily and weekly horizons disagree on which side "
-                 "leads; read both before judging**")
+                 "leads at one anchor or more; read both before judging**")
     return line

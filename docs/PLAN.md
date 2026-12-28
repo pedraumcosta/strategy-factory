@@ -920,3 +920,15 @@ The last milestone built the review half of the observe loop and mechanized §18
     **The change.** `gpassive.block_sharpe_band` returns the minimum, median and maximum over the seven anchors. `g_passive` gains `sharpe_strategy_weekly_band`, `sharpe_universe_weekly_band`, and `sharpe_weekly_gap_band` — the minimum and maximum of strategy minus universe taken anchor by anchor — and `sharpe_horizons_disagree` becomes true when the weekly comparison disagrees with the daily one at ANY anchor, not only the first. The existing single-anchor fields keep their values, so recorded dossiers still compare. The dossier prints the band under the weekly line. **Still reported and never judged:** `pass_sharpe` stays the daily verdict.
 
     **Proof obligations.** `pytest` green, graveyard and existing fixtures untouched; tests that the band's first-anchor value equals `block_sharpe`, that iid returns give a narrow band, that a series built to flip the comparison at one anchor raises the flag, and that a series too short at the last anchor returns no band. The two exports re-read through the shipped code, recorded here.
+
+    **Shipped 2026-12-28 (zero trials).** `gpassive.block_sharpe_anchors` and `block_sharpe_band`; three new `g_passive` fields and the widened flag; the S5 dossier line prints the three ranges. **325 tests green** (321 before, four new): the first anchor equals `block_sharpe` and iid returns give a narrow band; no band when the last anchor is one block short; a seeded pair where the benchmark leads on daily returns and at the first anchor but not at every anchor raises the flag while `pass_sharpe` stays the daily verdict; the dossier line. Graveyard and existing fixtures untouched.
+
+    **Topic 24's two exports re-read through the shipped code** (`backtest-result-2026-09-28_22-59-29` and `-2026-09-30_10-11-42`, 2021-01-03 → 2026-01-01; their daily and first-anchor figures reproduce topic 24's):
+
+    | | Daily | Weekly, first anchor | Weekly, over seven anchors | Gap to universe, weekly |
+    |---|---|---|---|---|
+    | Universe | 1.38 | 1.12 | 1.07 – 1.16 | |
+    | `XSMomentum` | 0.93 | 0.85 | 0.80 – 0.89 | −0.35 to −0.25 |
+    | `DonchianBreakout17` | 1.06 | 0.90 | 0.82 – 0.90 | −0.34 to −0.19 |
+
+    The benchmark leads at every anchor on both; the flag is not raised and no verdict moves. Two things the band shows that the single figure hid: `DonchianBreakout17`'s recorded 0.90 was the best of its seven anchors, and its weekly gap is anywhere from 0.19 to 0.34 depending on the day the blocks start. **A correction to the measurement above:** it read the newest five-year export of each strategy on disk, not topic 24's pair, which is why its ranges differ (0.67–0.75 and 0.78–0.87); the table here is the one that compares with the record.

@@ -125,6 +125,30 @@ def block_sharpe(rets, periods_per_year: int = 365,
     return mean / math.sqrt(var) * math.sqrt(periods_per_year / block_days)
 
 
+def block_sharpe_anchors(rets, periods_per_year: int = 365,
+                         block_days: int = BLOCK_DAYS) -> list[float] | None:
+    """Plan §17 topic 32: `block_sharpe` at every anchor — the blocks started
+    at row 0, 1, … block_days-1. The first entry is `block_sharpe` itself.
+    None when any anchor has too few blocks or zero variance."""
+    rets = list(rets)
+    out = [block_sharpe(rets[a:], periods_per_year, block_days)
+           for a in range(block_days)]
+    return None if any(x is None for x in out) else out
+
+
+def _band(xs: list[float]) -> dict:
+    s = sorted(xs)
+    return {"min": round(s[0], 3), "median": round(s[len(s) // 2], 3),
+            "max": round(s[-1], 3)}
+
+
+def block_sharpe_band(rets, periods_per_year: int = 365,
+                      block_days: int = BLOCK_DAYS) -> dict | None:
+    """{min, median, max} of the weekly-block Sharpe over all anchors."""
+    xs = block_sharpe_anchors(rets, periods_per_year, block_days)
+    return None if xs is None else _band(xs)
+
+
 def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
     """-> (tear_sheet, g_passive) dossier sections."""
     rets = c.rets
@@ -162,6 +186,11 @@ def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
     sr_w = block_sharpe(rets.tolist(), periods_per_year)
     sr_bw = block_sharpe(bench.tolist(), periods_per_year)
     weekly_ok = sr_w is not None and sr_bw is not None
+    # topic 32: the same pair at every anchor of the 7-day blocks
+    anch = block_sharpe_anchors(rets.tolist(), periods_per_year)
+    anch_b = block_sharpe_anchors(bench.tolist(), periods_per_year)
+    band_ok = weekly_ok and anch is not None and anch_b is not None
+    gaps = [x - y for x, y in zip(anch, anch_b)] if band_ok else []
 
     mb = monthly(bench)
     beaten = m > mb
@@ -181,8 +210,18 @@ def judge(c: Curves, periods_per_year: int = 365) -> tuple[dict, dict]:
         # topic 24: reported, never judged — pass_sharpe stays the daily one
         "sharpe_strategy_weekly": round(sr_w, 3) if weekly_ok else None,
         "sharpe_universe_weekly": round(sr_bw, 3) if weekly_ok else None,
-        "sharpe_horizons_disagree": (bool((sr > sr_b) != (sr_w > sr_bw))
-                                     if weekly_ok else None),
+        # topic 32: {min, median, max} over the seven anchors; the gap band is
+        # strategy minus universe taken anchor by anchor
+        "sharpe_strategy_weekly_band": _band(anch) if band_ok else None,
+        "sharpe_universe_weekly_band": _band(anch_b) if band_ok else None,
+        "sharpe_weekly_gap_band": ({"min": round(min(gaps), 3),
+                                    "max": round(max(gaps), 3)}
+                                   if band_ok else None),
+        # true when the weekly comparison disagrees with the daily one at any
+        # anchor (at the first anchor only, when no band is available)
+        "sharpe_horizons_disagree": (
+            bool(any((sr > sr_b) != (g > 0) for g in gaps)) if band_ok
+            else bool((sr > sr_b) != (sr_w > sr_bw)) if weekly_ok else None),
         "sharpe_weekly_note": (
             None if weekly_ok else
             f"weekly-block Sharpe not reported: fewer than {MIN_BLOCKS} "
