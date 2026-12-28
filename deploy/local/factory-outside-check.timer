@@ -1,0 +1,11 @@
+[Unit]
+Description=strategy-factory outside check, hourly
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+# a run missed while the computer was off fires at the next login
+Persistent=true
+
+[Install]
+WantedBy=timers.target

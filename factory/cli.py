@@ -120,11 +120,15 @@ def cmd_dryrun_review(args) -> None:
     (data_dir / "review.json").write_text(json.dumps(r, indent=1))
     md = review.render(r)
     (data_dir / "review.md").write_text(md)
-    # the passage of observed time is also holdout accruing on the ledger
-    w = holdout.accrue(HOLDOUT, time.strftime("%Y%m%d"))
     print(md)
-    print(f"[holdout] accruing window {w['range']}: {w['days']}d, "
-          f"status {w['status']} (matures at {holdout.MATURITY_DAYS}d)")
+    if args.no_accrue:
+        # a scheduled read (PLAN §17 topic 29) never edits the ledger
+        print("[holdout] not accrued (--no-accrue)")
+    else:
+        # the passage of observed time is also holdout accruing on the ledger
+        w = holdout.accrue(HOLDOUT, time.strftime("%Y%m%d"))
+        print(f"[holdout] accruing window {w['range']}: {w['days']}d, "
+              f"status {w['status']} (matures at {holdout.MATURITY_DAYS}d)")
     print(f"written: {data_dir}/review.md")
 
 
@@ -434,6 +438,8 @@ def main() -> None:
     s.add_argument("--data-dir", default="~/freqtrade-data")
     s.set_defaults(fn=cmd_timegpt)
     s = sub.add_parser("dryrun-review"); s.add_argument("data_dir")
+    s.add_argument("--no-accrue", action="store_true",
+                   help="write the review but leave ledgers/holdout.json untouched")
     s.set_defaults(fn=cmd_dryrun_review)
     s = sub.add_parser("reject"); s.add_argument("run_id")
     s.add_argument("stage", choices=sorted(mf.STAGE_AWAITS))
