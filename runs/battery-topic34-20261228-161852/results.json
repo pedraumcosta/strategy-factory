@@ -1,0 +1,689 @@
+{
+ "topic": 34,
+ "span": [
+  "2021-01-01",
+  "2025-12-31"
+ ],
+ "universe": [
+  "ADA",
+  "ALGO",
+  "AVAX",
+  "BNB",
+  "BTC",
+  "DOGE",
+  "ETH",
+  "HBAR",
+  "LINK",
+  "LTC",
+  "NEAR",
+  "SOL",
+  "TRX",
+  "UNI",
+  "XLM",
+  "XRP",
+  "ZEC"
+ ],
+ "seed": 20261228,
+ "bars_read": {
+  "ADA": 887376,
+  "ALGO": 887376,
+  "AVAX": 887376,
+  "BNB": 887376,
+  "BTC": 887376,
+  "DOGE": 887376,
+  "ETH": 887376,
+  "HBAR": 887376,
+  "LINK": 887376,
+  "LTC": 887376,
+  "NEAR": 887376,
+  "SOL": 887375,
+  "TRX": 887376,
+  "UNI": 887376,
+  "XLM": 887376,
+  "XRP": 887376,
+  "ZEC": 887376
+ },
+ "run_valid": true,
+ "verdicts": {
+  "ORR_loose": "KILL",
+  "ORR_strict": "KILL"
+ },
+ "books": {
+  "ORR_loose": {
+   "gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": 0.04499,
+    "mean_trade": 0.03855,
+    "t": 2.51
+   },
+   "net": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -1.64061,
+    "mean_trade": -1.6258,
+    "t": -53.42
+   },
+   "net_5bp_round_trip": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -0.37641,
+    "mean_trade": -0.37753,
+    "t": -19.49
+   },
+   "excess_gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": 0.03934,
+    "mean_trade": 0.04581,
+    "t": 2.39
+   },
+   "baseline_mean_R": -0.0073,
+   "share_both_level_exit": 0.0114,
+   "win_rate": {
+    "rate": 0.3459,
+    "se": 0.0057,
+    "n_trades": 16020,
+    "n_days": 1300
+   },
+   "share_time_exit": 0.0001,
+   "share_long": 0.4732,
+   "median_risk_pct": 0.169,
+   "median_fee_in_R": 1.183,
+   "by_year": {
+    "2021": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": 0.04453,
+      "mean_trade": 0.03794,
+      "t": 1.25
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": -1.36355,
+      "mean_trade": -1.3699,
+      "t": -24.04
+     }
+    },
+    "2022": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": 0.04742,
+      "mean_trade": 0.03531,
+      "t": 1.09
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": -1.42497,
+      "mean_trade": -1.411,
+      "t": -22.71
+     }
+    },
+    "2023": {
+     "gross": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": -0.00654,
+      "mean_trade": -0.00796,
+      "t": -0.18
+     },
+     "net": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": -2.38137,
+      "mean_trade": -2.36238,
+      "t": -30.17
+     }
+    },
+    "2024": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": 0.07915,
+      "mean_trade": 0.06939,
+      "t": 1.95
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": -1.59751,
+      "mean_trade": -1.60321,
+      "t": -25.92
+     }
+    },
+    "2025": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": 0.05984,
+      "mean_trade": 0.05546,
+      "t": 1.37
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": -1.44257,
+      "mean_trade": -1.4415,
+      "t": -23.49
+     }
+    }
+   }
+  },
+  "ORR_strict": {
+   "gross": {
+    "n_days": 1257,
+    "n_trades": 6560,
+    "mean_daily": 0.04784,
+    "mean_trade": 0.02966,
+    "t": 2.01
+   },
+   "net": {
+    "n_days": 1257,
+    "n_trades": 6560,
+    "mean_daily": -1.73913,
+    "mean_trade": -1.68449,
+    "t": -43.43
+   },
+   "net_5bp_round_trip": {
+    "n_days": 1257,
+    "n_trades": 6560,
+    "mean_daily": -0.3989,
+    "mean_trade": -0.39888,
+    "t": -15.84
+   },
+   "excess_gross": {
+    "n_days": 1257,
+    "n_trades": 6560,
+    "mean_daily": 0.04455,
+    "mean_trade": 0.03716,
+    "t": 2.12
+   },
+   "baseline_mean_R": -0.0075,
+   "share_both_level_exit": 0.0079,
+   "win_rate": {
+    "rate": 0.3428,
+    "se": 0.0069,
+    "n_trades": 6560,
+    "n_days": 1257
+   },
+   "share_time_exit": 0.0003,
+   "share_long": 0.4659,
+   "median_risk_pct": 0.1564,
+   "median_fee_in_R": 1.279,
+   "by_year": {
+    "2021": {
+     "gross": {
+      "n_days": 258,
+      "n_trades": 1501,
+      "mean_daily": -0.07362,
+      "mean_trade": -0.03091,
+      "t": -1.62
+     },
+     "net": {
+      "n_days": 258,
+      "n_trades": 1501,
+      "mean_daily": -1.52946,
+      "mean_trade": -1.44982,
+      "t": -18.99
+     }
+    },
+    "2022": {
+     "gross": {
+      "n_days": 246,
+      "n_trades": 1305,
+      "mean_daily": 0.02981,
+      "mean_trade": -0.00971,
+      "t": 0.56
+     },
+     "net": {
+      "n_days": 246,
+      "n_trades": 1305,
+      "mean_daily": -1.60517,
+      "mean_trade": -1.61383,
+      "t": -20.56
+     }
+    },
+    "2023": {
+     "gross": {
+      "n_days": 251,
+      "n_trades": 1155,
+      "mean_daily": 0.08176,
+      "mean_trade": 0.03683,
+      "t": 1.53
+     },
+     "net": {
+      "n_days": 251,
+      "n_trades": 1155,
+      "mean_daily": -2.34888,
+      "mean_trade": -2.27471,
+      "t": -21.58
+     }
+    },
+    "2024": {
+     "gross": {
+      "n_days": 253,
+      "n_trades": 1332,
+      "mean_daily": 0.12504,
+      "mean_trade": 0.11313,
+      "t": 2.43
+     },
+     "net": {
+      "n_days": 253,
+      "n_trades": 1332,
+      "mean_daily": -1.63276,
+      "mean_trade": -1.60288,
+      "t": -19.25
+     }
+    },
+    "2025": {
+     "gross": {
+      "n_days": 249,
+      "n_trades": 1267,
+      "mean_daily": 0.07887,
+      "mean_trade": 0.04767,
+      "t": 1.28
+     },
+     "net": {
+      "n_days": 249,
+      "n_trades": 1267,
+      "mean_daily": -1.58215,
+      "mean_trade": -1.58303,
+      "t": -19.32
+     }
+    }
+   }
+  },
+  "ORACLE": {
+   "gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": 0.18854,
+    "mean_trade": 0.15267,
+    "t": 10.97
+   },
+   "net": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -1.49705,
+    "mean_trade": -1.51169,
+    "t": -50.37
+   },
+   "net_5bp_round_trip": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -0.23286,
+    "mean_trade": -0.26342,
+    "t": -12.66
+   },
+   "excess_gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": 0.18289,
+    "mean_trade": 0.15993,
+    "t": 12.51
+   },
+   "baseline_mean_R": -0.0073,
+   "share_both_level_exit": 0.012,
+   "win_rate": {
+    "rate": 0.3839,
+    "se": 0.0053,
+    "n_trades": 16020,
+    "n_days": 1300
+   },
+   "share_time_exit": 0.0004,
+   "share_long": 0.489,
+   "median_risk_pct": 0.169,
+   "median_fee_in_R": 1.183,
+   "by_year": {
+    "2021": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": 0.16938,
+      "mean_trade": 0.14451,
+      "t": 5.08
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": -1.23871,
+      "mean_trade": -1.26333,
+      "t": -23.19
+     }
+    },
+    "2022": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": 0.20688,
+      "mean_trade": 0.15543,
+      "t": 4.99
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": -1.2655,
+      "mean_trade": -1.29089,
+      "t": -21.4
+     }
+    },
+    "2023": {
+     "gross": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": 0.18441,
+      "mean_trade": 0.17622,
+      "t": 5.32
+     },
+     "net": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": -2.19042,
+      "mean_trade": -2.17821,
+      "t": -28.46
+     }
+    },
+    "2024": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": 0.15184,
+      "mean_trade": 0.1053,
+      "t": 4.08
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": -1.52482,
+      "mean_trade": -1.56729,
+      "t": -25.55
+     }
+    },
+    "2025": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": 0.23036,
+      "mean_trade": 0.18474,
+      "t": 5.18
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": -1.27205,
+      "mean_trade": -1.31222,
+      "t": -20.51
+     }
+    }
+   }
+  },
+  "NOISE": {
+   "gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -0.00299,
+    "mean_trade": -0.01841,
+    "t": -0.24
+   },
+   "net": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -1.68859,
+    "mean_trade": -1.68277,
+    "t": -62.26
+   },
+   "net_5bp_round_trip": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -0.42439,
+    "mean_trade": -0.4345,
+    "t": -30.32
+   },
+   "excess_gross": {
+    "n_days": 1300,
+    "n_trades": 16020,
+    "mean_daily": -0.00864,
+    "mean_trade": -0.01116,
+    "t": -0.83
+   },
+   "baseline_mean_R": -0.0073,
+   "share_both_level_exit": 0.0117,
+   "win_rate": {
+    "rate": 0.327,
+    "se": 0.0039,
+    "n_trades": 16020,
+    "n_days": 1300
+   },
+   "share_time_exit": 0.0003,
+   "share_long": 0.4973,
+   "median_risk_pct": 0.169,
+   "median_fee_in_R": 1.183,
+   "by_year": {
+    "2021": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": -0.04012,
+      "mean_trade": -0.04887,
+      "t": -1.73
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3472,
+      "mean_daily": -1.4482,
+      "mean_trade": -1.45671,
+      "t": -31.77
+     }
+    },
+    "2022": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": -0.0097,
+      "mean_trade": -0.01838,
+      "t": -0.34
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3158,
+      "mean_daily": -1.48209,
+      "mean_trade": -1.4647,
+      "t": -28.89
+     }
+    },
+    "2023": {
+     "gross": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": -0.02641,
+      "mean_trade": -0.03689,
+      "t": -0.92
+     },
+     "net": {
+      "n_days": 258,
+      "n_trades": 3015,
+      "mean_daily": -2.40124,
+      "mean_trade": -2.39132,
+      "t": -32.21
+     }
+    },
+    "2024": {
+     "gross": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": 0.00041,
+      "mean_trade": -0.01549,
+      "t": 0.02
+     },
+     "net": {
+      "n_days": 261,
+      "n_trades": 3221,
+      "mean_daily": -1.67625,
+      "mean_trade": -1.68808,
+      "t": -32.4
+     }
+    },
+    "2025": {
+     "gross": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": 0.06081,
+      "mean_trade": 0.02975,
+      "t": 1.96
+     },
+     "net": {
+      "n_days": 260,
+      "n_trades": 3154,
+      "mean_daily": -1.44159,
+      "mean_trade": -1.46721,
+      "t": -26.4
+     }
+    }
+   }
+  }
+ },
+ "described": {
+  "targets": [
+   {
+    "target_R": 1,
+    "break_even": 0.5,
+    "win_rate": 0.4938,
+    "se_days": 0.0057,
+    "share_time_exit": 0.0,
+    "share_both_level_exit": 0.0368,
+    "mean_R_gross": -0.012
+   },
+   {
+    "target_R": 1.5,
+    "break_even": 0.4,
+    "win_rate": 0.4041,
+    "se_days": 0.0057,
+    "share_time_exit": 0.0,
+    "share_both_level_exit": 0.0167,
+    "mean_R_gross": 0.0108
+   },
+   {
+    "target_R": 2,
+    "break_even": 0.3333,
+    "win_rate": 0.3459,
+    "se_days": 0.0057,
+    "share_time_exit": 0.0001,
+    "share_both_level_exit": 0.0114,
+    "mean_R_gross": 0.0386
+   },
+   {
+    "target_R": 2.5,
+    "break_even": 0.2857,
+    "win_rate": 0.3009,
+    "se_days": 0.0056,
+    "share_time_exit": 0.0004,
+    "share_both_level_exit": 0.007,
+    "mean_R_gross": 0.0543
+   },
+   {
+    "target_R": 3,
+    "break_even": 0.25,
+    "win_rate": 0.2671,
+    "se_days": 0.0055,
+    "share_time_exit": 0.0007,
+    "share_both_level_exit": 0.0052,
+    "mean_R_gross": 0.0698
+   },
+   {
+    "target_R": 3.5,
+    "break_even": 0.2222,
+    "win_rate": 0.2398,
+    "se_days": 0.0054,
+    "share_time_exit": 0.0012,
+    "share_both_level_exit": 0.0032,
+    "mean_R_gross": 0.0817
+   },
+   {
+    "target_R": 4,
+    "break_even": 0.2,
+    "win_rate": 0.2181,
+    "se_days": 0.0053,
+    "share_time_exit": 0.0019,
+    "share_both_level_exit": 0.0029,
+    "mean_R_gross": 0.095
+   },
+   {
+    "target_R": 5,
+    "break_even": 0.1667,
+    "win_rate": 0.1817,
+    "se_days": 0.005,
+    "share_time_exit": 0.0041,
+    "share_both_level_exit": 0.0017,
+    "mean_R_gross": 0.1011
+   },
+   {
+    "target_R": 6,
+    "break_even": 0.1429,
+    "win_rate": 0.1559,
+    "se_days": 0.0048,
+    "share_time_exit": 0.0058,
+    "share_both_level_exit": 0.0012,
+    "mean_R_gross": 0.1089
+   },
+   {
+    "target_R": 7,
+    "break_even": 0.125,
+    "win_rate": 0.135,
+    "se_days": 0.0046,
+    "share_time_exit": 0.0082,
+    "share_both_level_exit": 0.0009,
+    "mean_R_gross": 0.1079
+   },
+   {
+    "target_R": 8,
+    "break_even": 0.1111,
+    "win_rate": 0.1196,
+    "se_days": 0.0044,
+    "share_time_exit": 0.0108,
+    "share_both_level_exit": 0.0007,
+    "mean_R_gross": 0.1188
+   },
+   {
+    "target_R": 9,
+    "break_even": 0.1,
+    "win_rate": 0.1059,
+    "se_days": 0.0041,
+    "share_time_exit": 0.0143,
+    "share_both_level_exit": 0.0006,
+    "mean_R_gross": 0.1215
+   },
+   {
+    "target_R": 10,
+    "break_even": 0.0909,
+    "win_rate": 0.0953,
+    "se_days": 0.0039,
+    "share_time_exit": 0.0179,
+    "share_both_level_exit": 0.0004,
+    "mean_R_gross": 0.1361
+   }
+  ],
+  "mfe_mean_R_to_10R_exit": 2.515,
+  "mae_mean_R_to_10R_exit": 0.932,
+  "gross_R_total": 617.6,
+  "gross_R_best_five_days": 124.0,
+  "trades_per_day": 12.32,
+  "strict_minus_loose_win_rate": -0.0031,
+  "article_reproduces_on_crypto": false
+ },
+ "skips": {
+  "ORR_loose:void_opposite_close": 4045,
+  "ORR_strict:void_opposite_close": 9832,
+  "ORR_strict:no_rejection_by_cutoff": 5733,
+  "ORR_loose:no_rejection_by_cutoff": 1654,
+  "ORR_loose:risk_not_positive": 424,
+  "ORR_loose:range_incomplete": 17,
+  "ORR_strict:range_incomplete": 17,
+  "ORR_strict:risk_not_positive": 18,
+  "ORR_loose:range_zero": 8,
+  "ORR_strict:range_zero": 8
+ }
+}
